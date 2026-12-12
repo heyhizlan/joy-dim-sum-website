@@ -31,7 +31,7 @@ import '../../reserve.css';
 
 const outlet = outlets.kiaraBay;
 const LAST_SEATING = 22 * 60; // 10:00 PM, an hour before closing.
-const DAYS_SHOWN = 7;
+const DAYS_SHOWN = 4;
 const MIN_GUESTS = 1;
 const MAX_GUESTS = 40;
 

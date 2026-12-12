@@ -152,11 +152,13 @@
 
 .joy-rsv-days {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.55rem;
+  max-width: 34rem;
 }
 
 .joy-rsv-day {
+  min-width: 0;
   min-height: 5.1rem;
   align-content: center;
   gap: 0.1rem;
@@ -165,7 +167,11 @@
 }
 
 .joy-rsv-day__name {
-  font-size: 0.72rem;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -489,13 +495,32 @@
     padding-bottom: 2rem;
   }
 
+  /* Four days in a row; Other date becomes a full-width bar under them. */
   .joy-rsv-days {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.45rem;
   }
 
+  .joy-rsv-day.joy-rsv-day--other {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+  }
+
+  .joy-rsv-day--other .joy-rsv-day__name {
+    font-size: 0.85rem;
+  }
+
   .joy-rsv-day {
     min-height: 4.6rem;
+    padding-inline: 0;
+  }
+
+  .joy-rsv-day__name {
+    font-size: 0.7rem;
+    letter-spacing: -0.01em;
   }
 
   .joy-rsv-periods button {

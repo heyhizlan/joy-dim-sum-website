@@ -48,8 +48,9 @@ Two new pages on staging routes for review. They are prerendered with
   (day, time, guests, name) down a thin line, each numbered stop turning
   yellow once its step is done. Beside it, a beige "Reserved" card fills in
   as you go (day, time, guests) and holds the Send booking on WhatsApp
-  button below a dashed line; on phones and tablets it sits under the steps. Days show
-  the next 7 open days plus an Other date tile that opens the date picker.
+  button below a dashed line; on phones and tablets it sits under the
+  steps. Days show the next 4 open days plus an Other date tile that opens
+  the date picker (a full-width bar under the days on phones).
   Times are grouped by Morning, Lunch, Tea time and Dinner behind one
   switch, and times already gone today are hidden rather than crossed out.
   Morning, Lunch, Tea time and Dinner each carry an icon (sunrise, sun, cup,
