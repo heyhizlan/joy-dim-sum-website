@@ -6,6 +6,8 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-12
+
 Two new pages on staging routes for review. They are prerendered with
 `noindex`, left out of the sitemap and not linked from the live pages yet.
 
