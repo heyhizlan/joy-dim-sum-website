@@ -360,11 +360,13 @@
   line-height: 1.45;
 }
 
-.joy-order-category__photos {
+.joy-order-category__dishes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 1.25rem;
-  margin-bottom: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .joy-dish-card {
@@ -378,8 +380,10 @@
   box-shadow: 0 6px 0 var(--joy-ink);
 }
 
+/* Every dish gets the same square picture slot, photo or not. */
 .joy-dish-card__image {
-  aspect-ratio: 10 / 8;
+  aspect-ratio: 1 / 1;
+  flex: none;
   overflow: hidden;
   border-bottom: 2px solid var(--joy-ink);
 }
@@ -388,6 +392,8 @@
 .joy-dish-card--pink .joy-dish-card__image { background: #ED7E8B; }
 .joy-dish-card--green .joy-dish-card__image { background: #1D552B; }
 .joy-dish-card--beige .joy-dish-card__image { background: #E5DAC6; }
+/* No photo yet: a soft pastel grey square. */
+.joy-dish-card--empty .joy-dish-card__image { background: #E7E5E2; }
 
 .joy-dish-card__image img {
   display: block;
@@ -398,27 +404,26 @@
 
 .joy-dish-card__copy {
   display: flex;
+  min-width: 0;
   flex: 1;
   flex-direction: column;
   padding: 1rem 1.1rem 1.15rem;
 }
 
-.joy-dish-card h4,
-.joy-dish-row h4 {
+.joy-dish-card h4 {
   margin: 0;
   color: #1D552B;
   font-family: 'SN Pro', sans-serif;
-  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
   font-weight: 790;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .joy-dish__description {
-  max-width: 60ch;
   margin: 0.45rem 0 0;
   color: #6F655C;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.45;
 }
 
@@ -429,15 +434,11 @@
   -webkit-line-clamp: 3;
 }
 
-.joy-dish-card__buy,
-.joy-dish-row__buy {
+.joy-dish-card__buy {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-}
-
-.joy-dish-card__buy {
   margin-top: auto;
   padding-top: 1rem;
 }
@@ -458,51 +459,34 @@
   font-weight: 600;
 }
 
-.joy-order-category__rows {
-  margin: 0;
-  padding: 0;
-  border-bottom: 2px solid var(--joy-rule);
-  list-style: none;
-}
-
-.joy-dish-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem 2rem;
-  padding: 1.15rem 0;
-  border-top: 2px solid var(--joy-rule);
-}
-
-.joy-dish-row__buy {
-  gap: 1.25rem;
-}
-
-.joy-dish-row__variants {
+/* Sizes (Small, Regular, Cold): one pill each, label over price. */
+.joy-dish-card__variants {
   display: flex;
-  max-width: 480px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.6rem 0.5rem;
-  margin: 0;
-  padding: 0 0 4px;
+  gap: 0.45rem;
+  margin: auto 0 4px;
+  padding: 1rem 0 0;
   list-style: none;
+}
+
+.joy-dish-card__variants li {
+  min-width: 0;
+  flex: 1;
 }
 
 .joy-variant,
 .joy-variant-stepper {
-  width: 10.4rem;
-  height: 46px;
+  width: 100%;
+  height: 52px;
 }
 
 .joy-variant {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0 0.6rem 0 0.75rem;
+  justify-content: center;
+  padding: 0 0.3rem;
   border: 2px solid var(--joy-ink);
-  border-radius: 14px;
+  border-radius: 13px;
   background: #F1E8D7;
   box-shadow: 0 4px 0 var(--joy-ink);
   color: var(--joy-ink);
@@ -511,21 +495,17 @@
 }
 
 .joy-variant span {
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .joy-variant strong {
   color: var(--joy-price);
   font-family: 'SN Pro', sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 780;
-}
-
-.joy-variant svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
+  line-height: 1.2;
 }
 
 .joy-variant:hover {
@@ -539,23 +519,34 @@
   transform: translateY(4px);
 }
 
+.joy-variant-stepper {
+  border-radius: 13px;
+}
+
 .joy-variant-stepper button {
-  width: 36px;
+  width: 26px;
+  flex: none;
+}
+
+.joy-variant-stepper button svg {
+  width: 14px;
+  height: 14px;
 }
 
 .joy-variant-stepper__label {
-  display: inline-flex;
+  display: flex;
+  min-width: 0;
   flex: 1;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.35rem;
-  font-size: 0.82rem;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.72rem;
   font-weight: 700;
+  line-height: 1.15;
 }
 
 .joy-variant-stepper__label output {
   min-width: 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 /* ---------- The order chit ---------- */
@@ -1378,80 +1369,102 @@
 }
 
 @media (max-width: 640px) {
-  .joy-order-category__photos {
+  /* Compact rows: square picture left, words right, "+" only. */
+  .joy-order-category__dishes {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
-  /* Photo cards turn into rows: picture left, words right. */
   .joy-dish-card {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: start;
+    gap: 0.8rem;
+    padding: 0.6rem;
     border-radius: 18px;
-    box-shadow: 0 5px 0 var(--joy-ink);
+    box-shadow: 0 4px 0 var(--joy-ink);
   }
 
   .joy-dish-card__image {
-    height: 100%;
-    aspect-ratio: auto;
-    border-right: 2px solid var(--joy-ink);
-    border-bottom: 0;
+    width: 92px;
+    border: 2px solid var(--joy-ink);
+    border-radius: 13px;
   }
 
   .joy-dish-card__copy {
-    padding: 0.85rem 0.9rem 0.95rem;
+    align-self: stretch;
+    padding: 0.15rem 0.1rem 0.1rem 0;
+  }
+
+  .joy-dish-card h4 {
+    font-size: 1.02rem;
   }
 
   .joy-dish-card .joy-dish__description {
+    margin-top: 0.25rem;
+    font-size: 0.76rem;
+    line-height: 1.35;
     -webkit-line-clamp: 2;
-    font-size: 0.88rem;
   }
 
   .joy-dish-card__buy {
-    padding-top: 0.75rem;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
   }
 
-  .joy-dish-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.8rem;
+  .joy-dish__price {
+    font-size: 0.98rem;
   }
 
-  .joy-dish-row__variants {
-    max-width: none;
-    justify-content: flex-start;
+  .joy-dish__price span {
+    font-size: 0.76rem;
+  }
+
+  .joy-add {
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 var(--joy-ink);
+  }
+
+  .joy-add svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .joy-add__label {
+    display: none;
+  }
+
+  .joy-dish-card__buy .joy-stepper {
+    height: 40px;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 var(--joy-ink);
+  }
+
+  .joy-dish-card__buy .joy-stepper button {
+    width: 32px;
+  }
+
+  .joy-dish-card__variants {
+    gap: 0.35rem;
+    padding-top: 0.5rem;
   }
 
   .joy-variant,
   .joy-variant-stepper {
-    width: calc((100% - 1rem) / 3);
-    min-width: 6.4rem;
+    height: 44px;
+    box-shadow: 0 3px 0 var(--joy-ink);
   }
 
-  .joy-variant {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0;
-    height: 52px;
-    padding: 0 0.4rem;
+  .joy-variant span {
+    font-size: 0.7rem;
   }
 
-  .joy-variant svg {
-    display: none;
-  }
-
-  .joy-variant-stepper {
-    height: 52px;
-  }
-
-  .joy-variant-stepper button {
-    width: 30px;
-  }
-
-  .joy-variant-stepper__label {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-    font-size: 0.74rem;
+  .joy-variant strong {
+    font-size: 0.8rem;
   }
 
   .joy-order-bar {

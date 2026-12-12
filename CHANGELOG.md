@@ -22,7 +22,11 @@ Two new pages on staging routes for review. They are prerendered with
   category bar and an order chit beside the menu (a bar and bottom sheet on
   phones and tablets). Checkout picks takeaway or dine-in, a time, a name and
   kitchen notes, then opens WhatsApp with the itemised list and an estimated
-  total. The order is kept in the browser between visits.
+  total. The order is kept in the browser between visits. Every dish sits in
+  the same card with a square 1:1 photo slot (soft grey until a photo
+  exists). On phones the cards go compact: photo on the left, smaller
+  description, and a "+" button. The category bar has arrow buttons on
+  desktop and drags sideways on touch and mouse.
 - **`order_whatsapp_click` and `reservation_whatsapp_click` GA4 events** on
   the two WhatsApp buttons.
 - **`npm run build:preview`** builds each staging page as a standalone folder

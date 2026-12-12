@@ -35,7 +35,7 @@ function AddControl({
         aria-label={`Add ${label} to your order`}
       >
         <Plus aria-hidden="true" />
-        Add
+        <span className="joy-add__label">Add</span>
       </button>
     );
   }
@@ -77,7 +77,6 @@ function VariantControl({ item, option }: { item: OrderItem; option: OrderOption
       >
         <span>{option.label}</span>
         <strong>{formatRinggit(option.price)}</strong>
-        <Plus aria-hidden="true" />
       </button>
     );
   }
@@ -112,55 +111,43 @@ function Price({ item }: { item: OrderItem }) {
   );
 }
 
-function PhotoDish({ item }: { item: OrderItem }) {
+/** One dish: a square picture slot (grey until there is a photo), words, then Add. */
+function DishCard({ item }: { item: OrderItem }) {
+  const hasVariants = item.options.length > 1;
   const [option] = item.options;
+  const tone = item.photo?.tone ?? 'empty';
+
   return (
-    <article className={`joy-dish-card joy-dish-card--${item.photo?.tone ?? 'beige'}`}>
+    <li className={`joy-dish-card joy-dish-card--${tone}`}>
       <div className="joy-dish-card__image">
-        <img
-          src={item.photo?.src}
-          alt={`A bamboo basket of ${item.name} at JOY Dim Sum`}
-          width="600"
-          height="540"
-          loading="lazy"
-        />
+        {item.photo && (
+          <img
+            src={item.photo.src}
+            alt={`A bamboo basket of ${item.name} at JOY Dim Sum`}
+            width="600"
+            height="600"
+            loading="lazy"
+          />
+        )}
       </div>
       <div className="joy-dish-card__copy">
         <h4>{item.name}</h4>
         {item.description && <p className="joy-dish__description">{item.description}</p>}
-        <div className="joy-dish-card__buy">
-          <Price item={item} />
-          <AddControl item={item} option={option} label={item.name} />
-        </div>
+        {hasVariants ? (
+          <ul className="joy-dish-card__variants" aria-label={`${item.name} sizes`}>
+            {item.options.map((variant) => (
+              <li key={variant.id}>
+                <VariantControl item={item} option={variant} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="joy-dish-card__buy">
+            <Price item={item} />
+            <AddControl item={item} option={option} label={item.name} />
+          </div>
+        )}
       </div>
-    </article>
-  );
-}
-
-function DishRow({ item }: { item: OrderItem }) {
-  const hasVariants = item.options.length > 1;
-  const [option] = item.options;
-
-  return (
-    <li className="joy-dish-row">
-      <div className="joy-dish-row__copy">
-        <h4>{item.name}</h4>
-        {item.description && <p className="joy-dish__description">{item.description}</p>}
-      </div>
-      {hasVariants ? (
-        <ul className="joy-dish-row__variants" aria-label={`${item.name} sizes`}>
-          {item.options.map((variant) => (
-            <li key={variant.id}>
-              <VariantControl item={item} option={variant} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="joy-dish-row__buy">
-          <Price item={item} />
-          <AddControl item={item} option={option} label={item.name} />
-        </div>
-      )}
     </li>
   );
 }
@@ -408,8 +395,6 @@ function OrderBoard() {
           <CategoryNav activeId={activeId} />
 
           {orderCategories.map((category) => {
-            const withPhotos = category.items.filter((item) => item.photo);
-            const rows = category.items.filter((item) => !item.photo);
             return (
               <section
                 key={category.id}
@@ -422,21 +407,11 @@ function OrderBoard() {
                   {category.note && <p>{category.note}</p>}
                 </header>
 
-                {withPhotos.length > 0 && (
-                  <div className="joy-order-category__photos">
-                    {withPhotos.map((item) => (
-                      <PhotoDish key={item.id} item={item} />
-                    ))}
-                  </div>
-                )}
-
-                {rows.length > 0 && (
-                  <ul className="joy-order-category__rows">
-                    {rows.map((item) => (
-                      <DishRow key={item.id} item={item} />
-                    ))}
-                  </ul>
-                )}
+                <ul className="joy-order-category__dishes">
+                  {category.items.map((item) => (
+                    <DishCard key={item.id} item={item} />
+                  ))}
+                </ul>
               </section>
             );
           })}
