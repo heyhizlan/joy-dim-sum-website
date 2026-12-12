@@ -304,25 +304,10 @@
 
 .joy-tent {
   position: relative;
-  margin-top: 14px;
   border: 3px solid var(--joy-ink);
-  border-radius: 6px 6px 24px 24px;
-  background: #FFCC29;
+  border-radius: 24px;
+  background: #EADCC2;
   box-shadow: 0 10px 0 var(--joy-ink);
-}
-
-/* The back of the folded tent, peeking over the top edge. */
-.joy-tent::before {
-  position: absolute;
-  top: -17px;
-  left: 7%;
-  right: 7%;
-  height: 14px;
-  border: 3px solid var(--joy-ink);
-  border-bottom: 0;
-  border-radius: 8px 8px 0 0;
-  background: #E8B21C;
-  content: '';
 }
 
 .joy-tent__front {
@@ -339,22 +324,9 @@
   line-height: 0.9;
 }
 
-.joy-tent__for {
-  margin: 0.4rem 0 0;
-  overflow: hidden;
-  color: #1D552B;
-  font-family: 'SN Pro', sans-serif;
-  font-size: 1.35rem;
-  font-weight: 760;
-  letter-spacing: -0.02em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .joy-tent__details {
   display: grid;
-  margin: 1.35rem 0 0;
-  border-top: 2px dashed var(--joy-ink);
+  margin: 1.1rem 0 0;
 }
 
 .joy-tent__details > div {
@@ -362,7 +334,10 @@
   grid-template-columns: 4.5rem minmax(0, 1fr);
   gap: 0.75rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid rgb(43 31 23 / 22%);
+}
+
+.joy-tent__details > div + div {
+  border-top: 1px solid rgb(43 31 23 / 22%);
 }
 
 .joy-tent__details dt {
@@ -384,9 +359,7 @@
 
 .joy-tent__foot {
   padding: 1.2rem 1.6rem 1.5rem;
-  border-top: 3px solid var(--joy-ink);
-  border-radius: 0 0 21px 21px;
-  background: #F1E8D7;
+  border-top: 2px dashed var(--joy-ink);
 }
 
 .joy-tent__send {
@@ -512,17 +485,9 @@
     box-shadow: 0 7px 0 var(--joy-ink);
   }
 
-  .joy-tent::before {
-    border-width: 2px;
-  }
-
   .joy-tent__front,
   .joy-tent__foot {
     padding-inline: 1.2rem;
-  }
-
-  .joy-tent__foot {
-    border-top-width: 2px;
   }
 }
 

@@ -373,7 +373,6 @@ function Booking() {
             <h2 id={`${fieldId}-tent-title`} className="joy-tent__title">
               Reserved
             </h2>
-            <p className="joy-tent__for">for {name.trim() || 'you'}</p>
             <dl className="joy-tent__details">
               <div>
                 <dt>Day</dt>

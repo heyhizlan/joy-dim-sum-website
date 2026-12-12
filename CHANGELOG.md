@@ -46,9 +46,9 @@ Two new pages on staging routes for review. They are prerendered with
   arrow.
 - **Book a table, redesigned.** The page is now one route of four steps
   (day, time, guests, name) down a thin line, each numbered stop turning
-  yellow once its step is done. Beside it, a yellow "Reserved" table tent
-  fills in as you go (name, day, time, guests) and holds the Send booking on
-  WhatsApp button; on phones and tablets it sits under the steps. Days show
+  yellow once its step is done. Beside it, a beige "Reserved" card fills in
+  as you go (day, time, guests) and holds the Send booking on WhatsApp
+  button below a dashed line; on phones and tablets it sits under the steps. Days show
   the next 7 open days plus an Other date tile that opens the date picker.
   Times are grouped by Morning, Lunch, Tea time and Dinner behind one
   switch, and times already gone today are hidden rather than crossed out.
