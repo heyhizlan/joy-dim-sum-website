@@ -52,8 +52,16 @@ Two new pages on staging routes for review. They are prerendered with
   the next 7 open days plus an Other date tile that opens the date picker.
   Times are grouped by Morning, Lunch, Tea time and Dinner behind one
   switch, and times already gone today are hidden rather than crossed out.
+  Morning, Lunch, Tea time and Dinner each carry an icon (sunrise, sun, cup,
+  moon). The last step asks for a name (required), an email (optional,
+  checked only if filled in), the occasion from a dropdown of ten (casual
+  meal, birthday, anniversary, family dinner, date, friends, work, graduation
+  or promotion, farewell, something else; required) and notes. WhatsApp only
+  opens once a time, a name and an occasion are set; the occasion and email
+  go into the message, and the occasion shows on the Reserved card and in
+  the `reservation_whatsapp_click` event (the email does not).
   The Before you come cards are replaced by three quiet lines under the
-  tent: hours, address with directions, and a link to order ahead. Styles
+  card: hours, address with directions, and a link to order ahead. Styles
   live in `src/reserve.css`; the old booking rules are out of
   `src/staging.css`.
 - **Not orderable online:** Curry Cheong Fun Classic, Buttermilk Cheong Fun

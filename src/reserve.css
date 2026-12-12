@@ -229,6 +229,10 @@
 }
 
 .joy-rsv-periods button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
   min-height: 2.75rem;
   padding: 0 0.4rem;
   border: 0;
@@ -239,6 +243,13 @@
   font: inherit;
   font-size: 0.92rem;
   font-weight: 700;
+}
+
+.joy-rsv-periods button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.25;
 }
 
 .joy-rsv-periods button:first-child {
@@ -291,6 +302,27 @@
 .joy-rsv-fields {
   display: grid;
   gap: 1rem;
+}
+
+.joy-field select.joy-rsv-select {
+  padding-right: 2.6rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232B1F17' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.9rem center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.joy-field select.joy-rsv-select:invalid {
+  color: #9B9187;
+}
+
+.joy-field select.joy-rsv-select option {
+  color: var(--joy-ink);
+}
+
+.joy-field select[aria-invalid='true'] {
+  border-color: var(--joy-price);
 }
 
 .joy-rsv-error {
@@ -467,8 +499,12 @@
   }
 
   .joy-rsv-periods button {
-    padding: 0 0.15rem;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-height: 3.6rem;
+    padding: 0.45rem 0.15rem;
     font-size: 0.82rem;
+    line-height: 1.1;
   }
 
   .joy-rsv-slots {

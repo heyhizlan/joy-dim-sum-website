@@ -1,5 +1,16 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { CalendarDays, Clock, MapPin, Minus, Plus, UtensilsCrossed } from 'lucide-react';
+import {
+  CalendarDays,
+  Clock,
+  Coffee,
+  MapPin,
+  Minus,
+  Moon,
+  Plus,
+  Sun,
+  Sunrise,
+  UtensilsCrossed,
+} from 'lucide-react';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import Footer from '../../sections/Footer';
 import Navigation from '../../sections/Navigation';
@@ -25,10 +36,10 @@ const MIN_GUESTS = 1;
 const MAX_GUESTS = 40;
 
 const periods = [
-  { id: 'morning', label: 'Morning', from: OPENS_AT, to: 11 * 60 },
-  { id: 'lunch', label: 'Lunch', from: 11 * 60, to: 14 * 60 + 30 },
-  { id: 'tea', label: 'Tea time', from: 14 * 60 + 30, to: 17 * 60 + 30 },
-  { id: 'dinner', label: 'Dinner', from: 17 * 60 + 30, to: LAST_SEATING + 1 },
+  { id: 'morning', label: 'Morning', Icon: Sunrise, from: OPENS_AT, to: 11 * 60 },
+  { id: 'lunch', label: 'Lunch', Icon: Sun, from: 11 * 60, to: 14 * 60 + 30 },
+  { id: 'tea', label: 'Tea time', Icon: Coffee, from: 14 * 60 + 30, to: 17 * 60 + 30 },
+  { id: 'dinner', label: 'Dinner', Icon: Moon, from: 17 * 60 + 30, to: LAST_SEATING + 1 },
 ] as const;
 
 type PeriodId = (typeof periods)[number]['id'];
@@ -56,11 +67,28 @@ function shortDate(date: Date) {
   return date.toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
+const occasions = [
+  'Casual meal',
+  'Birthday',
+  'Anniversary',
+  'Family dinner',
+  'Date',
+  'Catching up with friends',
+  'Work lunch or meeting',
+  'Graduation or promotion',
+  'Farewell',
+  'Something else',
+] as const;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function buildMessage(booking: {
   date: Date;
   time: number;
   guests: number;
   name: string;
+  email: string;
+  occasion: string;
   notes: string;
 }) {
   const rows = [
@@ -70,7 +98,9 @@ function buildMessage(booking: {
     `*Time:* ${formatClock(booking.time)}`,
     `*Guests:* ${booking.guests}`,
     `*Name:* ${booking.name.trim()}`,
+    `*Occasion:* ${booking.occasion}`,
   ];
+  if (booking.email.trim()) rows.push(`*Email:* ${booking.email.trim()}`);
   if (booking.notes.trim()) rows.push(`*Notes:* ${booking.notes.trim()}`);
   rows.push('', 'Please let me know if the table is available. Thank you!');
   return rows.join('\n');
@@ -106,6 +136,8 @@ function Step({
 function Booking() {
   const fieldId = useId();
   const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const occasionRef = useRef<HTMLSelectElement>(null);
   const timeStepRef = useRef<HTMLDivElement>(null);
 
   // Dates and times come from the visitor's clock, so they are set after hydration.
@@ -115,8 +147,10 @@ function Booking() {
   const [time, setTime] = useState<number | null>(null);
   const [guests, setGuests] = useState(2);
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [occasion, setOccasion] = useState('');
   const [notes, setNotes] = useState('');
-  const [error, setError] = useState<'time' | 'name' | null>(null);
+  const [error, setError] = useState<'time' | 'name' | 'email' | 'occasion' | null>(null);
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -167,7 +201,7 @@ function Booking() {
 
   useEffect(() => {
     setSent(false);
-  }, [dateKey, time, guests, name, notes]);
+  }, [dateKey, time, guests, name, email, occasion, notes]);
 
   const selectedDate = dateKey ? dateFromKey(dateKey) : null;
   const activePeriod = periods.find((candidate) => candidate.id === period) ?? periods[0];
@@ -179,8 +213,10 @@ function Booking() {
 
   const message =
     selectedDate && time !== null
-      ? buildMessage({ date: selectedDate, time, guests, name, notes })
+      ? buildMessage({ date: selectedDate, time, guests, name, email, occasion, notes })
       : '';
+  const emailOk = !email.trim() || EMAIL_PATTERN.test(email.trim());
+  const detailsDone = Boolean(name.trim()) && Boolean(occasion) && emailOk;
   const href = message ? kiaraBayWhatsAppUrl(message) : outlet.whatsappUrl;
 
   function pickDate(key: string) {
@@ -255,7 +291,8 @@ function Booking() {
                     onClick={() => setPeriod(candidate.id)}
                     disabled={!open}
                   >
-                    {candidate.label}
+                    <candidate.Icon aria-hidden="true" />
+                    <span>{candidate.label}</span>
                   </button>
                 );
               })}
@@ -326,11 +363,13 @@ function Booking() {
           number={4}
           title="Whose table is it?"
           titleId={`${fieldId}-name-title`}
-          done={Boolean(name.trim())}
+          done={detailsDone}
         >
           <div className="joy-rsv-fields">
             <div className="joy-field">
-              <label htmlFor={`${fieldId}-name`}>Name for the booking</label>
+              <label htmlFor={`${fieldId}-name`}>
+                Name for the booking <span>(required)</span>
+              </label>
               <input
                 ref={nameRef}
                 id={`${fieldId}-name`}
@@ -352,6 +391,63 @@ function Booking() {
               )}
             </div>
             <div className="joy-field">
+              <label htmlFor={`${fieldId}-email`}>
+                Email <span>(optional)</span>
+              </label>
+              <input
+                ref={emailRef}
+                id={`${fieldId}-email`}
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={email}
+                placeholder="you@example.com"
+                aria-invalid={error === 'email' ? true : undefined}
+                aria-describedby={error === 'email' ? `${fieldId}-email-error` : undefined}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  setError(null);
+                }}
+              />
+              {error === 'email' && (
+                <p id={`${fieldId}-email-error`} className="joy-rsv-error" role="alert">
+                  That email looks off. Check it or leave it empty.
+                </p>
+              )}
+            </div>
+            <div className="joy-field">
+              <label htmlFor={`${fieldId}-occasion`}>
+                What's the occasion? <span>(required)</span>
+              </label>
+              <select
+                ref={occasionRef}
+                id={`${fieldId}-occasion`}
+                className="joy-rsv-select"
+                value={occasion}
+                required
+                aria-invalid={error === 'occasion' ? true : undefined}
+                aria-describedby={error === 'occasion' ? `${fieldId}-occasion-error` : undefined}
+                onChange={(event) => {
+                  setOccasion(event.target.value);
+                  setError(null);
+                }}
+              >
+                <option value="" disabled>
+                  Pick one
+                </option>
+                {occasions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              {error === 'occasion' && (
+                <p id={`${fieldId}-occasion-error`} className="joy-rsv-error" role="alert">
+                  Pick an occasion so the team can set the table right.
+                </p>
+              )}
+            </div>
+            <div className="joy-field">
               <label htmlFor={`${fieldId}-notes`}>
                 Notes <span>(optional)</span>
               </label>
@@ -360,7 +456,7 @@ function Booking() {
                 rows={2}
                 value={notes}
                 onChange={(event) => setNotes(event.target.value)}
-                placeholder="Birthday, baby chair, a quieter corner"
+                placeholder="Baby chair, bringing a cake, a quieter corner"
               />
             </div>
           </div>
@@ -390,6 +486,10 @@ function Booking() {
                   {guests} {guests === 1 ? 'person' : 'people'}
                 </dd>
               </div>
+              <div>
+                <dt>Occasion</dt>
+                <dd className={occasion ? undefined : 'is-empty'}>{occasion || 'Pick one'}</dd>
+              </div>
             </dl>
           </div>
 
@@ -415,10 +515,23 @@ function Booking() {
                   nameRef.current?.focus();
                   return;
                 }
+                if (!emailOk) {
+                  event.preventDefault();
+                  setError('email');
+                  emailRef.current?.focus();
+                  return;
+                }
+                if (!occasion) {
+                  event.preventDefault();
+                  setError('occasion');
+                  occasionRef.current?.focus();
+                  return;
+                }
                 setSent(true);
                 trackConversion('reservation_whatsapp_click', {
                   link_text: 'Send booking on WhatsApp',
                   guests: String(guests),
+                  occasion,
                   booking_date: dateKey ?? '',
                   booking_time: time !== null ? formatClock(time) : '',
                 });
