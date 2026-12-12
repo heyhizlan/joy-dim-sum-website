@@ -171,19 +171,25 @@ function DishCard({ item }: { item: OrderItem }) {
   const hasVariants = item.options.length > 1;
   const [option] = item.options;
 
+  // Drinks have no photos, so their cards skip the picture slot entirely.
+  const showImage = item.categoryId !== 'beverages';
+  const modifier = !showImage ? ' joy-dish-card--text' : item.photo ? '' : ' joy-dish-card--empty';
+
   return (
-    <li className={`joy-dish-card${item.photo ? '' : ' joy-dish-card--empty'}`}>
-      <div className="joy-dish-card__image">
-        {item.photo && (
-          <img
-            src={item.photo}
-            alt={`${item.name} at JOY Dim Sum`}
-            width={DISH_PHOTO_SIZE}
-            height={DISH_PHOTO_SIZE}
-            loading="lazy"
-          />
-        )}
-      </div>
+    <li className={`joy-dish-card${modifier}`}>
+      {showImage && (
+        <div className="joy-dish-card__image">
+          {item.photo && (
+            <img
+              src={item.photo}
+              alt={`${item.name} at JOY Dim Sum`}
+              width={DISH_PHOTO_SIZE}
+              height={DISH_PHOTO_SIZE}
+              loading="lazy"
+            />
+          )}
+        </div>
+      )}
       <div className="joy-dish-card__copy">
         <h4>{item.name}</h4>
         {item.description && <p className="joy-dish__description">{item.description}</p>}

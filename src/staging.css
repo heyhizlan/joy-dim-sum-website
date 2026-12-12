@@ -1222,6 +1222,15 @@
     box-shadow: 0 4px 0 var(--joy-ink);
   }
 
+  /* Drinks: no picture, so the words take the full row. */
+  .joy-dish-card.joy-dish-card--text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .joy-dish-card--text .joy-dish-card__copy {
+    padding: 0.35rem 0.5rem 0.3rem;
+  }
+
   .joy-dish-card__image {
     width: 92px;
     border: 2px solid var(--joy-ink);
@@ -1318,7 +1327,7 @@
 
 /* Smallest phones: a slightly smaller photo leaves room for three size pills. */
 @media (max-width: 360px) {
-  .joy-dish-card {
+  .joy-dish-card:not(.joy-dish-card--text) {
     grid-template-columns: 80px minmax(0, 1fr);
     gap: 0.65rem;
   }
