@@ -503,7 +503,11 @@ export default function OrderMenuPage() {
               <div className="joy-page-hero__grid">
                 <div className="joy-page-hero__copy">
                   <p className="joy-section-kicker">Order online</p>
-                  <h1 id="menu-page-title">JOY Dim Sum Menu</h1>
+                  <h1 id="menu-page-title">
+                    How to Order Online
+                    <br />
+                    with JOY Dim Sum
+                  </h1>
                   <RouteSteps />
                   <div className="joy-page-hero__actions">
                     <a className="joy-button joy-button--primary" href="#order-menu">

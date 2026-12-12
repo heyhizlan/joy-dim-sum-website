@@ -11,11 +11,10 @@ Two new pages on staging routes for review. They are prerendered with
 
 ### Added
 
-- **Book a table at `/staging/reservations/`.** Pick a day (next 14 days or
-  a date picker), a time slot from 8AM to 10PM in 30-minute steps (past
-  slots today are crossed out), the number of guests, a name and notes. The
-  page shows the message, then opens WhatsApp to 016-610 2688 with it filled
-  in. Name and time are required before WhatsApp opens.
+- **Book a table at `/staging/reservations/`.** Pick a day, a time slot
+  from 8AM to 10PM in 30-minute steps, the number of guests, a name and
+  notes, then open WhatsApp to 016-610 2688 with the booking filled in. Name
+  and time are required before WhatsApp opens.
 - **Order-online menu at `/staging/menu/`.** The revamped menu: every item
   from `menuData.ts` can be added to an order, with basket photos for the
   dim sum and pau, size pills for drinks (Small, Regular, Cold), a sticky
@@ -37,13 +36,26 @@ Two new pages on staging routes for review. They are prerendered with
 - `Navigation` takes an optional `cta` and `linkOverrides`, so the staging
   pages can show Book a Table or Order Online and point Menu at the new page.
 - **Order page hero.** The menu photo carousel is gone from the staging
-  order page (it stays on `/menu/`). The three steps are now a timeline on a
-  cream grid card: a thin ink line with a numbered rounded-rectangle stop per
-  step, and each step in a chunky box centred on its stop (step 1 yellow, the
-  rest green). The line draws once when the steps come into view: across on
-  desktop, down the right-hand side on phones, still with reduced motion.
+  order page (it stays on `/menu/`). The headline reads "How to Order Online
+  with JOY Dim Sum". The three steps are now a timeline on a plain cream
+  card: a thin ink line with a numbered rounded-rectangle stop per step, and
+  each step in a chunky box centred on its stop (step 1 yellow, the rest
+  green). The line draws once when the steps come into view: across on
+  desktop, down the left-hand side on phones, still with reduced motion.
   The kicker reads "Order online" and the Start your order button drops its
   arrow.
+- **Book a table, redesigned.** The page is now one route of four steps
+  (day, time, guests, name) down a thin line, each numbered stop turning
+  yellow once its step is done. Beside it, a yellow "Reserved" table tent
+  fills in as you go (name, day, time, guests) and holds the Send booking on
+  WhatsApp button; on phones and tablets it sits under the steps. Days show
+  the next 7 open days plus an Other date tile that opens the date picker.
+  Times are grouped by Morning, Lunch, Tea time and Dinner behind one
+  switch, and times already gone today are hidden rather than crossed out.
+  The Before you come cards are replaced by three quiet lines under the
+  tent: hours, address with directions, and a link to order ahead. Styles
+  live in `src/reserve.css`; the old booking rules are out of
+  `src/staging.css`.
 - **Not orderable online:** Curry Cheong Fun Classic, Buttermilk Cheong Fun
   Classic and Polo Bun Only are hidden from the order page (`notOrderable`
   in `src/lib/orderMenu.ts`). They stay on the printed and text menus.
