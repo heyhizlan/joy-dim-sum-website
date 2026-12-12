@@ -37,11 +37,13 @@ Two new pages on staging routes for review. They are prerendered with
 - `Navigation` takes an optional `cta` and `linkOverrides`, so the staging
   pages can show Book a Table or Order Online and point Menu at the new page.
 - **Order page hero.** The menu photo carousel is gone from the staging
-  order page (it stays on `/menu/`). The three steps are now a little route:
-  rounded-rectangle stops joined by a yellow line that draws once when the
-  steps come into view (across on desktop, down on phones; still with
-  reduced motion). The kicker reads "Order online" and the Start your order
-  button drops its arrow.
+  order page (it stays on `/menu/`). The three steps are now a timeline on a
+  cream grid card: a thin ink line with a numbered rounded-rectangle stop per
+  step, and each step in a chunky box centred on its stop (step 1 yellow, the
+  rest green). The line draws once when the steps come into view: across on
+  desktop, down the right-hand side on phones, still with reduced motion.
+  The kicker reads "Order online" and the Start your order button drops its
+  arrow.
 - **Not orderable online:** Curry Cheong Fun Classic, Buttermilk Cheong Fun
   Classic and Polo Bun Only are hidden from the order page (`notOrderable`
   in `src/lib/orderMenu.ts`). They stay on the printed and text menus.
