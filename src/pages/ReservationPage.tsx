@@ -11,12 +11,12 @@ import {
   Sunrise,
   UtensilsCrossed,
 } from 'lucide-react';
-import Breadcrumbs from '../../components/Breadcrumbs';
-import Footer from '../../sections/Footer';
-import Navigation from '../../sections/Navigation';
-import { WhatsAppIcon } from '../../lib/SocialIcons';
-import { trackConversion } from '../../lib/analytics';
-import { outlets } from '../../lib/siteData';
+import Breadcrumbs from '../components/Breadcrumbs';
+import Footer from '../sections/Footer';
+import Navigation from '../sections/Navigation';
+import { WhatsAppIcon } from '../lib/SocialIcons';
+import { trackConversion } from '../lib/analytics';
+import { outlets } from '../lib/siteData';
 import {
   OPENS_AT,
   dateFromKey,
@@ -24,10 +24,10 @@ import {
   formatLongDate,
   kiaraBayWhatsAppUrl,
   localDateKey,
-} from '../../lib/whatsapp';
-import { stagingLinks } from './stagingLinks';
-import '../../staging.css';
-import '../../reserve.css';
+} from '../lib/whatsapp';
+import { pageLinks } from '../lib/pageLinks';
+import '../order.css';
+import '../reserve.css';
 
 const outlet = outlets.kiaraBay;
 const LAST_SEATING = 22 * 60; // 10:00 PM, an hour before closing.
@@ -582,7 +582,7 @@ function Booking() {
             <UtensilsCrossed aria-hidden="true" />
             <p>
               Know what you want already?{' '}
-              <a href={stagingLinks.menu}>Send your order ahead</a>
+              <a href={pageLinks.menu}>Send your order ahead</a>
             </p>
           </li>
         </ul>
@@ -594,10 +594,7 @@ function Booking() {
 export default function ReservationPage() {
   return (
     <div className="min-h-screen bg-joy-cream joy-reserve-page">
-      <Navigation
-        linkOverrides={{ Menu: stagingLinks.menu }}
-        cta={{ label: 'Order Online', href: stagingLinks.menu }}
-      />
+      <Navigation />
       <main>
         <section className="joy-page-hero joy-rsv-hero" aria-labelledby="reserve-title">
           <div className="joy-page-hero__pattern" aria-hidden="true" />

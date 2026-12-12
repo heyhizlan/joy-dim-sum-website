@@ -1,12 +1,13 @@
 import {
   ArrowDownRight,
+  CalendarDays,
   Clock,
   MapPin,
-  MessageCircle,
   Navigation as NavigationIcon,
   Phone,
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { pageLinks } from '../lib/pageLinks';
 import kiaraBayStorefront from '../../assets/kiarabay-gallery/joy-dim-sum-kiara-bay-kepong-storefront-1.webp';
 import { type Outlet } from '../lib/siteData';
 import FAQSection, { type FaqItem } from '../sections/FAQSection';
@@ -25,7 +26,7 @@ const kiaraBayFaqs: FaqItem[] = [
   },
   {
     question: 'Can I reserve a table?',
-    answer: 'Yes. Message the Kiara Bay team on WhatsApp with your preferred date, time and number of guests.',
+    answer: 'Yes. Book on the reservations page: pick a day, time and party size, and the booking goes to the Kiara Bay team on WhatsApp.',
   },
   {
     question: 'What does the restaurant serve?',
@@ -109,12 +110,10 @@ export default function OutletPage({ outlet }: { outlet: Outlet }) {
                   </a>
                   <a
                     className="joy-button joy-button--secondary"
-                    href={outlet.whatsappUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={pageLinks.reservations}
                   >
-                    <MessageCircle aria-hidden="true" />
-                    Reserve on WhatsApp
+                    <CalendarDays aria-hidden="true" />
+                    Book a Table
                   </a>
                 </div>
               </div>

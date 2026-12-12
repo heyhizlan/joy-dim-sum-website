@@ -19,17 +19,17 @@ npm run build
 npm run preview
 ```
 
-## Staging previews
+## Page previews
 
 ```bash
 npm run build:preview
 ```
 
-Builds each staging page (`/staging/menu/`, `/staging/reservations/`) into `dist-preview/<page>/` with relative paths and no analytics, ready to host as a private preview.
+Builds the menu and reservations pages (`/menu/`, `/reservations/`) into `dist-preview/<page>/` with relative paths and no analytics, ready to host as a private preview.
 
 ## Dish photos
 
-Square menu photos live in `src/assets/dishes/` as `joy-dim-sum-<item-slug>.webp`, where the slug is the item's name in `src/lib/menuData.ts`, lowercased, `&` as `and`, everything else non-alphanumeric as `-` (e.g. "Nasi Kaw-Kaw + BBQ Chicken" → `joy-dim-sum-nasi-kaw-kaw-bbq-chicken.webp`). Drop a new 500x500 webp in with the right name and it shows up on the order menu automatically; items without one get a grey square.
+Square menu photos live in `src/assets/dishes/` as `joy-dim-sum-<item-slug>.webp`, where the slug is the item's name in `src/lib/menuData.ts`, lowercased, `&` as `and`, everything else non-alphanumeric as `-` (e.g. "Nasi Kaw-Kaw with BBQ Chicken" → `joy-dim-sum-nasi-kaw-kaw-with-bbq-chicken.webp`). Drop a new 500x500 webp in with the right name and it shows up on the menu page automatically; items without one get a grey square (drinks have no picture slot).
 
 ## Deployment
 

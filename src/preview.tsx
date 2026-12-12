@@ -1,4 +1,4 @@
-// Standalone entry for reviewing a staging page outside the live site, e.g.
+// Standalone entry for reviewing the menu or reservations page outside the live site, e.g.
 // as a hosted preview link. Built by scripts/build-preview.mjs; the live site
 // never loads this file.
 import { StrictMode } from 'react';
@@ -6,10 +6,10 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import './multipage.css';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import OrderMenuPage from './pages/staging/OrderMenuPage';
-import ReservationPage from './pages/staging/ReservationPage';
+import MenuPage from './pages/MenuPage';
+import ReservationPage from './pages/ReservationPage';
 
-const route = import.meta.env.VITE_PREVIEW_ROUTE ?? '/staging/menu/';
+const route = import.meta.env.VITE_PREVIEW_ROUTE ?? '/menu/';
 const links = JSON.parse(import.meta.env.VITE_PREVIEW_LINKS || '{}') as Record<string, string>;
 const LIVE_SITE = 'https://joydimsum.com';
 
@@ -40,7 +40,7 @@ document.addEventListener(
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {route === '/staging/reservations/' ? <ReservationPage /> : <OrderMenuPage />}
+    {route === '/reservations/' ? <ReservationPage /> : <MenuPage />}
     <FloatingWhatsApp />
   </StrictMode>,
 );

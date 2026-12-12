@@ -32,7 +32,7 @@ const serverModule = await import(pathToFileURL(serverEntryPath).href);
 const {
   render,
   prerenderRoutes,
-  stagingRoutes = [],
+  legacyRedirects = {},
   MAINTENANCE_MODE,
 } = serverModule;
 
@@ -71,11 +71,9 @@ function replaceMeta(html, kind, key, value) {
 
 function renderDocument(pathname) {
   const { appHtml, metadata, structuredData } = render(pathname);
-  // Staging routes are reachable by link for review but never indexed.
-  const robotsDirective =
-    MAINTENANCE_MODE || stagingRoutes.includes(pathname)
-      ? 'noindex, nofollow'
-      : 'index, follow, max-image-preview:large';
+  const robotsDirective = MAINTENANCE_MODE
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large';
 
   let html = template
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
@@ -113,7 +111,7 @@ function renderDocument(pathname) {
   return html;
 }
 
-const routes = MAINTENANCE_MODE ? ['/'] : [...prerenderRoutes, ...stagingRoutes];
+const routes = MAINTENANCE_MODE ? ['/'] : prerenderRoutes;
 
 for (const route of routes) {
   const outputDirectory =
@@ -129,14 +127,16 @@ for (const route of routes) {
   );
 }
 
+// Old addresses forward to their live page with a tiny static redirect.
 if (!MAINTENANCE_MODE) {
-  const legacyLocationDirectory = path.join(distDir, 'locations', 'sentul');
-  const destination = `${siteUrl}/locations/kiara-bay-kepong/`;
+  for (const [from, to] of Object.entries(legacyRedirects)) {
+    const destination = `${siteUrl}${to}`;
+    const directory = path.join(distDir, ...from.split('/').filter(Boolean));
 
-  await mkdir(legacyLocationDirectory, { recursive: true });
-  await writeFile(
-    path.join(legacyLocationDirectory, 'index.html'),
-    `<!doctype html>
+    await mkdir(directory, { recursive: true });
+    await writeFile(
+      path.join(directory, 'index.html'),
+      `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -147,11 +147,12 @@ if (!MAINTENANCE_MODE) {
     <script>window.location.replace(${JSON.stringify(destination)});</script>
   </head>
   <body>
-    <p>This location has moved. <a href="${destination}">Visit JOY Dim Sum at Kiara Bay, Kepong</a>.</p>
+    <p>This page has moved. <a href="${destination}">Go to ${destination}</a>.</p>
   </body>
 </html>`,
-    'utf8',
-  );
+      'utf8',
+    );
+  }
 }
 
 const robotsTxt = MAINTENANCE_MODE

@@ -1,10 +1,10 @@
 import { renderToString } from 'react-dom/server';
 import SiteRoot from './SiteRoot';
 
-import { getRouteMeta, getStructuredData, prerenderRoutes, stagingRoutes } from './lib/seo';
+import { getRouteMeta, getStructuredData, legacyRedirects, prerenderRoutes } from './lib/seo';
 export { MAINTENANCE_MODE } from './siteMode';
 
-export { prerenderRoutes, stagingRoutes };
+export { legacyRedirects, prerenderRoutes };
 
 export function render(pathname = '/') {
   return {

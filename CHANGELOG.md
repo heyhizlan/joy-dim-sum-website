@@ -6,6 +6,38 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-12
+
+The order-online menu and the booking page leave staging and go live.
+
+### Changed
+
+- **`/menu/` is now the order-online menu.** The old menu page (hero
+  carousel and text menu) is gone. Every link that pointed at the menu,
+  including the homepage "View Full Menu" button, now opens the new page.
+- **Navigation, on every page:** Menu goes to `/menu/`, Reviews is replaced
+  by Reservations (`/reservations/`), and "Kiara Bay" is renamed Location
+  and goes to `/locations/`. The right-hand button is now Order Online. On
+  the menu page it jumps to the order list. The footer links match.
+- **Booking copy points at the reservations page.** The Kiara Bay outlet
+  page's "Reserve on WhatsApp" button is now Book a Table, and the FAQ
+  answers about reserving a table link to `/reservations/`.
+- Mobile menu link text is a little smaller so "Reservations" fits on
+  narrow phones.
+- `Navigation` takes an optional `ctaHref` in place of `cta` and
+  `linkOverrides`. Page URLs live in `src/lib/pageLinks.ts`.
+
+### Added
+
+- **`/reservations/` is live:** prerendered, indexable and in the sitemap,
+  with its own title and description.
+
+### Removed
+
+- The `/staging/` routes. `/staging/menu/`, `/staging/reservations/` and
+  `/full-menu/` now forward to the live pages with static redirect pages.
+- The unused `FullMenuPage`, `TextMenu` and `MenuHeroCarousel` components.
+
 ## [1.7.0] - 2026-12-12
 
 Two new pages on staging routes for review. They are prerendered with

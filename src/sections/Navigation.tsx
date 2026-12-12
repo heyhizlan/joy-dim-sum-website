@@ -3,11 +3,12 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import logoYellowBeige from '../../assets/Logo Masterfile/joydimsum-duotone-yellow--rgb.svg';
 import logoGreen from '../../assets/Logo Masterfile/joydimsum-primary-green--rgb.svg';
+import { pageLinks } from '../lib/pageLinks';
 
 const navLinks = [
-  { label: 'Menu', href: '/menu/' },
-  { label: 'Reviews', href: '/#reviews' },
-  { label: 'Kiara Bay', href: '/locations/kiara-bay-kepong/' },
+  { label: 'Menu', href: pageLinks.menu },
+  { label: 'Reservations', href: pageLinks.reservations },
+  { label: 'Location', href: pageLinks.location },
   { label: 'Story', href: '/#about' },
   { label: 'News', href: '/#instagram' },
   { label: 'Careers', href: '/careers/', hiring: true },
@@ -15,18 +16,13 @@ const navLinks = [
 
 export default function Navigation({
   lightOnLoad = false,
-  linkOverrides,
-  cta = { label: 'Find Location', href: '/locations/kiara-bay-kepong/' },
+  ctaHref = pageLinks.menu,
 }: {
   lightOnLoad?: boolean;
-  /** Point a nav label somewhere else, e.g. Menu to a staging route. */
-  linkOverrides?: Partial<Record<string, string>>;
-  cta?: { label: string; href: string };
+  /** Where Order Online goes. The menu page points it at its own order board. */
+  ctaHref?: string;
 }) {
-  const links = navLinks.map((link) => ({
-    ...link,
-    href: linkOverrides?.[link.label] ?? link.href,
-  }));
+  const links = navLinks;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -100,8 +96,8 @@ export default function Navigation({
               ))}
             </div>
 
-            <a className="joy-nav__cta" href={cta.href}>
-              {cta.label}
+            <a className="joy-nav__cta" href={ctaHref}>
+              Order Online
             </a>
 
             <button

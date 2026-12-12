@@ -1,8 +1,8 @@
-// Builds each staging page as its own self-contained folder (relative asset
+// Builds the menu and reservations pages each as its own self-contained folder (relative asset
 // paths, no analytics) so it can be hosted as a private preview link.
 //
 //   npm run build:preview
-//   VITE_PREVIEW_LINKS='{"/staging/menu/":"https://…"}' npm run build:preview
+//   VITE_PREVIEW_LINKS='{"/menu/":"https://…"}' npm run build:preview
 //
 // VITE_PREVIEW_LINKS maps site paths to preview URLs so the two previews link
 // to each other; any other site link opens the live joydimsum.com page.
@@ -15,17 +15,17 @@ const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const pages = [
   {
     name: 'menu',
-    route: '/staging/menu/',
-    title: 'JOY Dim Sum menu, order on WhatsApp (staging)',
+    route: '/menu/',
+    title: 'JOY Dim Sum menu, order on WhatsApp',
     search:
-      'Staging preview of the JOY Dim Sum menu page with an order cart. Visitors add dim sum, pau, mains and drinks to an order chit, choose takeaway or dine-in and a time, then send the list to the restaurant on WhatsApp. Green, yellow and cream brand colours with chunky outlined cards.',
+      'Preview of the JOY Dim Sum menu page with an order cart. Visitors add dim sum, pau, mains and drinks to an order chit, choose takeaway or dine-in and a time, then send the list to the restaurant on WhatsApp. Green, yellow and cream brand colours with chunky outlined cards.',
   },
   {
     name: 'reservations',
-    route: '/staging/reservations/',
-    title: 'JOY Dim Sum book a table (staging)',
+    route: '/reservations/',
+    title: 'JOY Dim Sum book a table',
     search:
-      'Staging preview of the JOY Dim Sum table booking page. Visitors pick a day, a time slot and the number of guests, add a name and notes, see the message, then send the booking to the restaurant on WhatsApp. Green, yellow and cream brand colours with a ticket-style booking card.',
+      'Preview of the JOY Dim Sum table booking page. Visitors pick a day, a time slot and the number of guests, add a name and notes, see the message, then send the booking to the restaurant on WhatsApp. Green, yellow and cream brand colours with a ticket-style booking card.',
   },
 ];
 

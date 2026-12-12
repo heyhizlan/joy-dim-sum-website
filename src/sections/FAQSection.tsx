@@ -1,6 +1,7 @@
 import { type ReactNode, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+import { pageLinks } from '../lib/pageLinks';
 
 export type FaqItem = {
   question: string;
@@ -64,11 +65,9 @@ export const allFaqs: FaqItem[] = [
     question: 'Can I reserve a table at Kiara Bay?',
     answer: (
       <>
-        Can! Message the Kiara Bay team on{' '}
-        <a href="https://wa.me/60166102688" target="_blank" rel="noreferrer">
-          WhatsApp
-        </a>{' '}
-        with your preferred date, time and number of guests.
+        Can! Pick a day, time and party size on the{' '}
+        <a href={pageLinks.reservations}>reservations page</a> and the booking
+        goes to the Kiara Bay team on WhatsApp.
       </>
     ),
   },

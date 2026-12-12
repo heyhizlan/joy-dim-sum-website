@@ -5,16 +5,23 @@ export const prerenderRoutes = [
   '/locations/',
   '/locations/kiara-bay-kepong/',
   '/menu/',
+  '/reservations/',
   '/faqs/',
   '/careers/',
 ] as const;
 
-/** Prerendered with noindex and kept out of the sitemap until they go live. */
-export const stagingRoutes = ['/staging/menu/', '/staging/reservations/'] as const;
+/**
+ * Old addresses that now forward to a live page. Each gets a small static
+ * page (noindex, meta refresh) so shared links keep working.
+ */
+export const legacyRedirects: Record<string, string> = {
+  '/locations/sentul/': '/locations/kiara-bay-kepong/',
+  '/full-menu/': '/menu/',
+  '/staging/menu/': '/menu/',
+  '/staging/reservations/': '/reservations/',
+};
 
-export type SiteRoute =
-  | (typeof prerenderRoutes)[number]
-  | (typeof stagingRoutes)[number];
+export type SiteRoute = (typeof prerenderRoutes)[number];
 
 export type RouteMeta = {
   path: SiteRoute;
@@ -59,12 +66,21 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
   },
   '/menu/': {
     path: '/menu/',
-    title: 'JOY Dim Sum Menu | Dim Sum & Pau in Kepong',
+    title: 'JOY Dim Sum Menu | Order Dim Sum & Pau Online, Kepong',
     description:
-      'Explore the JOY Dim Sum menu, including dim sum favourites, steamed dumplings, fluffy pau, savoury dishes, mains, tea and kopi in Kepong.',
+      'The full JOY Dim Sum menu: dim sum, pau, rice, ramen, tong shui and drinks. Add what you fancy and send your order to Kiara Bay on WhatsApp for takeaway or dine-in.',
     canonical: `${SITE_URL}/menu/`,
     ogImage: shareImage,
     ogImageAlt: 'JOY Dim Sum siew mai menu highlight on a yellow brand background',
+  },
+  '/reservations/': {
+    path: '/reservations/',
+    title: 'Book a Table | JOY Dim Sum Kiara Bay, Kepong',
+    description:
+      'Book a table at JOY Dim Sum Kiara Bay. Pick a day, time and party size and send your booking on WhatsApp. Open everyday, 8AM to 11PM.',
+    canonical: `${SITE_URL}/reservations/`,
+    ogImage: shareImage,
+    ogImageAlt: shareImageAlt,
   },
   '/faqs/': {
     path: '/faqs/',
@@ -84,24 +100,6 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
     ogImage: shareImage,
     ogImageAlt: shareImageAlt,
   },
-  '/staging/menu/': {
-    path: '/staging/menu/',
-    title: 'Order Online | JOY Dim Sum Menu, Kepong',
-    description:
-      'Add dim sum, pau, rice, ramen and drinks to your order, then send it to JOY Dim Sum Kiara Bay on WhatsApp for takeaway or dine-in.',
-    canonical: `${SITE_URL}/staging/menu/`,
-    ogImage: shareImage,
-    ogImageAlt: 'JOY Dim Sum siew mai menu highlight on a yellow brand background',
-  },
-  '/staging/reservations/': {
-    path: '/staging/reservations/',
-    title: 'Book a Table | JOY Dim Sum Kiara Bay, Kepong',
-    description:
-      'Book a table at JOY Dim Sum Kiara Bay. Pick a day, time and party size and send your booking on WhatsApp. Open everyday, 8AM to 11PM.',
-    canonical: `${SITE_URL}/staging/reservations/`,
-    ogImage: shareImage,
-    ogImageAlt: shareImageAlt,
-  },
 };
 
 export function normalizePathname(pathname: string): string {
@@ -111,14 +109,7 @@ export function normalizePathname(pathname: string): string {
 }
 
 export function isSiteRoute(pathname: string): pathname is SiteRoute {
-  return (
-    (prerenderRoutes as readonly string[]).includes(pathname) ||
-    (stagingRoutes as readonly string[]).includes(pathname)
-  );
-}
-
-export function isStagingRoute(pathname: string) {
-  return (stagingRoutes as readonly string[]).includes(normalizePathname(pathname));
+  return (prerenderRoutes as readonly string[]).includes(pathname);
 }
 
 export function getRouteMeta(pathname: string): RouteMeta {
@@ -183,7 +174,7 @@ function restaurant() {
       opens: outlet.openingHours.opens,
       closes: outlet.openingHours.closes,
     },
-    hasMenu: `${SITE_URL}/menu/#full-text-menu`,
+    hasMenu: `${SITE_URL}/menu/`,
     parentOrganization: { '@id': `${SITE_URL}/#organization` },
   };
 }
@@ -242,7 +233,7 @@ export function getStructuredData(pathname: string) {
       ['Does JOY Dim Sum serve dumplings?', 'Yes. Dumplings are part of the JOY Dim Sum menu, including steamed dim sum favourites with different fillings.'],
       ['Where can I find JOY Dim Sum?', 'Visit JOY Dim Sum at Kiara Bay in Kepong, Kuala Lumpur.'],
       ['What are the Kiara Bay opening hours?', 'JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 11pm.'],
-      ['Can I reserve a table?', 'Yes. Message the Kiara Bay team on WhatsApp with your preferred date, time and number of guests.'],
+      ['Can I reserve a table?', 'Yes. Book on the reservations page: pick a day, time and party size, and the booking goes to the Kiara Bay team on WhatsApp.'],
       ['Can I get directions from this website?', 'Yes. Use a Get Directions button to open the Kiara Bay outlet in Google Maps.'],
       ['Does JOY Dim Sum offer takeaway?', 'Takeaway availability can vary by item. Please check with the team before ordering.'],
       ['Can I see the full menu online?', 'The website shows the full menu and curated highlights. Ask the outlet team for current availability.'],
@@ -270,7 +261,7 @@ export function getStructuredData(pathname: string) {
     };
   }
 
-  if (path === '/staging/reservations/') {
+  if (path === '/reservations/') {
     return {
       '@context': 'https://schema.org',
       '@graph': [

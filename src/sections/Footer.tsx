@@ -2,12 +2,13 @@ import { Clock, MapPin } from 'lucide-react';
 import footerHeart from '../assets/seo/joy-dim-sum-yellow-half-heart-footer.svg';
 import logoYellow from '../../assets/Logo Masterfile/joydimsum-primary-yellow--rgb.svg';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../lib/SocialIcons';
+import { pageLinks } from '../lib/pageLinks';
 import { outlets, socialLinks } from '../lib/siteData';
 
 const footerNavigation = [
-  { label: 'Menu', href: '/menu/' },
-  { label: 'Reviews', href: '/#reviews' },
-  { label: 'Kiara Bay', href: '/locations/kiara-bay-kepong/' },
+  { label: 'Menu', href: pageLinks.menu },
+  { label: 'Reservations', href: pageLinks.reservations },
+  { label: 'Location', href: pageLinks.location },
   { label: 'Story', href: '/#about' },
   { label: 'News', href: '/#instagram' },
 ];
