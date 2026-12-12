@@ -1,0 +1,439 @@
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDownRight, CalendarCheck, Minus, Plus, X } from 'lucide-react';
+import Breadcrumbs from '../../components/Breadcrumbs';
+import MenuHeroCarousel from '../../components/MenuHeroCarousel';
+import OrderChit from '../../components/OrderChit';
+import Footer from '../../sections/Footer';
+import Navigation from '../../sections/Navigation';
+import { trackConversion } from '../../lib/analytics';
+import { orderCategories, type OrderItem, type OrderOption } from '../../lib/orderMenu';
+import { OrderProvider, useOrder } from '../../lib/orderStore';
+import { formatRinggit } from '../../lib/whatsapp';
+import { stagingLinks } from './stagingLinks';
+import '../../staging.css';
+
+/** Add button that turns into a − 2 + stepper once the dish is on the order. */
+function AddControl({
+  item,
+  option,
+  label,
+}: {
+  item: OrderItem;
+  option: OrderOption;
+  label: string;
+}) {
+  const { quantityOf, setQuantity, add } = useOrder();
+  const quantity = quantityOf(item.id, option.id);
+
+  if (quantity === 0) {
+    return (
+      <button
+        type="button"
+        className="joy-add"
+        onClick={() => add(item.id, option.id)}
+        aria-label={`Add ${label} to your order`}
+      >
+        <Plus aria-hidden="true" />
+        Add
+      </button>
+    );
+  }
+
+  return (
+    <div className="joy-stepper" role="group" aria-label={`${label} quantity`}>
+      <button
+        type="button"
+        onClick={() => setQuantity(item.id, option.id, quantity - 1)}
+        aria-label={`One less ${label}`}
+      >
+        <Minus aria-hidden="true" />
+      </button>
+      <output aria-live="polite">{quantity}</output>
+      <button
+        type="button"
+        onClick={() => add(item.id, option.id)}
+        aria-label={`One more ${label}`}
+      >
+        <Plus aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+/** A size pill (Small RM3.80 +) that becomes a stepper once it is on the order. */
+function VariantControl({ item, option }: { item: OrderItem; option: OrderOption }) {
+  const { quantityOf, setQuantity, add } = useOrder();
+  const quantity = quantityOf(item.id, option.id);
+  const label = `${item.name} (${option.label})`;
+
+  if (quantity === 0) {
+    return (
+      <button
+        type="button"
+        className="joy-variant"
+        onClick={() => add(item.id, option.id)}
+        aria-label={`Add ${label}, ${formatRinggit(option.price)}`}
+      >
+        <span>{option.label}</span>
+        <strong>{formatRinggit(option.price)}</strong>
+        <Plus aria-hidden="true" />
+      </button>
+    );
+  }
+
+  return (
+    <div className="joy-stepper joy-variant-stepper" role="group" aria-label={`${label} quantity`}>
+      <button
+        type="button"
+        onClick={() => setQuantity(item.id, option.id, quantity - 1)}
+        aria-label={`One less ${label}`}
+      >
+        <Minus aria-hidden="true" />
+      </button>
+      <span className="joy-variant-stepper__label">
+        {option.label}
+        <output aria-live="polite">{quantity}</output>
+      </span>
+      <button type="button" onClick={() => add(item.id, option.id)} aria-label={`One more ${label}`}>
+        <Plus aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+function Price({ item }: { item: OrderItem }) {
+  const [option] = item.options;
+  return (
+    <p className="joy-dish__price">
+      {formatRinggit(option.price)}
+      {item.portion && <span> / {item.portion}</span>}
+    </p>
+  );
+}
+
+function PhotoDish({ item }: { item: OrderItem }) {
+  const [option] = item.options;
+  return (
+    <article className={`joy-dish-card joy-dish-card--${item.photo?.tone ?? 'beige'}`}>
+      <div className="joy-dish-card__image">
+        <img
+          src={item.photo?.src}
+          alt={`A bamboo basket of ${item.name} at JOY Dim Sum`}
+          width="600"
+          height="540"
+          loading="lazy"
+        />
+      </div>
+      <div className="joy-dish-card__copy">
+        <h4>{item.name}</h4>
+        {item.description && <p className="joy-dish__description">{item.description}</p>}
+        <div className="joy-dish-card__buy">
+          <Price item={item} />
+          <AddControl item={item} option={option} label={item.name} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function DishRow({ item }: { item: OrderItem }) {
+  const hasVariants = item.options.length > 1;
+  const [option] = item.options;
+
+  return (
+    <li className="joy-dish-row">
+      <div className="joy-dish-row__copy">
+        <h4>{item.name}</h4>
+        {item.description && <p className="joy-dish__description">{item.description}</p>}
+      </div>
+      {hasVariants ? (
+        <ul className="joy-dish-row__variants" aria-label={`${item.name} sizes`}>
+          {item.options.map((variant) => (
+            <li key={variant.id}>
+              <VariantControl item={item} option={variant} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="joy-dish-row__buy">
+          <Price item={item} />
+          <AddControl item={item} option={option} label={item.name} />
+        </div>
+      )}
+    </li>
+  );
+}
+
+function CategoryNav({ activeId }: { activeId: string }) {
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active chip in view as the reader scrolls through the menu.
+  useEffect(() => {
+    const list = listRef.current;
+    const chip = list?.querySelector<HTMLAnchorElement>(`[data-category="${activeId}"]`);
+    if (!list || !chip) return;
+    const target = chip.offsetLeft - list.clientWidth / 2 + chip.clientWidth / 2;
+    list.scrollTo({ left: target, behavior: 'smooth' });
+  }, [activeId]);
+
+  return (
+    <nav className="joy-order-cats" aria-label="Menu categories">
+      <div ref={listRef} className="joy-order-cats__list">
+        {orderCategories.map((category) => (
+          <a
+            key={category.id}
+            href={`#${category.id}`}
+            data-category={category.id}
+            aria-current={activeId === category.id ? 'true' : undefined}
+          >
+            {category.label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+function useActiveCategory() {
+  const [activeId, setActiveId] = useState(orderCategories[0].id);
+
+  useEffect(() => {
+    const sections = orderCategories
+      .map((category) => document.getElementById(category.id))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActiveId(visible[0].target.id);
+      },
+      // A band just under the sticky nav and category bar.
+      { rootMargin: '-180px 0px -55% 0px' },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  return activeId;
+}
+
+/** Phone and tablet: a bar that shows the running total and opens the chit. */
+function OrderSheet() {
+  const { itemCount, subtotal, addedTick } = useOrder();
+  const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    const opener = openerRef.current;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+      opener?.focus();
+    };
+  }, [open]);
+
+  // Close the sheet if the last item is removed from inside it.
+  useEffect(() => {
+    if (itemCount === 0) setOpen(false);
+  }, [itemCount]);
+
+  return (
+    <>
+      {itemCount > 0 && (
+        <motion.button
+          ref={openerRef}
+          type="button"
+          className="joy-order-bar"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          key={reduceMotion ? 'bar' : `bar-${addedTick}`}
+          initial={reduceMotion ? false : { scale: 0.94 }}
+          animate={{ scale: 1 }}
+          transition={{ type: 'spring', stiffness: 520, damping: 18 }}
+        >
+          <span className="joy-order-bar__count" aria-hidden="true">
+            {itemCount}
+          </span>
+          <span className="joy-order-bar__label">View your order</span>
+          <strong>{formatRinggit(subtotal)}</strong>
+          <span className="sr-only">
+            , {itemCount} {itemCount === 1 ? 'item' : 'items'}
+          </span>
+        </motion.button>
+      )}
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="joy-order-sheet"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setOpen(false);
+            }}
+          >
+            <motion.div
+              className="joy-order-sheet__panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="order-sheet-title"
+              initial={reduceMotion ? false : { y: '100%' }}
+              animate={{ y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { y: '100%' }}
+              transition={{ type: 'spring', stiffness: 380, damping: 38 }}
+            >
+              <button
+                ref={closeRef}
+                type="button"
+                className="joy-order-sheet__close"
+                onClick={() => setOpen(false)}
+                aria-label="Close your order and keep browsing"
+              >
+                <X aria-hidden="true" />
+              </button>
+              <OrderChit headingId="order-sheet-title" />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+function OrderBoard() {
+  const activeId = useActiveCategory();
+
+  return (
+    <section id="order-menu" className="joy-order-board" aria-label="Menu and your order">
+      <div className="joy-section-shell joy-order-board__grid">
+        <div className="joy-order-board__menu">
+          <CategoryNav activeId={activeId} />
+
+          {orderCategories.map((category) => {
+            const withPhotos = category.items.filter((item) => item.photo);
+            const rows = category.items.filter((item) => !item.photo);
+            return (
+              <section
+                key={category.id}
+                id={category.id}
+                className="joy-order-category"
+                aria-labelledby={`${category.id}-title`}
+              >
+                <header className="joy-order-category__head">
+                  <h3 id={`${category.id}-title`}>{category.label}</h3>
+                  {category.note && <p>{category.note}</p>}
+                </header>
+
+                {withPhotos.length > 0 && (
+                  <div className="joy-order-category__photos">
+                    {withPhotos.map((item) => (
+                      <PhotoDish key={item.id} item={item} />
+                    ))}
+                  </div>
+                )}
+
+                {rows.length > 0 && (
+                  <ul className="joy-order-category__rows">
+                    {rows.map((item) => (
+                      <DishRow key={item.id} item={item} />
+                    ))}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
+        </div>
+
+        <aside className="joy-order-board__chit" aria-labelledby="order-aside-title">
+          <OrderChit headingId="order-aside-title" />
+        </aside>
+      </div>
+      <OrderSheet />
+    </section>
+  );
+}
+
+export default function OrderMenuPage() {
+  useEffect(() => {
+    trackConversion('menu_page_view', {
+      page_path: stagingLinks.menu,
+      page_title: 'JOY Dim Sum Menu (order online, staging)',
+    });
+  }, []);
+
+  return (
+    <OrderProvider>
+      <div className="min-h-screen bg-joy-cream joy-order-page">
+        <Navigation
+          linkOverrides={{ Menu: stagingLinks.menu }}
+          cta={{ label: 'Book a Table', href: stagingLinks.reservations }}
+        />
+        <main>
+          <section className="joy-page-hero" aria-labelledby="menu-page-title">
+            <div className="joy-page-hero__pattern" aria-hidden="true" />
+            <div className="joy-section-shell">
+              <Breadcrumbs light items={[{ label: 'Home', href: '/' }, { label: 'Menu' }]} />
+              <div className="joy-page-hero__grid">
+                <div className="joy-page-hero__copy">
+                  <p className="joy-section-kicker">Order ahead</p>
+                  <h1 id="menu-page-title">JOY Dim Sum Menu</h1>
+                  <ol className="joy-order-steps">
+                    <li>Add the baskets, bowls and drinks you want.</li>
+                    <li>Pick takeaway or dine-in, and a time.</li>
+                    <li>Send the list to Kiara Bay on WhatsApp. We reply to confirm.</li>
+                  </ol>
+                  <div className="joy-page-hero__actions">
+                    <a className="joy-button joy-button--primary" href="#order-menu">
+                      Start your order
+                      <ArrowDownRight aria-hidden="true" />
+                    </a>
+                    <a className="joy-button joy-button--secondary" href={stagingLinks.reservations}>
+                      Book a table
+                      <CalendarCheck aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+                <MenuHeroCarousel />
+              </div>
+            </div>
+          </section>
+
+          <OrderBoard />
+
+          <section className="joy-page-links" aria-labelledby="menu-next-title">
+            <div className="joy-section-shell joy-page-links__inner">
+              <div>
+                <p className="joy-section-kicker">Eating in?</p>
+                <h2 id="menu-next-title">Save the table too</h2>
+                <p>
+                  Coming with the makan gang? Book your table on WhatsApp so there is
+                  space waiting when you arrive.
+                </p>
+              </div>
+              <div className="joy-page-links__actions">
+                <a href={stagingLinks.reservations}>Book a table</a>
+              </div>
+            </div>
+          </section>
+        </main>
+        <Footer />
+      </div>
+    </OrderProvider>
+  );
+}

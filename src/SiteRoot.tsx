@@ -5,6 +5,8 @@ import { outlets } from './lib/siteData';
 import LandingPage from './pages/LandingPage';
 import FaqPage from './pages/FaqPage';
 import CareersPage from './pages/CareersPage';
+import OrderMenuPage from './pages/staging/OrderMenuPage';
+import ReservationPage from './pages/staging/ReservationPage';
 import LocationsIndexPage from './pages/LocationsIndexPage';
 import MenuPage from './pages/MenuPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -82,6 +84,12 @@ export default function SiteRoot({
       break;
     case '/careers/':
       page = <CareersPage />;
+      break;
+    case '/staging/menu/':
+      page = <OrderMenuPage />;
+      break;
+    case '/staging/reservations/':
+      page = <ReservationPage />;
       break;
     default:
       page = <NotFoundPage />;

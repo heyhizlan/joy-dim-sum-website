@@ -32,6 +32,7 @@ const serverModule = await import(pathToFileURL(serverEntryPath).href);
 const {
   render,
   prerenderRoutes,
+  stagingRoutes = [],
   MAINTENANCE_MODE,
 } = serverModule;
 
@@ -70,9 +71,11 @@ function replaceMeta(html, kind, key, value) {
 
 function renderDocument(pathname) {
   const { appHtml, metadata, structuredData } = render(pathname);
-  const robotsDirective = MAINTENANCE_MODE
-    ? 'noindex, nofollow'
-    : 'index, follow, max-image-preview:large';
+  // Staging routes are reachable by link for review but never indexed.
+  const robotsDirective =
+    MAINTENANCE_MODE || stagingRoutes.includes(pathname)
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large';
 
   let html = template
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
@@ -110,7 +113,7 @@ function renderDocument(pathname) {
   return html;
 }
 
-const routes = MAINTENANCE_MODE ? ['/'] : prerenderRoutes;
+const routes = MAINTENANCE_MODE ? ['/'] : [...prerenderRoutes, ...stagingRoutes];
 
 for (const route of routes) {
   const outputDirectory =

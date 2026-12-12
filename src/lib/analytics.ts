@@ -8,7 +8,9 @@ export type ConversionEvent =
   | 'get_directions_click'
   | 'whatsapp_click'
   | 'menu_page_view'
-  | 'careers_apply_click';
+  | 'careers_apply_click'
+  | 'order_whatsapp_click'
+  | 'reservation_whatsapp_click';
 
 /**
  * Sends a conversion event straight to GA4 (G-N644GDSP1K, property

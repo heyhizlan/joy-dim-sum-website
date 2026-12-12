@@ -9,7 +9,12 @@ export const prerenderRoutes = [
   '/careers/',
 ] as const;
 
-export type SiteRoute = (typeof prerenderRoutes)[number];
+/** Prerendered with noindex and kept out of the sitemap until they go live. */
+export const stagingRoutes = ['/staging/menu/', '/staging/reservations/'] as const;
+
+export type SiteRoute =
+  | (typeof prerenderRoutes)[number]
+  | (typeof stagingRoutes)[number];
 
 export type RouteMeta = {
   path: SiteRoute;
@@ -79,6 +84,24 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
     ogImage: shareImage,
     ogImageAlt: shareImageAlt,
   },
+  '/staging/menu/': {
+    path: '/staging/menu/',
+    title: 'Order Online | JOY Dim Sum Menu, Kepong',
+    description:
+      'Add dim sum, pau, rice, ramen and drinks to your order, then send it to JOY Dim Sum Kiara Bay on WhatsApp for takeaway or dine-in.',
+    canonical: `${SITE_URL}/staging/menu/`,
+    ogImage: shareImage,
+    ogImageAlt: 'JOY Dim Sum siew mai menu highlight on a yellow brand background',
+  },
+  '/staging/reservations/': {
+    path: '/staging/reservations/',
+    title: 'Book a Table | JOY Dim Sum Kiara Bay, Kepong',
+    description:
+      'Book a table at JOY Dim Sum Kiara Bay. Pick a day, time and party size and send your booking on WhatsApp. Open everyday, 8AM to 11PM.',
+    canonical: `${SITE_URL}/staging/reservations/`,
+    ogImage: shareImage,
+    ogImageAlt: shareImageAlt,
+  },
 };
 
 export function normalizePathname(pathname: string): string {
@@ -88,7 +111,14 @@ export function normalizePathname(pathname: string): string {
 }
 
 export function isSiteRoute(pathname: string): pathname is SiteRoute {
-  return prerenderRoutes.includes(pathname as SiteRoute);
+  return (
+    (prerenderRoutes as readonly string[]).includes(pathname) ||
+    (stagingRoutes as readonly string[]).includes(pathname)
+  );
+}
+
+export function isStagingRoute(pathname: string) {
+  return (stagingRoutes as readonly string[]).includes(normalizePathname(pathname));
 }
 
 export function getRouteMeta(pathname: string): RouteMeta {
@@ -236,6 +266,20 @@ export function getStructuredData(pathname: string) {
             acceptedAnswer: { '@type': 'Answer', text },
           })),
         },
+      ],
+    };
+  }
+
+  if (path === '/staging/reservations/') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        webPage(meta, 'Book a table at JOY Dim Sum'),
+        breadcrumbs([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Book a table', url: meta.canonical },
+        ]),
+        restaurant(),
       ],
     };
   }

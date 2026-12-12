@@ -4,6 +4,35 @@ All notable changes to the JOY Dim Sum website are documented here.
 
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Two new pages on staging routes for review. They are prerendered with
+`noindex`, left out of the sitemap and not linked from the live pages yet.
+
+### Added
+
+- **Book a table at `/staging/reservations/`.** Pick a day (next 14 days or
+  a date picker), a time slot from 8AM to 10PM in 30-minute steps (past
+  slots today are crossed out), the number of guests, a name and notes. The
+  page shows the message, then opens WhatsApp to 016-610 2688 with it filled
+  in. Name and time are required before WhatsApp opens.
+- **Order-online menu at `/staging/menu/`.** The revamped menu: every item
+  from `menuData.ts` can be added to an order, with basket photos for the
+  dim sum and pau, size pills for drinks (Small, Regular, Cold), a sticky
+  category bar and an order chit beside the menu (a bar and bottom sheet on
+  phones and tablets). Checkout picks takeaway or dine-in, a time, a name and
+  kitchen notes, then opens WhatsApp with the itemised list and an estimated
+  total. The order is kept in the browser between visits.
+- **`order_whatsapp_click` and `reservation_whatsapp_click` GA4 events** on
+  the two WhatsApp buttons.
+- **`npm run build:preview`** builds each staging page as a standalone folder
+  in `dist-preview/` (relative paths, no analytics) for private preview links.
+
+### Changed
+
+- `Navigation` takes an optional `cta` and `linkOverrides`, so the staging
+  pages can show Book a Table or Order Online and point Menu at the new page.
+
 ## [1.6.2] - 2026-11-22
 
 GA4 tracking restored after it went quiet from 11 Nov.

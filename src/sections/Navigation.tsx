@@ -15,9 +15,18 @@ const navLinks = [
 
 export default function Navigation({
   lightOnLoad = false,
+  linkOverrides,
+  cta = { label: 'Find Location', href: '/locations/kiara-bay-kepong/' },
 }: {
   lightOnLoad?: boolean;
+  /** Point a nav label somewhere else, e.g. Menu to a staging route. */
+  linkOverrides?: Partial<Record<string, string>>;
+  cta?: { label: string; href: string };
 }) {
+  const links = navLinks.map((link) => ({
+    ...link,
+    href: linkOverrides?.[link.label] ?? link.href,
+  }));
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -79,7 +88,7 @@ export default function Navigation({
             </a>
 
             <div className="joy-nav__links">
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <a
                   key={link.label}
                   className={`joy-nav__link${link.hiring ? ' joy-nav__link--hiring' : ''}`}
@@ -91,8 +100,8 @@ export default function Navigation({
               ))}
             </div>
 
-            <a className="joy-nav__cta" href="/locations/kiara-bay-kepong/">
-              Find Location
+            <a className="joy-nav__cta" href={cta.href}>
+              {cta.label}
             </a>
 
             <button
@@ -120,7 +129,7 @@ export default function Navigation({
             transition={{ duration: 0.28 }}
           >
             <div className="joy-mobile-nav__links">
-              {navLinks.map((link, index) => (
+              {links.map((link, index) => (
                 <motion.a
                   key={link.label}
                   href={link.href}
