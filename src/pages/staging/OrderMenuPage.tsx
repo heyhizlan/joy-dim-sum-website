@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, CalendarCheck, Minus, Plus, X } from 'lucide-react';
+import { ArrowDownRight, ArrowLeft, ArrowRight, CalendarCheck, Minus, Plus, X } from 'lucide-react';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import MenuHeroCarousel from '../../components/MenuHeroCarousel';
 import OrderChit from '../../components/OrderChit';
@@ -167,6 +167,8 @@ function DishRow({ item }: { item: OrderItem }) {
 
 function CategoryNav({ activeId }: { activeId: string }) {
   const listRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ x: number; scrollLeft: number; moved: boolean } | null>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
 
   // Keep the active chip in view as the reader scrolls through the menu.
   useEffect(() => {
@@ -177,20 +179,100 @@ function CategoryNav({ activeId }: { activeId: string }) {
     list.scrollTo({ left: target, behavior: 'smooth' });
   }, [activeId]);
 
+  // Grey out an arrow once the row can't scroll further that way.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const update = () =>
+      setEdges({
+        start: list.scrollLeft <= 2,
+        end: list.scrollLeft + list.clientWidth >= list.scrollWidth - 2,
+      });
+    update();
+    list.addEventListener('scroll', update, { passive: true });
+    const resizeObserver = new ResizeObserver(update);
+    resizeObserver.observe(list);
+    return () => {
+      list.removeEventListener('scroll', update);
+      resizeObserver.disconnect();
+    };
+  }, []);
+
+  const scrollRow = (direction: -1 | 1) => {
+    const list = listRef.current;
+    list?.scrollBy({ left: direction * list.clientWidth * 0.7, behavior: 'smooth' });
+  };
+
+  // Touch scrolls the row natively. A mouse can drag it too.
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !listRef.current) return;
+    dragRef.current = { x: event.clientX, scrollLeft: listRef.current.scrollLeft, moved: false };
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const list = listRef.current;
+    if (!drag || !list) return;
+    const distance = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(distance) < 6) return;
+    if (!drag.moved) list.setPointerCapture(event.pointerId);
+    drag.moved = true;
+    list.scrollLeft = drag.scrollLeft - distance;
+  };
+
+  const endDrag = () => {
+    // Leave the flag set until the click that follows a drag is swallowed.
+    window.setTimeout(() => {
+      dragRef.current = null;
+    }, 0);
+  };
+
   return (
     <nav className="joy-order-cats" aria-label="Menu categories">
-      <div ref={listRef} className="joy-order-cats__list">
+      <button
+        type="button"
+        className="joy-order-cats__arrow"
+        onClick={() => scrollRow(-1)}
+        disabled={edges.start}
+        aria-label="Show earlier categories"
+      >
+        <ArrowLeft aria-hidden="true" />
+      </button>
+      <div
+        ref={listRef}
+        className="joy-order-cats__list"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={(event) => {
+          if (dragRef.current?.moved) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}
+      >
         {orderCategories.map((category) => (
           <a
             key={category.id}
             href={`#${category.id}`}
             data-category={category.id}
             aria-current={activeId === category.id ? 'true' : undefined}
+            draggable={false}
           >
             {category.label}
           </a>
         ))}
       </div>
+      <button
+        type="button"
+        className="joy-order-cats__arrow"
+        onClick={() => scrollRow(1)}
+        disabled={edges.end}
+        aria-label="Show more categories"
+      >
+        <ArrowRight aria-hidden="true" />
+      </button>
     </nav>
   );
 }
