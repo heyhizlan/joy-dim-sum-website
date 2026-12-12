@@ -106,7 +106,7 @@ function Price({ item }: { item: OrderItem }) {
   return (
     <p className="joy-dish__price">
       {formatRinggit(option.price)}
-      {item.portion && <span> / {item.portion}</span>}
+      {item.portion && <span className="joy-dish__portion">{item.portion}</span>}
     </p>
   );
 }
@@ -321,23 +321,44 @@ function CategoryNav({ activeId }: { activeId: string }) {
 function useActiveCategory() {
   const [activeId, setActiveId] = useState(orderCategories[0].id);
 
+  // The active category is the last one whose heading has passed a line just
+  // under the sticky nav and category bar (sections scroll to 165-180px).
+  // Measured on scroll rather than from IntersectionObserver entries, which
+  // only report sections that changed and can leave the previous one active
+  // after a jump from the category bar.
   useEffect(() => {
     const sections = orderCategories
       .map((category) => document.getElementById(category.id))
       .filter((section): section is HTMLElement => Boolean(section));
+    if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      // A band just under the sticky nav and category bar.
-      { rootMargin: '-180px 0px -55% 0px' },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const LINE = 200;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= LINE) current = section;
+      }
+      // At the very end of the page the last section may never reach the line.
+      const last = sections[sections.length - 1];
+      if (atBottom && last.getBoundingClientRect().top < window.innerHeight) current = last;
+      setActiveId(current.id);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return activeId;

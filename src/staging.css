@@ -614,6 +614,7 @@
   flex: 1;
   flex-direction: column;
   padding: 1rem 1.1rem 1.15rem;
+  container: dish-copy / inline-size;
 }
 
 .joy-dish-card h4 {
@@ -649,20 +650,28 @@
   padding-top: 1rem;
 }
 
+/* Price over portion, so a long portion ("2 rolls") never pushes the Add
+   button out of the card. */
 .joy-dish__price {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
   margin: 0;
   color: var(--joy-price);
   font-family: 'SN Pro', sans-serif;
   font-size: 1.12rem;
   font-weight: 780;
+  line-height: 1.15;
   white-space: nowrap;
 }
 
-.joy-dish__price span {
+.joy-dish__portion {
+  overflow: hidden;
   color: #6F655C;
   font-family: 'Cal Sans Text UI', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  text-overflow: ellipsis;
 }
 
 /* Sizes (Small, Regular, Cold): one pill each, label over price. */
@@ -712,6 +721,41 @@
   font-size: 0.88rem;
   font-weight: 780;
   line-height: 1.2;
+}
+
+/* Narrow cards (three columns beside the order chit, small phones): tighter
+   pills so three prices still clear their borders. */
+@container dish-copy (max-width: 215px) {
+  .joy-dish-card .joy-dish-card__variants {
+    gap: 0.3rem;
+  }
+
+  .joy-dish-card .joy-variant {
+    padding: 0 0.1rem;
+  }
+
+  .joy-dish-card .joy-variant span {
+    font-size: 0.7rem;
+  }
+
+  .joy-dish-card .joy-variant strong {
+    font-size: 0.8rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+@container dish-copy (max-width: 185px) {
+  .joy-dish-card .joy-dish-card__variants {
+    gap: 0.25rem;
+  }
+
+  .joy-dish-card .joy-variant span {
+    font-size: 0.66rem;
+  }
+
+  .joy-dish-card .joy-variant strong {
+    font-size: 0.74rem;
+  }
 }
 
 .joy-variant:hover {
@@ -1209,8 +1253,8 @@
     font-size: 0.98rem;
   }
 
-  .joy-dish__price span {
-    font-size: 0.76rem;
+  .joy-dish__portion {
+    font-size: 0.74rem;
   }
 
   .joy-add {
@@ -1269,6 +1313,18 @@
 @media (max-width: 560px) {
   .joy-order-bar {
     left: 16px;
+  }
+}
+
+/* Smallest phones: a slightly smaller photo leaves room for three size pills. */
+@media (max-width: 360px) {
+  .joy-dish-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .joy-dish-card__image {
+    width: 80px;
   }
 }
 

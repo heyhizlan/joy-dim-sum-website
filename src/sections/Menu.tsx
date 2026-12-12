@@ -9,7 +9,7 @@ const photo = (menuName: string) => dishPhoto(menuName) ?? '';
 export const featuredFood = [
   {
     category: 'Dim Sum',
-    name: 'Chicken Siew Mai',
+    name: 'Green Siew Mai',
     price: 'RM8.80',
     image: photo('Green Siew Mai'),
     story: 'Juicy chicken siew mai, steamed and ready to share. Four in the basket, so settle the last one nicely.',
@@ -17,7 +17,7 @@ export const featuredFood = [
   },
   {
     category: 'Dim Sum',
-    name: 'Otak-otak Dumpling',
+    name: 'Otak Otak Dumpling',
     price: 'RM8.80',
     image: photo('Otak Otak Dumpling'),
     story: 'A little spicy, a little smoky and wrapped up in one steamy bite. Otak-otak flavour, dim sum style.',
@@ -33,7 +33,7 @@ export const featuredFood = [
   },
   {
     category: 'Dim Sum',
-    name: 'Scallop Dumpling',
+    name: '3 Colors Scallop Dumpling',
     price: 'RM16.80',
     image: photo('3 Colors Scallop Dumpling'),
     story: 'Three colourful dumplings arrive. Three empty spots appear. Wah, that was fast.',
@@ -49,7 +49,7 @@ export const featuredFood = [
   },
   {
     category: 'Pau',
-    name: 'Siew Long Pau',
+    name: 'Siew Loong Pau',
     price: 'RM13.80',
     image: photo('Siew Loong Pau'),
     story: 'Soft, fluffy pau with a savoury filling. Pull one apart while it is warm and share if you can.',
@@ -57,9 +57,9 @@ export const featuredFood = [
   },
   {
     category: 'Pau',
-    name: 'Salted Egg Pau',
+    name: 'Lava Salted Egg Pau',
     price: 'RM14.80',
-    image: photo('Salted Egg Pau Lava'),
+    image: photo('Lava Salted Egg Pau'),
     story: 'Soft pau with rich, creamy salted egg filling. Better order another basket because this one goes fast.',
     tone: 'yellow',
   },
@@ -83,7 +83,7 @@ export const featuredFood = [
     category: 'Dim Sum',
     name: 'Dragonfruit Dumpling',
     price: 'RM16.80',
-    image: photo('Dragon Fruit Dumpling'),
+    image: photo('Dragonfruit Dumpling'),
     story: 'Bright on the table and delicate in every bite. Order a basket and watch everybody reach in.',
     tone: 'pink',
   },

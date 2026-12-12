@@ -68,6 +68,14 @@ Two new pages on staging routes for review. They are prerendered with
 - **Not orderable online:** Curry Cheong Fun Classic, Buttermilk Cheong Fun
   Classic and Polo Bun Only are hidden from the order page (`notOrderable`
   in `src/lib/orderMenu.ts`). They stay on the printed and text menus.
+- **Menu names follow the JOY list.** 40 items renamed in `menuData.ts`, for
+  example "Duck Spring Roll" is now "Spring Roll (2 Rolls)", "Salted Egg Pau
+  Lava" is "Lava Salted Egg Pau", "Curry Ramen - Seafood" is "Curry Ramen with
+  Seafood" and "Nasi Lemak + Ayam Goreng" is "Nasi Lemak with Ayam Goreng".
+  Where the piece count moved into the name, it left the price so it is not
+  shown twice. The matching photos are renamed with them, and the homepage
+  "Pick Your Basket" cards use the same names (Green Siew Mai, Otak Otak
+  Dumpling, 3 Colors Scallop Dumpling, Siew Loong Pau, Lava Salted Egg Pau).
 - **New dish photos across the site.** 81 square 500x500 photos from the JOY
   menu shoot live in `src/assets/dishes/`, named after each menu item
   (`joy-dim-sum-<item-slug>.webp`) and looked up by name through
@@ -76,6 +84,18 @@ Two new pages on staging routes for review. They are prerendered with
   the maintenance page stickers and the staging order menu. The 16 old
   cut-outs and their PNG copies are removed. Still without a photo: the two
   Cheong Fun Classics, Polo Bun Only and all drinks.
+
+### Fixed
+
+- **Order page QA.** On the dish cards the price now sits over its portion,
+  so a long portion such as "2 rolls" no longer pushes the Add button past
+  the card edge (seen around 1280px and 820px). Size pills tighten on narrow
+  cards (a container query on the card copy) and the photo shrinks to 80px
+  on phones under 360px, so three prices always clear their borders. The
+  category bar now highlights the category you jumped to, not the one above
+  it (the active category is measured on scroll instead of read from
+  IntersectionObserver entries). The saved order survives a reload: the
+  save no longer runs in the same pass as the restore and wipes it.
 
 ## [1.6.2] - 2026-11-22
 

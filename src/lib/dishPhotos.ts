@@ -1,6 +1,6 @@
 // Square 500x500 dish photos from the JOY menu shoot, one per menu item.
 // Files live in src/assets/dishes/ and are named after the menu item:
-// "Dragon Fruit Dumpling" -> joy-dim-sum-dragon-fruit-dumpling.webp.
+// "Salad Prawn (3pcs)" -> joy-dim-sum-salad-prawn-3pcs.webp.
 // To add a photo, drop a square webp there under the item's slug.
 
 /** The URL-safe form of a menu name, also used for order item ids. */

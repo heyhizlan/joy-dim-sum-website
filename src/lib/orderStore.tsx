@@ -4,7 +4,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -73,7 +72,9 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [details, setDetails] = useState<OrderDetails>(defaultDetails);
   const [addedTick, setAddedTick] = useState(0);
-  const loaded = useRef(false);
+  // State, not a ref: the save effect must not run in the same commit as the
+  // restore, or it writes the empty starting order over the saved one.
+  const [loaded, setLoaded] = useState(false);
 
   // Restore after hydration so the prerendered markup (an empty order) matches.
   useEffect(() => {
@@ -82,11 +83,11 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       setQuantities(saved.quantities);
       setDetails((current) => ({ ...current, name: saved.name }));
     }
-    loaded.current = true;
+    setLoaded(true);
   }, []);
 
   useEffect(() => {
-    if (!loaded.current) return;
+    if (!loaded) return;
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
@@ -95,7 +96,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     } catch {
       // Private mode or storage disabled: the order still works for this visit.
     }
-  }, [quantities, details.name]);
+  }, [loaded, quantities, details.name]);
 
   const setQuantity = useCallback((itemId: string, optionId: string, quantity: number) => {
     const key = lineKey(itemId, optionId);
