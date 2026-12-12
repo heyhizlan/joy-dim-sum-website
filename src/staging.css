@@ -386,12 +386,10 @@
   flex: none;
   overflow: hidden;
   border-bottom: 2px solid var(--joy-ink);
+  /* Same light grey the photos are shot on, so slow loads don't flash. */
+  background: #E9E9EA;
 }
 
-.joy-dish-card--yellow .joy-dish-card__image { background: #FFCC29; }
-.joy-dish-card--pink .joy-dish-card__image { background: #ED7E8B; }
-.joy-dish-card--green .joy-dish-card__image { background: #1D552B; }
-.joy-dish-card--beige .joy-dish-card__image { background: #E5DAC6; }
 /* No photo yet: a soft pastel grey square. */
 .joy-dish-card--empty .joy-dish-card__image { background: #E7E5E2; }
 

@@ -1,25 +1,17 @@
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, FileText } from 'lucide-react';
-import chickenSiewMai from '../assets/seo/joy-dim-sum-chicken-siew-mai.webp';
-import otakOtakDumpling from '../assets/seo/joy-dim-sum-otak-otak-dumpling.webp';
-import lohMaiKai from '../assets/seo/joy-dim-sum-loh-mai-kai-kuala-lumpur.webp';
-import scallopDumpling from '../assets/seo/joy-dim-sum-scallop-dumpling-2.webp';
-import shanghaiDumpling from '../assets/seo/joy-dim-sum-shanghai-dumpling-2.webp';
-import siewLongPau from '../assets/seo/joy-dim-sum-siew-long-pau.webp';
-import dragonfruitDumpling from '../assets/seo/joy-dim-sum-dragonfruit-dumpling.webp';
-import pandanKayaPau from '../assets/seo/joy-dim-sum-pandan-kaya-pau-kuala-lumpur.webp';
-import redBeanPau from '../assets/seo/joy-dim-sum-red-bean-pau-kuala-lumpur.webp';
-import saltedEggPau from '../assets/seo/joy-dim-sum-salted-egg-pau-kuala-lumpur.webp';
+import { DISH_PHOTO_SIZE, dishPhoto } from '../lib/dishPhotos';
+
+// Square photos come from src/assets/dishes, looked up by the menuData.ts name.
+const photo = (menuName: string) => dishPhoto(menuName) ?? '';
 
 export const featuredFood = [
   {
     category: 'Dim Sum',
     name: 'Chicken Siew Mai',
     price: 'RM8.80',
-    image: chickenSiewMai,
-    width: 1157,
-    height: 1043,
+    image: photo('Green Siew Mai'),
     story: 'Juicy chicken siew mai, steamed and ready to share. Four in the basket, so settle the last one nicely.',
     tone: 'yellow',
   },
@@ -27,9 +19,7 @@ export const featuredFood = [
     category: 'Dim Sum',
     name: 'Otak-otak Dumpling',
     price: 'RM8.80',
-    image: otakOtakDumpling,
-    width: 1157,
-    height: 1043,
+    image: photo('Otak Otak Dumpling'),
     story: 'A little spicy, a little smoky and wrapped up in one steamy bite. Otak-otak flavour, dim sum style.',
     tone: 'pink',
   },
@@ -37,9 +27,7 @@ export const featuredFood = [
     category: 'Dim Sum',
     name: 'Loh Mai Kai',
     price: 'RM8.80',
-    image: lohMaiKai,
-    width: 1144,
-    height: 1051,
+    image: photo('Loh Mai Kai'),
     story: 'Warm, savoury and extra satisfying. Sharing is good, but ordering one each also can.',
     tone: 'green',
   },
@@ -47,9 +35,7 @@ export const featuredFood = [
     category: 'Dim Sum',
     name: 'Scallop Dumpling',
     price: 'RM16.80',
-    image: scallopDumpling,
-    width: 1145,
-    height: 1025,
+    image: photo('3 Colors Scallop Dumpling'),
     story: 'Three colourful dumplings arrive. Three empty spots appear. Wah, that was fast.',
     tone: 'beige',
   },
@@ -57,9 +43,7 @@ export const featuredFood = [
     category: 'Dim Sum',
     name: 'Shanghai Dumpling',
     price: 'RM13.80',
-    image: shanghaiDumpling,
-    width: 1157,
-    height: 1043,
+    image: photo('Shanghai Dumpling'),
     story: 'Careful with the first bite. Juicy inside! Take your time, the rest can wait awhile.',
     tone: 'yellow',
   },
@@ -67,9 +51,7 @@ export const featuredFood = [
     category: 'Pau',
     name: 'Siew Long Pau',
     price: 'RM13.80',
-    image: siewLongPau,
-    width: 1157,
-    height: 1043,
+    image: photo('Siew Loong Pau'),
     story: 'Soft, fluffy pau with a savoury filling. Pull one apart while it is warm and share if you can.',
     tone: 'pink',
   },
@@ -77,9 +59,7 @@ export const featuredFood = [
     category: 'Pau',
     name: 'Salted Egg Pau',
     price: 'RM14.80',
-    image: saltedEggPau,
-    width: 972,
-    height: 821,
+    image: photo('Salted Egg Pau Lava'),
     story: 'Soft pau with rich, creamy salted egg filling. Better order another basket because this one goes fast.',
     tone: 'yellow',
   },
@@ -87,9 +67,7 @@ export const featuredFood = [
     category: 'Pau',
     name: 'Pandan Kaya Pau',
     price: 'RM8.80',
-    image: pandanKayaPau,
-    width: 1033,
-    height: 864,
+    image: photo('Pandan Kaya Pau'),
     story: 'Fluffy pandan pau with sweet kaya filling. Sedap with tea and perfect for a slow breakfast.',
     tone: 'green',
   },
@@ -97,9 +75,7 @@ export const featuredFood = [
     category: 'Pau',
     name: 'Red Bean Pau',
     price: 'RM10.80',
-    image: redBeanPau,
-    width: 986,
-    height: 837,
+    image: photo('Red Bean Pau'),
     story: 'Soft, gently sweet and very comforting. Nice with tea when nobody is rushing anywhere.',
     tone: 'beige',
   },
@@ -107,9 +83,7 @@ export const featuredFood = [
     category: 'Dim Sum',
     name: 'Dragonfruit Dumpling',
     price: 'RM16.80',
-    image: dragonfruitDumpling,
-    width: 1157,
-    height: 1043,
+    image: photo('Dragon Fruit Dumpling'),
     story: 'Bright on the table and delicate in every bite. Order a basket and watch everybody reach in.',
     tone: 'pink',
   },
@@ -200,9 +174,9 @@ export default function Menu({
             <div className="joy-food-card__image">
               <img
                 src={food.image}
-                alt={'A bamboo basket of ' + food.name + ' at JOY Dim Sum Kuala Lumpur'}
-                width={food.width}
-                height={food.height}
+                alt={food.name + ' at JOY Dim Sum Kuala Lumpur'}
+                width={DISH_PHOTO_SIZE}
+                height={DISH_PHOTO_SIZE}
                 loading="lazy"
               />
             </div>

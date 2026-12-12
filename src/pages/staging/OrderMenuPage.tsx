@@ -9,6 +9,7 @@ import Navigation from '../../sections/Navigation';
 import { trackConversion } from '../../lib/analytics';
 import { orderCategories, type OrderItem, type OrderOption } from '../../lib/orderMenu';
 import { OrderProvider, useOrder } from '../../lib/orderStore';
+import { DISH_PHOTO_SIZE } from '../../lib/dishPhotos';
 import { formatRinggit } from '../../lib/whatsapp';
 import { stagingLinks } from './stagingLinks';
 import '../../staging.css';
@@ -115,17 +116,16 @@ function Price({ item }: { item: OrderItem }) {
 function DishCard({ item }: { item: OrderItem }) {
   const hasVariants = item.options.length > 1;
   const [option] = item.options;
-  const tone = item.photo?.tone ?? 'empty';
 
   return (
-    <li className={`joy-dish-card joy-dish-card--${tone}`}>
+    <li className={`joy-dish-card${item.photo ? '' : ' joy-dish-card--empty'}`}>
       <div className="joy-dish-card__image">
         {item.photo && (
           <img
-            src={item.photo.src}
-            alt={`A bamboo basket of ${item.name} at JOY Dim Sum`}
-            width="600"
-            height="600"
+            src={item.photo}
+            alt={`${item.name} at JOY Dim Sum`}
+            width={DISH_PHOTO_SIZE}
+            height={DISH_PHOTO_SIZE}
             loading="lazy"
           />
         )}

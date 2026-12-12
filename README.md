@@ -27,6 +27,10 @@ npm run build:preview
 
 Builds each staging page (`/staging/menu/`, `/staging/reservations/`) into `dist-preview/<page>/` with relative paths and no analytics, ready to host as a private preview.
 
+## Dish photos
+
+Square menu photos live in `src/assets/dishes/` as `joy-dim-sum-<item-slug>.webp`, where the slug is the item's name in `src/lib/menuData.ts`, lowercased, `&` as `and`, everything else non-alphanumeric as `-` (e.g. "Nasi Kaw-Kaw + BBQ Chicken" → `joy-dim-sum-nasi-kaw-kaw-bbq-chicken.webp`). Drop a new 500x500 webp in with the right name and it shows up on the order menu automatically; items without one get a grey square.
+
 ## Deployment
 
 Every push to `main` automatically builds and deploys the website to GitHub Pages through the workflow in `.github/workflows/deploy-pages.yml`.

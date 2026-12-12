@@ -36,6 +36,14 @@ Two new pages on staging routes for review. They are prerendered with
 
 - `Navigation` takes an optional `cta` and `linkOverrides`, so the staging
   pages can show Book a Table or Order Online and point Menu at the new page.
+- **New dish photos across the site.** 81 square 500x500 photos from the JOY
+  menu shoot live in `src/assets/dishes/`, named after each menu item
+  (`joy-dim-sum-<item-slug>.webp`) and looked up by name through
+  `src/lib/dishPhotos.ts`. They replace the old cut-out basket photos on the
+  homepage "Pick Your Basket" cards (now a framed square that tilts on hover),
+  the maintenance page stickers and the staging order menu. The 13 old
+  cut-outs and their PNG copies are removed. Still without a photo: the two
+  Cheong Fun Classics, Polo Bun Only and all drinks.
 
 ## [1.6.2] - 2026-11-22
 

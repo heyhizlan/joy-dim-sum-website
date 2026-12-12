@@ -7,10 +7,7 @@ import {
 } from 'lucide-react';
 import logoYellow from '../assets/Logo Masterfile/joydimsum-primary-yellow--rgb.svg';
 import logoContainerOutlineAccent from '../assets/Logo Masterfile/joydimsum-container-outline-accent--rgb.svg';
-import siewMai from './assets/seo/joy-dim-sum-siew-mai-kuala-lumpur.webp';
-import harKau from './assets/seo/joy-dim-sum-har-kau-kuala-lumpur.webp';
-import chickenPau from './assets/seo/joy-dim-sum-chicken-pau-kuala-lumpur.webp';
-import gulaMelakaMantau from './assets/seo/joy-dim-sum-gula-melaka-mantau-kuala-lumpur.webp';
+import { DISH_PHOTO_SIZE, dishPhoto } from './lib/dishPhotos';
 import { kiaraBayMapsUrl } from './lib/siteData';
 import { FacebookIcon, InstagramIcon } from './lib/SocialIcons';
 
@@ -30,31 +27,27 @@ const outlets = [
 
 const stickers = [
   {
-    image: siewMai,
+    image: dishPhoto('Green Siew Mai') ?? '',
     alt: 'Siew mai dim sum sticker',
-    width: 1184,
-    height: 1070,
+
     className: 'joy-maintenance__sticker--siew-mai',
   },
   {
-    image: harKau,
+    image: dishPhoto('3 Colors Har Kau') ?? '',
     alt: 'Har kau dim sum sticker',
-    width: 1210,
-    height: 1084,
+
     className: 'joy-maintenance__sticker--har-kau',
   },
   {
-    image: chickenPau,
+    image: dishPhoto('Chicken Pau') ?? '',
     alt: 'Chicken pau sticker',
-    width: 1067,
-    height: 908,
+
     className: 'joy-maintenance__sticker--chicken-pau',
   },
   {
-    image: gulaMelakaMantau,
+    image: dishPhoto('Gula Melaka Bun') ?? '',
     alt: 'Gula Melaka mantau sticker',
-    width: 996,
-    height: 848,
+
     className: 'joy-maintenance__sticker--mantau',
   },
 ] as const;
@@ -123,8 +116,8 @@ export default function MaintenancePage() {
                 <img
                   src={sticker.image}
                   alt={sticker.alt}
-                  width={sticker.width}
-                  height={sticker.height}
+                  width={DISH_PHOTO_SIZE}
+                  height={DISH_PHOTO_SIZE}
                   draggable="false"
                 />
               );
