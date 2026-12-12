@@ -171,41 +171,152 @@
 
 /* ---------- Menu hero ---------- */
 
-.joy-order-steps {
+/* No carousel on the order page: one column, the route gets the width. */
+.joy-order-page .joy-page-hero__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.joy-order-page .joy-page-hero__copy {
+  max-width: 1080px;
+}
+
+/*
+ * The steps as a route. Stops are rounded rectangles; between them a chunky
+ * yellow line draws once on appear. Timeline per step (--step = 0, 1, 2):
+ * stop pops at step x 0.7s, then the line to the next stop draws for 0.5s.
+ */
+.joy-order-route {
+  --stop: 2.75rem;
+  --route-gap: clamp(1.5rem, 4vw, 3.5rem);
+  --beat: 0.7s;
   display: grid;
-  max-width: 560px;
-  gap: 0.85rem;
-  margin: 1.9rem 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--route-gap);
+  margin: 2.2rem 0 0;
   padding: 0;
-  counter-reset: joy-step;
   list-style: none;
 }
 
-.joy-order-steps li {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  align-items: center;
-  gap: 0.9rem;
+.joy-order-route__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
   color: rgb(241 232 215 / 88%);
-  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
   line-height: 1.4;
-  counter-increment: joy-step;
 }
 
-.joy-order-steps li::before {
+.joy-order-route__stop {
+  position: relative;
+  z-index: 1;
   display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: calc(var(--stop) * 1.2);
+  height: var(--stop);
   place-items: center;
   border: 2px solid var(--joy-ink);
-  border-radius: 50%;
+  border-radius: 12px;
   background: #FFCC29;
-  box-shadow: 0 3px 0 var(--joy-ink);
+  box-shadow: 0 4px 0 var(--joy-ink);
   color: var(--joy-ink);
-  content: counter(joy-step);
   font-family: 'SN Pro', sans-serif;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 850;
+  line-height: 1;
+}
+
+/* The road to the next stop, from this stop's right edge to the next one. */
+.joy-order-route__step:not(:last-child)::after {
+  position: absolute;
+  top: calc(var(--stop) / 2 - 4px);
+  left: calc(var(--stop) * 1.2 - 2px);
+  width: calc(100% + var(--route-gap) - var(--stop) * 1.2 + 4px);
+  height: 8px;
+  border: 2px solid var(--joy-ink);
+  border-radius: 99px;
+  background: #FFCC29;
+  content: '';
+}
+
+.joy-order-route__stop,
+.joy-order-route__text,
+.joy-order-route__step::after {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Before it plays: stops small and hidden, lines clipped away. */
+.joy-order-route:not(.is-drawn) .joy-order-route__stop {
+  opacity: 0;
+  transform: scale(0.55) translateY(6px);
+}
+
+.joy-order-route:not(.is-drawn) .joy-order-route__text {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.joy-order-route:not(.is-drawn) .joy-order-route__step::after {
+  clip-path: inset(0 100% 0 0 round 99px);
+}
+
+.joy-order-route.is-drawn .joy-order-route__stop {
+  transition:
+    opacity 0.25s ease calc(var(--step) * var(--beat)),
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--step) * var(--beat));
+}
+
+.joy-order-route.is-drawn .joy-order-route__text {
+  transition:
+    opacity 0.4s ease calc(var(--step) * var(--beat) + 0.1s),
+    transform 0.4s ease calc(var(--step) * var(--beat) + 0.1s);
+}
+
+.joy-order-route.is-drawn .joy-order-route__step::after {
+  clip-path: inset(0 0 0 0 round 99px);
+  transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--step) * var(--beat) + 0.25s);
+}
+
+/* Phones and narrow tablets: the route runs down instead of across. */
+@media (max-width: 760px) {
+  .joy-order-route {
+    --stop: 2.4rem;
+    --route-gap: 1.1rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.9rem;
+  }
+
+  .joy-order-route__step {
+    display: grid;
+    grid-template-columns: calc(var(--stop) * 1.2) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.85rem;
+  }
+
+  .joy-order-route__text {
+    padding-top: calc((var(--stop) - 1.4em) / 2);
+  }
+
+  .joy-order-route__step:not(:last-child)::after {
+    top: calc(var(--stop) - 2px);
+    left: calc(var(--stop) * 0.6 - 5px);
+    width: 10px;
+    height: calc(100% - var(--stop) + var(--route-gap) + 4px);
+  }
+
+  .joy-order-route:not(.is-drawn) .joy-order-route__step::after {
+    clip-path: inset(0 0 100% 0 round 99px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .joy-order-route .joy-order-route__stop,
+  .joy-order-route .joy-order-route__text,
+  .joy-order-route .joy-order-route__step::after {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ---------- Menu board ---------- */
@@ -1474,17 +1585,6 @@
 @media (max-width: 560px) {
   .joy-order-bar {
     left: 16px;
-  }
-
-  .joy-order-steps li {
-    grid-template-columns: 2.1rem minmax(0, 1fr);
-    gap: 0.75rem;
-  }
-
-  .joy-order-steps li::before {
-    width: 2.1rem;
-    height: 2.1rem;
-    font-size: 0.95rem;
   }
 
   .joy-booking {

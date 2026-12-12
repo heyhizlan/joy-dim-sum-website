@@ -48,22 +48,31 @@ function parsePrice(price: string): { options: OrderOption[]; portion?: string }
   return { options: [{ id: 'base', label: null, price: amount(price) }], portion };
 }
 
+// On the printed menu but not offered for ordering online.
+const notOrderable = new Set([
+  'Curry Cheong Fun Classic',
+  'Buttermilk Cheong Fun Classic',
+  'Polo Bun Only',
+]);
+
 export const orderCategories: readonly OrderCategory[] = menuCategories.map((category) => ({
   id: category.id,
   label: category.label,
   note: category.note,
-  items: category.items.map((item) => {
-    const { options, portion } = parsePrice(item.price);
-    return {
-      id: `${category.id}--${menuSlug(item.name)}`,
-      categoryId: category.id,
-      name: item.name,
-      description: item.description,
-      portion,
-      options,
-      photo: dishPhoto(item.name),
-    };
-  }),
+  items: category.items
+    .filter((item) => !notOrderable.has(item.name))
+    .map((item) => {
+      const { options, portion } = parsePrice(item.price);
+      return {
+        id: `${category.id}--${menuSlug(item.name)}`,
+        categoryId: category.id,
+        name: item.name,
+        description: item.description,
+        portion,
+        options,
+        photo: dishPhoto(item.name),
+      };
+    }),
 }));
 
 const itemIndex = new Map(
