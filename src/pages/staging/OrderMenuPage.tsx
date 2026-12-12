@@ -118,8 +118,10 @@ const orderSteps = [
 ] as const;
 
 /**
- * The three steps as a little route: each stop pops in, then the line draws
- * to the next one. Plays once, the first time the list scrolls into view.
+ * The three steps as a timeline: a thin line with a numbered stop for each
+ * step, and the step itself in a chunky box centred on its stop. Each stop
+ * pops in, then the line draws on to the next. Plays once, the first time
+ * the list scrolls into view.
  */
 function RouteSteps() {
   const listRef = useRef<HTMLOListElement>(null);
@@ -145,20 +147,22 @@ function RouteSteps() {
   }, [drawn]);
 
   return (
-    <ol ref={listRef} className={`joy-order-route${drawn ? ' is-drawn' : ''}`}>
-      {orderSteps.map((step, index) => (
-        <li
-          key={step}
-          className="joy-order-route__step"
-          style={{ '--step': index } as CSSProperties}
-        >
-          <span className="joy-order-route__stop" aria-hidden="true">
-            {index + 1}
-          </span>
-          <span className="joy-order-route__text">{step}</span>
-        </li>
-      ))}
-    </ol>
+    <div className="joy-order-route-card">
+      <ol ref={listRef} className={`joy-order-route${drawn ? ' is-drawn' : ''}`}>
+        {orderSteps.map((step, index) => (
+          <li
+            key={step}
+            className="joy-order-route__step"
+            style={{ '--step': index } as CSSProperties}
+          >
+            <span className="joy-order-route__rail" aria-hidden="true">
+              <span className="joy-order-route__stop">{index + 1}</span>
+            </span>
+            <span className="joy-order-route__text">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

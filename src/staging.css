@@ -181,137 +181,234 @@
 }
 
 /*
- * The steps as a route. Stops are rounded rectangles; between them a chunky
- * yellow line draws once on appear. Timeline per step (--step = 0, 1, 2):
- * stop pops at step x 0.7s, then the line to the next stop draws for 0.5s.
+ * The steps as a timeline on a cream grid card: a thin ink line, a small
+ * numbered stop per step, and the step in a chunky box centred on its stop.
+ * Step 1 is the yellow "you are here"; the rest are green.
+ * Timeline per step (--step = 0, 1, 2): the stop pops at step x --beat, the
+ * line runs out of it, then into the next stop just before that one pops.
+ * Across on desktop, down the right-hand side on phones.
  */
+.joy-order-route-card {
+  max-width: 1080px;
+  margin-top: 2.2rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.2rem);
+  border: 3px solid var(--joy-ink);
+  border-radius: 22px;
+  background-color: #F1E8D7;
+  background-image:
+    linear-gradient(rgb(43 31 23 / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(43 31 23 / 7%) 1px, transparent 1px);
+  background-position: -1px -1px;
+  background-size: 30px 30px;
+  box-shadow: 0 8px 0 var(--joy-ink);
+}
+
 .joy-order-route {
-  --stop: 2.75rem;
-  --route-gap: clamp(1.5rem, 4vw, 3.5rem);
+  --stop-w: 2.35rem;
+  --stop-h: 2rem;
+  --line: 2.5px;
+  --route-gap: clamp(1rem, 2.4vw, 1.75rem);
   --beat: 0.7s;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--route-gap);
-  margin: 2.2rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .joy-order-route__step {
-  position: relative;
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 0.95rem;
-  color: rgb(241 232 215 / 88%);
-  font-size: clamp(1rem, 1.35vw, 1.12rem);
-  line-height: 1.4;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* The row the line runs along; the stop sits dead centre of it. */
+.joy-order-route__rail {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: var(--stop-h);
+  place-items: center;
+}
+
+.joy-order-route__rail::before,
+.joy-order-route__rail::after {
+  position: absolute;
+  top: 50%;
+  height: var(--line);
+  margin-top: calc(var(--line) / -2);
+  background: var(--joy-ink);
+  content: '';
+}
+
+/* Line into this stop from the gap before it, and out of it to the next. */
+.joy-order-route__rail::before {
+  right: 50%;
+  left: calc(var(--route-gap) / -2 - 1px);
+}
+
+.joy-order-route__rail::after {
+  right: calc(var(--route-gap) / -2 - 1px);
+  left: 50%;
+}
+
+.joy-order-route__step:first-child .joy-order-route__rail::before,
+.joy-order-route__step:last-child .joy-order-route__rail::after {
+  display: none;
 }
 
 .joy-order-route__stop {
   position: relative;
   z-index: 1;
   display: grid;
-  width: calc(var(--stop) * 1.2);
-  height: var(--stop);
+  width: var(--stop-w);
+  height: var(--stop-h);
   place-items: center;
   border: 2px solid var(--joy-ink);
-  border-radius: 12px;
-  background: #FFCC29;
-  box-shadow: 0 4px 0 var(--joy-ink);
+  border-radius: 9px;
+  background: #FFFBF3;
   color: var(--joy-ink);
   font-family: 'SN Pro', sans-serif;
-  font-size: 1.15rem;
+  font-size: 0.95rem;
   font-weight: 850;
   line-height: 1;
 }
 
-/* The road to the next stop, from this stop's right edge to the next one. */
-.joy-order-route__step:not(:last-child)::after {
-  position: absolute;
-  top: calc(var(--stop) / 2 - 4px);
-  left: calc(var(--stop) * 1.2 - 2px);
-  width: calc(100% + var(--route-gap) - var(--stop) * 1.2 + 4px);
-  height: 8px;
-  border: 2px solid var(--joy-ink);
-  border-radius: 99px;
+.joy-order-route__step:first-child .joy-order-route__stop {
   background: #FFCC29;
-  content: '';
 }
 
-.joy-order-route__stop,
-.joy-order-route__text,
-.joy-order-route__step::after {
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+.joy-order-route__text {
+  display: grid;
+  width: 100%;
+  min-height: 4.4rem;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--joy-ink);
+  border-radius: 13px;
+  background: #1D552B;
+  box-shadow: 0 4px 0 var(--joy-ink);
+  color: #F1E8D7;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
 }
 
-/* Before it plays: stops small and hidden, lines clipped away. */
+.joy-order-route__step:first-child .joy-order-route__text {
+  background: #FFCC29;
+  color: #1D552B;
+}
+
+/* Before it plays: stops and boxes hidden, line clipped away. */
 .joy-order-route:not(.is-drawn) .joy-order-route__stop {
   opacity: 0;
-  transform: scale(0.55) translateY(6px);
+  transform: scale(0.5);
 }
 
 .joy-order-route:not(.is-drawn) .joy-order-route__text {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(10px);
 }
 
-.joy-order-route:not(.is-drawn) .joy-order-route__step::after {
-  clip-path: inset(0 100% 0 0 round 99px);
+.joy-order-route:not(.is-drawn) .joy-order-route__rail::before,
+.joy-order-route:not(.is-drawn) .joy-order-route__rail::after {
+  clip-path: inset(0 100% 0 0);
 }
 
 .joy-order-route.is-drawn .joy-order-route__stop {
   transition:
-    opacity 0.25s ease calc(var(--step) * var(--beat)),
+    opacity 0.2s ease calc(var(--step) * var(--beat)),
     transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--step) * var(--beat));
 }
 
 .joy-order-route.is-drawn .joy-order-route__text {
   transition:
-    opacity 0.4s ease calc(var(--step) * var(--beat) + 0.1s),
-    transform 0.4s ease calc(var(--step) * var(--beat) + 0.1s);
+    opacity 0.4s ease calc(var(--step) * var(--beat) + 0.08s),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--step) * var(--beat) + 0.08s);
 }
 
-.joy-order-route.is-drawn .joy-order-route__step::after {
-  clip-path: inset(0 0 0 0 round 99px);
-  transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--step) * var(--beat) + 0.25s);
+.joy-order-route.is-drawn .joy-order-route__rail::after {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.28s linear calc(var(--step) * var(--beat) + 0.18s);
 }
 
-/* Phones and narrow tablets: the route runs down instead of across. */
+.joy-order-route.is-drawn .joy-order-route__rail::before {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.24s linear calc(var(--step) * var(--beat) - 0.24s);
+}
+
+/* Phones and narrow tablets: boxes stacked, the line runs down the right. */
 @media (max-width: 760px) {
-  .joy-order-route {
-    --stop: 2.4rem;
-    --route-gap: 1.1rem;
-    grid-template-columns: minmax(0, 1fr);
+  .joy-order-route-card {
     margin-top: 1.9rem;
+    border-width: 2px;
+    border-radius: 18px;
+    box-shadow: 0 6px 0 var(--joy-ink);
+  }
+
+  .joy-order-route {
+    --route-gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .joy-order-route__step {
     display: grid;
-    grid-template-columns: calc(var(--stop) * 1.2) minmax(0, 1fr);
-    align-items: start;
-    gap: 0.85rem;
+    grid-template-areas: 'text rail';
+    grid-template-columns: minmax(0, 1fr) calc(var(--stop-w) + 0.5rem);
+    align-items: stretch;
+    gap: 0.75rem;
   }
 
   .joy-order-route__text {
-    padding-top: calc((var(--stop) - 1.4em) / 2);
+    grid-area: text;
+    min-height: 3.4rem;
+    place-items: center start;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+    text-align: left;
   }
 
-  .joy-order-route__step:not(:last-child)::after {
-    top: calc(var(--stop) - 2px);
-    left: calc(var(--stop) * 0.6 - 5px);
-    width: 10px;
-    height: calc(100% - var(--stop) + var(--route-gap) + 4px);
+  .joy-order-route__rail {
+    grid-area: rail;
+    height: auto;
   }
 
-  .joy-order-route:not(.is-drawn) .joy-order-route__step::after {
-    clip-path: inset(0 0 100% 0 round 99px);
+  .joy-order-route__rail::before,
+  .joy-order-route__rail::after {
+    left: 50%;
+    width: var(--line);
+    height: auto;
+    margin: 0 0 0 calc(var(--line) / -2);
+  }
+
+  .joy-order-route__rail::before {
+    top: calc(var(--route-gap) / -2 - 1px);
+    right: auto;
+    bottom: 50%;
+  }
+
+  .joy-order-route__rail::after {
+    top: 50%;
+    right: auto;
+    bottom: calc(var(--route-gap) / -2 - 1px);
+  }
+
+  .joy-order-route:not(.is-drawn) .joy-order-route__rail::before,
+  .joy-order-route:not(.is-drawn) .joy-order-route__rail::after {
+    clip-path: inset(0 0 100% 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .joy-order-route .joy-order-route__stop,
   .joy-order-route .joy-order-route__text,
-  .joy-order-route .joy-order-route__step::after {
+  .joy-order-route .joy-order-route__rail::before,
+  .joy-order-route .joy-order-route__rail::after {
     opacity: 1 !important;
     clip-path: none !important;
     transform: none !important;
