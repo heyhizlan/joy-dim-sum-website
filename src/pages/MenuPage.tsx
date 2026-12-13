@@ -492,22 +492,6 @@ export default function MenuPage() {
           </section>
 
           <OrderBoard />
-
-          <section className="joy-page-links" aria-labelledby="menu-next-title">
-            <div className="joy-section-shell joy-page-links__inner">
-              <div>
-                <p className="joy-section-kicker">Eating in?</p>
-                <h2 id="menu-next-title">Save the table too</h2>
-                <p>
-                  Coming with the makan gang? Book your table on WhatsApp so there is
-                  space waiting when you arrive.
-                </p>
-              </div>
-              <div className="joy-page-links__actions">
-                <a href={pageLinks.reservations}>Book a table</a>
-              </div>
-            </div>
-          </section>
         </main>
         <Footer />
       </div>

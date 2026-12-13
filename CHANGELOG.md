@@ -6,6 +6,14 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-13
+
+### Removed
+
+- The "Save the table too" section at the bottom of the menu page. The menu
+  now runs straight into the footer. Book a table is still in the hero and
+  the nav.
+
 ## [1.8.1] - 2026-12-13
 
 ### Removed
