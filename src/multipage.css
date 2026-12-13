@@ -1179,8 +1179,10 @@
   font-weight: 700;
 }
 
+/* No stroke on the dark footer; the padding makes up the 2px so the pill keeps its size. */
 .joy-footer__navigation .joy-hiring-badge {
-  border-color: #FFCC29;
+  padding: 4px 9px;
+  border: 0;
 }
 
 .joy-nav__link,

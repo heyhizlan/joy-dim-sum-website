@@ -6,6 +6,13 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.8.3] - 2026-12-13
+
+### Changed
+
+- The "We're hiring" pill in the footer has no yellow stroke now, just the
+  pink fill. It keeps the same size.
+
 ## [1.8.2] - 2026-12-13
 
 ### Removed
