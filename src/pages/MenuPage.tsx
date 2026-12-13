@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CalendarCheck, Minus, Plus, X } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -108,61 +108,6 @@ function Price({ item }: { item: OrderItem }) {
       {formatRinggit(option.price)}
       {item.portion && <span className="joy-dish__portion">{item.portion}</span>}
     </p>
-  );
-}
-
-const orderSteps = [
-  'Add the baskets, bowls and drinks you want.',
-  'Pick takeaway or dine-in, and a time.',
-  'Send the list to Kiara Bay on WhatsApp. We reply to confirm.',
-] as const;
-
-/**
- * The three steps as a timeline: a thin line with a numbered stop for each
- * step, and the step itself in a chunky box centred on its stop. Each stop
- * pops in, then the line draws on to the next. Plays once, the first time
- * the list scrolls into view.
- */
-function RouteSteps() {
-  const listRef = useRef<HTMLOListElement>(null);
-  const [drawn, setDrawn] = useState(false);
-
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list || drawn) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setDrawn(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setDrawn(true);
-        observer.disconnect();
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(list);
-    return () => observer.disconnect();
-  }, [drawn]);
-
-  return (
-    <div className="joy-order-route-card">
-      <ol ref={listRef} className={`joy-order-route${drawn ? ' is-drawn' : ''}`}>
-        {orderSteps.map((step, index) => (
-          <li
-            key={step}
-            className="joy-order-route__step"
-            style={{ '--step': index } as CSSProperties}
-          >
-            <span className="joy-order-route__rail" aria-hidden="true">
-              <span className="joy-order-route__stop">{index + 1}</span>
-            </span>
-            <span className="joy-order-route__text">{step}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
   );
 }
 
@@ -532,7 +477,6 @@ export default function MenuPage() {
                     <br />
                     with JOY Dim Sum
                   </h1>
-                  <RouteSteps />
                   <div className="joy-page-hero__actions">
                     <a className="joy-button joy-button--primary" href="#order-menu">
                       Start your order

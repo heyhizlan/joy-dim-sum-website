@@ -6,6 +6,14 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-13
+
+### Removed
+
+- The three-step "how to order" timeline box from the menu page hero. The
+  hero now goes straight from the heading to Start your order and Book a
+  table.
+
 ## [1.8.0] - 2026-12-12
 
 The order-online menu and the booking page leave staging and go live.
