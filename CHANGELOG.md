@@ -6,6 +6,11 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
+  daily. The website pages already had them.
+
 ## [1.8.3] - 2026-12-13
 
 ### Changed
