@@ -1,0 +1,88 @@
+import { kiaraBayWhatsAppUrl } from './whatsapp';
+
+export type CnyDish = {
+  en: string;
+  ms: string;
+  zh: string;
+};
+
+export type CnySet = {
+  id: 'huat-ah' | 'heng-ong-huat';
+  name: string;
+  nameZh: string;
+  tier: 'Regular Feast' | 'Premium Feast';
+  courses: number;
+  /** Starting price per table in RM, for the minimum of 4 pax. */
+  fromPrice: number;
+  /** Price in RM for a table of 10 pax. */
+  tableOfTenPrice: number;
+  dishes: readonly CnyDish[];
+};
+
+export const cnyFeast = {
+  year: 2027,
+  name: 'Chinese New Year Reunion Feast',
+  nameZh: '农历新年团圆盛宴',
+  minPax: 4,
+  priceLine: '8 courses from RM238 or 9 courses from RM358. Minimum 4 pax per table.',
+} as const;
+
+// Only the two published prices per set are confirmed. Do not work out prices
+// for 5 to 9 pax or per person from them.
+export const cnySets = [
+  {
+    id: 'huat-ah',
+    name: 'HUAT AH!',
+    nameZh: '发啊',
+    tier: 'Regular Feast',
+    courses: 8,
+    fromPrice: 238,
+    tableOfTenPrice: 588,
+    dishes: [
+      { en: 'Tutti Frutti Yee Sang', ms: 'Yee Sang Buah-Buahan', zh: '什锦水果捞生' },
+      { en: 'Double Boiled Herbal Chicken Soup', ms: 'Sup Ayam Herba', zh: '炖鸡汤' },
+      { en: 'Steamed Chicken Roulade with Bean Sprouts', ms: 'Ayam Bergulung dengan Taugeh Rangup', zh: '清蒸鸡肉卷配脆豆芽' },
+      { en: 'Kung Pao Prawn in Pumpkin Basket', ms: 'Udang Kung Pao Goreng dalam Bakul Labu', zh: '南瓜篮宫保炸虾' },
+      { en: 'Cabbage Smoked Duck Roll in Light Sauce', ms: 'Gulung Itik Salai Berbalut Kubis dengan Sos Cair', zh: '清汁生抽卷心菜烟熏鸭卷' },
+      { en: 'Glutinous Rice in Lotus Leaf', ms: 'Nasi Pulut Kukus Berbalut Daun Teratai', zh: '荷叶饭' },
+      { en: 'Chilled Sago & Honeydew in Creamy Milk', ms: 'Sagu & Tembikai Susu dalam Susu Berkrim', zh: '冰镇奶香西米哈密瓜露' },
+      { en: 'Coconut Gold Cake', ms: 'Kuih Bakul Bersalut Kelapa', zh: '椰丝年糕' },
+    ],
+  },
+  {
+    id: 'heng-ong-huat',
+    name: 'HENG ONG HUAT',
+    nameZh: '兴旺发',
+    tier: 'Premium Feast',
+    courses: 9,
+    fromPrice: 358,
+    tableOfTenPrice: 888,
+    dishes: [
+      { en: 'Tutti Frutti Yee Sang', ms: 'Yee Sang Buah-Buahan', zh: '什锦水果捞生' },
+      { en: 'Braised Seafood Soup with Dried Scallop', ms: 'Sup Makanan Laut dengan Kekapis Kering', zh: '干贝海鲜烩汤' },
+      { en: 'Traditional Steamed Chicken in Lotus Leaf', ms: 'Ayam Kukus dalam Daun Teratai', zh: '传统荷叶蒸鸡' },
+      { en: 'Golden Fried Prawn with Butter Milk Sauce', ms: 'Udang Goreng dengan Sos Susu Mentega', zh: '奶油黄金炸虾' },
+      { en: 'Kung Pao Fish with Golden Yam Basket', ms: 'Ikan Kung Pao dengan Bakul Keladi Goreng', zh: '佛钵飘香宫保鱼' },
+      { en: 'Braised Baby Abalone with Shiitake & Beancurd', ms: 'Abalon Masak dengan Cendawan Shiitake & Tauhu', zh: '炆小鲍鱼冬菇招牌豆腐' },
+      // The leaf is left out until the kitchen confirms lotus or bamboo.
+      { en: 'Steamed Seafood Glutinous Rice', ms: 'Nasi Pulut Kukus Makanan Laut', zh: '海鲜糯米饭' },
+      { en: 'Chilled Sea Coconut, White Fungus & Longan', ms: 'Air Longan Sejuk dengan Kelapa Laut & Kulat Putih', zh: '冰镇海底椰雪耳龙眼' },
+      { en: 'Coconut Gold Cake', ms: 'Kuih Bakul Bersalut Kelapa', zh: '椰丝年糕' },
+    ],
+  },
+] as const satisfies readonly CnySet[];
+
+/** WhatsApp link with a blank feast booking to fill in, for one set or either. */
+export function cnyWhatsAppUrl(set?: CnySet) {
+  return kiaraBayWhatsAppUrl(
+    [
+      `Hi JOY Dim Sum! I would like to book the ${cnyFeast.name}.`,
+      '',
+      `*Set:* ${set ? `${set.name} (${set.courses} courses)` : ''}`,
+      '*Date:* ',
+      '*Time:* ',
+      '*Pax:* ',
+      '*Name:* ',
+    ].join('\n'),
+  );
+}
