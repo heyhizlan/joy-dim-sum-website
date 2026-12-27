@@ -353,8 +353,8 @@ button:focus-visible,
   min-height: 100svh;
   align-items: center;
   overflow: hidden;
-  padding: clamp(8.5rem, 12vw, 11rem) var(--joy-page-gutter) 5.5rem;
-  background: #1D552B;
+  padding: clamp(7.5rem, 9vw, 9rem) var(--joy-page-gutter) 5rem;
+  background: var(--color-joy-cny-red);
   color: #F1E8D7;
 }
 
@@ -373,9 +373,9 @@ button:focus-visible,
   display: grid;
   width: min(100%, var(--joy-page-max));
   margin: 0 auto;
-  grid-template-columns: minmax(0, 0.9fr) minmax(470px, 1.1fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: clamp(2.5rem, 6vw, 6.5rem);
+  gap: clamp(2.5rem, 4.5vw, 5rem);
 }
 
 .joy-hero__content {
@@ -389,7 +389,7 @@ button:focus-visible,
   align-items: center;
   gap: 9px;
   margin: 0 0 22px;
-  color: #ED7E8B;
+  color: #FFCC29;
   font-size: clamp(0.76rem, 1vw, 0.9rem);
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -406,7 +406,7 @@ button:focus-visible,
   display: block;
   margin: 0;
   font-family: 'SN Pro', sans-serif;
-  font-size: clamp(5rem, 8.1vw, 9rem);
+  font-size: clamp(4.6rem, 7.4vw, 7.6rem);
   font-weight: 850;
   letter-spacing: -0.025em;
   line-height: 0.76;
@@ -418,24 +418,64 @@ button:focus-visible,
   white-space: nowrap;
 }
 
-.joy-hero__headline > span:last-child {
-  margin-top: 0.18em;
+.joy-hero__headline > span + span {
+  margin-top: 0.12em;
 }
 
-.joy-hero__of {
-  color: #F1E8D7;
+.joy-hero__headline > .joy-hero__occasion {
+  margin-bottom: 0.38em;
+  font-size: 0.44em;
+  line-height: 1;
 }
 
-.joy-hero__joy {
+.joy-hero__feast {
   color: #FFCC29;
 }
 
 .joy-hero__lede {
   max-width: 560px;
-  margin: clamp(1.8rem, 3vw, 2.5rem) 0 0;
+  margin: clamp(1.5rem, 2.2vw, 2rem) 0 0;
   color: rgb(241 232 215 / 90%);
-  font-size: clamp(1.04rem, 1.4vw, 1.26rem);
+  font-size: clamp(1.04rem, 1.25vw, 1.18rem);
   line-height: 1.5;
+}
+
+.joy-hero__sets {
+  display: grid;
+  max-width: 560px;
+  margin: 20px 0 0;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+}
+
+.joy-hero__sets li + li {
+  padding-left: 18px;
+  border-left: 2px solid rgb(241 232 215 / 35%);
+}
+
+.joy-hero__sets strong,
+.joy-hero__sets span {
+  display: block;
+}
+
+.joy-hero__sets strong {
+  font-family: 'SN Pro', sans-serif;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.joy-hero__sets span {
+  margin-top: 4px;
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  line-height: 1.35;
+}
+
+.joy-hero__sets b {
+  color: #FFCC29;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .joy-hero__price-anchor {
@@ -516,112 +556,83 @@ button:focus-visible,
 .joy-hero__visual {
   position: relative;
   z-index: 2;
-  min-height: clamp(540px, 54vw, 670px);
 }
 
-.joy-hero__comic {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  max-width: 650px;
-  margin-left: auto;
-  grid-template-columns: 1.08fr 0.92fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 15px;
+.joy-hero-carousel,
+.joy-hero__visual > .joy-hero-carousel__frame {
+  width: min(100%, 760px);
+  margin: 0 0 0 auto;
 }
 
-.joy-comic-panel {
-  position: relative;
-  min-width: 0;
-  margin: 0;
+.joy-hero-carousel__frame {
   overflow: hidden;
+  aspect-ratio: 3 / 2;
   border: 3px solid #2B1F17;
   border-radius: 30px;
+  background: #F1E8D7;
   box-shadow: 0 16px 0 #2B1F17;
-  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.joy-comic-panel:hover {
-  box-shadow: 0 6px 0 #2B1F17;
-  transform: translateY(10px);
-}
-
-.joy-comic-panel--photo {
+.joy-hero-carousel__track {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: visible;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-.joy-comic-panel__image-motion {
-  position: absolute;
-  inset: -6%;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  transform-origin: center;
-  will-change: transform;
+.joy-hero-carousel__track::-webkit-scrollbar {
+  display: none;
 }
 
-.joy-comic-panel--photo:hover .joy-comic-panel__image-motion {
-  animation: joy-comic-image-rotate 7s linear 1;
+.joy-hero-carousel__track:focus-visible {
+  border-radius: 26px;
+  outline-offset: -6px;
 }
 
-@keyframes joy-comic-image-rotate {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.joy-comic-panel--photo img {
+.joy-hero-carousel__track img {
   display: block;
   width: 100%;
   height: 100%;
-  max-width: none;
-  object-fit: contain;
+  flex: none;
+  object-fit: cover;
+  scroll-snap-align: start;
   user-select: none;
-  filter: none;
-  transform: none;
-  transform-origin: center;
 }
 
-.joy-comic-panel--yellow {
-  background: #FFCC29;
+.joy-hero-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 34px;
 }
 
-.joy-comic-panel--pink {
-  background: #ED7E8B;
+.joy-hero-carousel__controls p {
+  min-width: 3.5em;
+  margin: 0;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: center;
 }
 
-.joy-comic-panel--beige {
-  background: #F1E8D7;
-}
-
-.joy-comic-panel--beige-copy {
+.joy-hero-carousel__controls button {
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #2B1F17;
+  border-radius: 14px;
   background: #F1E8D7;
   color: #2B1F17;
+  cursor: pointer;
 }
 
-.joy-comic-panel--copy {
-  display: flex;
-  height: 70%;
-  align-self: center;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(20px, 2.5vw, 34px);
-}
-
-.joy-comic-panel--copy p {
-  margin: 0;
-  font-family: 'SN Pro', sans-serif;
-  font-size: clamp(1.75rem, 3vw, 3.4rem);
-  font-weight: 820;
-  letter-spacing: -0.025em;
-  line-height: 0.93;
-  text-transform: uppercase;
+.joy-hero-carousel__controls button:hover {
+  background: #FFCC29;
 }
 
 .joy-hero__scroll {
@@ -2544,15 +2555,6 @@ a.joy-footer__detail:hover {
     grid-template-columns: repeat(2, minmax(0, 460px));
   }
 
-  .joy-hero__inner {
-    grid-template-columns: minmax(0, 0.9fr) minmax(430px, 1.1fr);
-    gap: 2.5rem;
-  }
-
-  .joy-hero__headline {
-    font-size: clamp(4.5rem, 8vw, 7rem);
-  }
-
   /* Three cards across leave under 140px of text width here, which pushed the
      quote's longest word past the card border. Two fit the type properly. */
   .joy-review-card {
@@ -2581,11 +2583,8 @@ a.joy-footer__detail:hover {
   }
 }
 
-/* The hero headline lines never wrap, so "FULL BITE" needs about 344px at its
-   4.5rem floor. In the two-column hero the left column only reaches that from
-   ~875px up, so between 821px and 940px the headline ran under the comic panels.
-   Stack the hero across that band instead; the single-column rules are the same
-   ones the narrower breakpoints already use. */
+/* The hero headline lines never wrap, so stack the hero before the left column
+   gets narrower than "REUNION". */
 @media (max-width: 940px) {
   .joy-hero {
     align-items: flex-start;
@@ -2605,22 +2604,9 @@ a.joy-footer__detail:hover {
     font-size: clamp(4.6rem, 16vw, 7.4rem);
   }
 
-  .joy-hero__visual {
-    width: min(100%, 650px);
-    min-height: 620px;
-    margin: 0 auto;
-  }
-
-  .joy-comic-panel--photo {
-    overflow: hidden;
-  }
-
-  .joy-comic-panel--yellow .joy-comic-panel__image-motion {
-    inset: 9%;
-  }
-
-  .joy-comic-panel--beige .joy-comic-panel__image-motion {
-    inset: 7%;
+  .joy-hero-carousel,
+  .joy-hero__visual > .joy-hero-carousel__frame {
+    margin-inline: 0 auto;
   }
 
   .joy-hero__scroll {
@@ -2733,11 +2719,28 @@ a.joy-footer__detail:hover {
     font-size: 1rem;
   }
 
+  .joy-hero__sets {
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+  }
+
+  .joy-hero__sets li + li {
+    padding-left: 14px;
+  }
+
+  .joy-hero__sets span {
+    font-size: 0.86rem;
+  }
+
   .joy-hero__actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-top: 24px;
+  }
+
+  .joy-hero__actions .joy-button--primary {
+    grid-column: 1 / -1;
   }
 
   .joy-hero__advantages {
@@ -2781,35 +2784,15 @@ a.joy-footer__detail:hover {
     font-size: 0.85rem;
   }
 
-  .joy-hero__visual {
-    min-height: 480px;
-  }
-
-  .joy-hero__comic {
-    gap: 10px;
-  }
-
-  .joy-comic-panel--yellow .joy-comic-panel__image-motion {
-    inset: 10%;
-  }
-
-  .joy-comic-panel--beige .joy-comic-panel__image-motion {
-    inset: 8%;
-  }
-
-  .joy-comic-panel {
+  .joy-hero-carousel__frame {
     border-width: 2px;
     border-radius: 21px;
     box-shadow: 0 11px 0 #2B1F17;
   }
 
-  .joy-comic-panel--copy {
-    height: 72%;
-    padding: 15px;
-  }
-
-  .joy-comic-panel--copy p {
-    font-size: clamp(1.28rem, 7vw, 2rem);
+  .joy-hero-carousel__controls {
+    justify-content: flex-start;
+    margin-top: 28px;
   }
 
   .joy-menu__heading {
