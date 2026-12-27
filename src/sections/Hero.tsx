@@ -1,9 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, Heart, MapPin } from 'lucide-react';
-import chickenGreenDumpling from '../assets/seo/joy-dim-sum-chicken-green-dumpling-top-view.webp';
 import scallopDumpling from '../assets/seo/joy-dim-sum-scallop-dumpling-top-view.webp';
 import { trackConversion } from '../lib/analytics';
+import { responsivePhoto } from '../lib/responsivePhotos';
 import { kiaraBayMapsUrl } from '../lib/siteData';
+
+const chickenGreenDumpling = responsivePhoto('joy-dim-sum-chicken-green-dumpling-top-view');
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -85,7 +87,8 @@ export default function Hero() {
             <figure className="joy-comic-panel joy-comic-panel--photo joy-comic-panel--yellow">
               <div className="joy-comic-panel__image-motion">
                 <img
-                  src={chickenGreenDumpling}
+                  sizes="(max-width: 940px) min(40vw, 276px), min(28vw, 378px)"
+                  {...chickenGreenDumpling}
                   alt="Top view of green chicken dumplings in a bamboo basket at JOY Dim Sum"
                   width="1789"
                   height="1800"

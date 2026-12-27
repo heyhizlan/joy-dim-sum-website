@@ -8,6 +8,12 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The hero basket photo and the four Kiara Bay photos load as copies sized to
+  the screen instead of one full-size file each, so phones download much less.
+  They look the same. The originals are untouched, and the README covers how
+  to replace one.
+- The Kiara Bay carousel on the homepage no longer loads its first photo up
+  front. It waits until you scroll towards it, like the other three.
 - The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
   daily. The website pages already had them.
 

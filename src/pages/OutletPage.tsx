@@ -8,11 +8,13 @@ import {
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { pageLinks } from '../lib/pageLinks';
-import kiaraBayStorefront from '../../assets/kiarabay-gallery/joy-dim-sum-kiara-bay-kepong-storefront-1.webp';
+import { responsivePhoto } from '../lib/responsivePhotos';
 import { type Outlet } from '../lib/siteData';
 import FAQSection, { type FaqItem } from '../sections/FAQSection';
 import Footer from '../sections/Footer';
 import Navigation from '../sections/Navigation';
+
+const kiaraBayStorefront = responsivePhoto('joy-dim-sum-kiara-bay-kepong-storefront-1');
 
 const kiaraBayFaqs: FaqItem[] = [
   {
@@ -119,7 +121,8 @@ export default function OutletPage({ outlet }: { outlet: Outlet }) {
               </div>
               <figure className="joy-page-hero__visual joy-page-hero__visual--outlet">
                 <img
-                  src={kiaraBayStorefront}
+                  sizes="(max-width: 900px) min(calc(100vw - 36px), 554px), min(34.5vw, 534px)"
+                  {...kiaraBayStorefront}
                   alt="JOY Dim Sum Kiara Bay storefront at Karya Bayu Metropolitan in Kepong"
                   width="1800"
                   height="1800"

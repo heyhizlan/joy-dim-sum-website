@@ -2,27 +2,24 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Clock, MapPin, Navigation as NavigationIcon } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
-import storefrontOne from '../../assets/kiarabay-gallery/joy-dim-sum-kiara-bay-kepong-storefront-1.webp';
-import storefrontTwo from '../../assets/kiarabay-gallery/joy-dim-sum-kiara-bay-kepong-storefront-2.webp';
-import interior from '../../assets/kiarabay-gallery/joy-dim-sum-kiara-bay-kepong-interior.webp';
-import signage from '../../assets/kiarabay-gallery/joy-dim-sum-kiara-bay-kepong-signage.webp';
+import { responsivePhoto } from '../lib/responsivePhotos';
 import { outlets } from '../lib/siteData';
 
 const galleryImages = [
   {
-    src: storefrontOne,
+    photo: responsivePhoto('joy-dim-sum-kiara-bay-kepong-storefront-1'),
     alt: 'JOY Dim Sum Kiara Bay storefront at Karya Bayu Metropolitan in Kepong',
   },
   {
-    src: storefrontTwo,
+    photo: responsivePhoto('joy-dim-sum-kiara-bay-kepong-storefront-2'),
     alt: 'Entrance to JOY Dim Sum Kiara Bay dim sum and dumpling restaurant',
   },
   {
-    src: interior,
+    photo: responsivePhoto('joy-dim-sum-kiara-bay-kepong-interior'),
     alt: 'Dining interior at JOY Dim Sum Kiara Bay in Kepong',
   },
   {
-    src: signage,
+    photo: responsivePhoto('joy-dim-sum-kiara-bay-kepong-signage'),
     alt: 'JOY Dim Sum Kiara Bay restaurant signage',
   },
 ] as const;
@@ -116,13 +113,14 @@ export default function LocationsSection({ page = false }: { page?: boolean }) {
                 }}
               >
                 {galleryImages.map((image, index) => (
-                  <figure className="joy-outlet-carousel__slide" key={image.src}>
+                  <figure className="joy-outlet-carousel__slide" key={image.photo.src}>
                     <img
-                      src={image.src}
+                      loading={page && index === 0 ? 'eager' : 'lazy'}
+                      sizes="(max-width: 820px) min(calc(100vw - 82px), 676px), min(47.2vw, 556px)"
+                      {...image.photo}
                       alt={image.alt}
                       width="1800"
                       height="1800"
-                      loading={index === 0 ? 'eager' : 'lazy'}
                     />
                   </figure>
                 ))}
@@ -130,7 +128,7 @@ export default function LocationsSection({ page = false }: { page?: boolean }) {
               <div className="joy-outlet-carousel__dots" aria-label="Choose an outlet photo">
                 {galleryImages.map((image, index) => (
                   <button
-                    key={image.src}
+                    key={image.photo.src}
                     type="button"
                     className={index === activeSlide ? 'is-active' : ''}
                     aria-label={`Show outlet photo ${index + 1} of ${galleryImages.length}`}
