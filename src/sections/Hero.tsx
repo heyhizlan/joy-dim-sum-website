@@ -7,6 +7,8 @@ import { pageLinks } from '../lib/pageLinks';
 import { kiaraBayMapsUrl, outlets } from '../lib/siteData';
 
 const bookingUrl = cnyWhatsAppUrl();
+// The premium set leads in the hero.
+const heroSets = [...cnySets].reverse();
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -33,7 +35,7 @@ export default function Hero() {
 
             <span className="joy-hero__headline">
               <span className="joy-hero__occasion">Chinese New Year</span>
-              <span>Reunion</span>
+              <span className="joy-hero__feast">Reunion</span>
               <span className="joy-hero__feast">Feast</span>
             </span>
           </h1>
@@ -45,39 +47,35 @@ export default function Hero() {
           </p>
 
           <ul className="joy-hero__sets">
-            {cnySets.map((set) => (
+            {heroSets.map((set) => (
               <li key={set.id}>
                 <strong>{set.name}</strong>
-                <span>{set.courses} courses from <b>RM{set.fromPrice}</b></span>
+                <span>
+                  {set.courses} {set.tier === 'Premium Feast' ? 'premium ' : ''}courses{' '}
+                  <span className="joy-hero__set-price">from <b>RM{set.fromPrice}</b></span>
+                </span>
               </li>
             ))}
           </ul>
 
-          <a className="joy-hero__menus-link" href={`${pageLinks.cnyFeast}#cny-menus`}>
-            See the full CNY menus
-          </a>
-
-          <a className="joy-hero__price-anchor" href="#instagram-b4f1">
-            Buy 4, Free 1 for Any Pau &amp; Selected Dim Sum
+          <a
+            className="joy-button joy-button--primary joy-hero__book"
+            href={bookingUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() =>
+              // The message in the link stays out of Analytics.
+              trackConversion('whatsapp_click', {
+                link_url: outlets.kiaraBay.whatsappUrl,
+                link_text: 'Hero CNY booking',
+              })
+            }
+          >
+            Book Your CNY Table
+            <ArrowDownRight aria-hidden="true" size={19} strokeWidth={2.4} />
           </a>
 
           <div className="joy-hero__actions">
-            <a
-              className="joy-button joy-button--primary"
-              href={bookingUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() =>
-                // The message in the link stays out of Analytics.
-                trackConversion('whatsapp_click', {
-                  link_url: outlets.kiaraBay.whatsappUrl,
-                  link_text: 'Hero CNY booking',
-                })
-              }
-            >
-              Book Your CNY Table
-              <ArrowDownRight aria-hidden="true" size={19} strokeWidth={2.4} />
-            </a>
             <a className="joy-button joy-button--secondary" href={pageLinks.menu}>
               View Our Menu
             </a>

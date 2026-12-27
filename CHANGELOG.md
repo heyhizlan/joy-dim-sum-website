@@ -19,9 +19,8 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - **The homepage hero now promotes the Chinese New Year Reunion Feast:** both
   sets with their starting prices and a Book Your CNY Table button that opens
-  WhatsApp. A link under the prices goes to the full menus on the feast page.
-  View Our Menu, Get Directions, the Buy 4 Free 1 tag and the
-  features line stay. The hero green is now the campaign red, `#A71C20`, with
+  WhatsApp, in the spot of the Buy 4 Free 1 tag. View Our Menu, Get Directions
+  and the features line stay. The hero green is now the campaign red, `#A71C20`, with
   the same beige pattern.
 - The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
   daily. The website pages already had them.
