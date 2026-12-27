@@ -11,6 +11,15 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
   daily. The website pages already had them.
 
+### Fixed
+
+- **WhatsApp and directions links that were not counted.** The footer, the
+  Kiara Bay outlet page, the outlet card (homepage and Location page) and the
+  maintenance page now send `whatsapp_click` or `get_directions_click` to GA4.
+  `link_text` says which link it was, e.g. "Footer WhatsApp" or "Outlet page
+  hero directions". The Google review links are left out on purpose, since
+  reading reviews is not asking for directions.
+
 ## [1.8.3] - 2026-12-13
 
 ### Changed

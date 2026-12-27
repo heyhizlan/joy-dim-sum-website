@@ -7,6 +7,7 @@ import {
   Phone,
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { trackConversion } from '../lib/analytics';
 import { pageLinks } from '../lib/pageLinks';
 import kiaraBayStorefront from '../../assets/kiarabay-gallery/joy-dim-sum-kiara-bay-kepong-storefront-1.webp';
 import { type Outlet } from '../lib/siteData';
@@ -47,7 +48,17 @@ function VisitDetails({ outlet }: { outlet: Outlet }) {
 
         <article className="joy-visit__card">
           <h3>{outlet.schemaName}</h3>
-          <a href={outlet.mapsUrl} target="_blank" rel="noreferrer">
+          <a
+            href={outlet.mapsUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() =>
+              trackConversion('get_directions_click', {
+                link_url: outlet.mapsUrl,
+                link_text: 'Outlet page address',
+              })
+            }
+          >
             <MapPin aria-hidden="true" />
             <span>
               {outlet.addressLines.map((line) => (
@@ -59,11 +70,32 @@ function VisitDetails({ outlet }: { outlet: Outlet }) {
             <Clock aria-hidden="true" />
             <span>{outlet.hoursLabel}</span>
           </p>
-          <a href={outlet.whatsappUrl} target="_blank" rel="noreferrer">
+          <a
+            href={outlet.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() =>
+              trackConversion('whatsapp_click', {
+                link_url: outlet.whatsappUrl,
+                link_text: 'Outlet page WhatsApp',
+              })
+            }
+          >
             <Phone aria-hidden="true" />
             <span>{outlet.phone}</span>
           </a>
-          <a className="joy-outlet-card__button" href={outlet.mapsUrl} target="_blank" rel="noreferrer">
+          <a
+            className="joy-outlet-card__button"
+            href={outlet.mapsUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() =>
+              trackConversion('get_directions_click', {
+                link_url: outlet.mapsUrl,
+                link_text: 'Outlet page details directions',
+              })
+            }
+          >
             <NavigationIcon aria-hidden="true" />
             Get Directions
           </a>
@@ -104,6 +136,12 @@ export default function OutletPage({ outlet }: { outlet: Outlet }) {
                     href={outlet.mapsUrl}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() =>
+                      trackConversion('get_directions_click', {
+                        link_url: outlet.mapsUrl,
+                        link_text: 'Outlet page hero directions',
+                      })
+                    }
                   >
                     <MapPin aria-hidden="true" />
                     Get Directions
@@ -154,7 +192,19 @@ export default function OutletPage({ outlet }: { outlet: Outlet }) {
             </div>
             <div className="joy-page-links__actions">
               <a href="/menu/">View Menu</a>
-              <a href={outlet.mapsUrl} target="_blank" rel="noreferrer">Get Directions</a>
+              <a
+                href={outlet.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() =>
+                  trackConversion('get_directions_click', {
+                    link_url: outlet.mapsUrl,
+                    link_text: 'Outlet page bottom directions',
+                  })
+                }
+              >
+                Get Directions
+              </a>
             </div>
           </div>
         </section>

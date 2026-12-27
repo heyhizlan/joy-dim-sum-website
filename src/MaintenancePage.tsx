@@ -8,6 +8,7 @@ import {
 import logoYellow from '../assets/Logo Masterfile/joydimsum-primary-yellow--rgb.svg';
 import logoContainerOutlineAccent from '../assets/Logo Masterfile/joydimsum-container-outline-accent--rgb.svg';
 import { DISH_PHOTO_SIZE, dishPhoto } from './lib/dishPhotos';
+import { trackConversion } from './lib/analytics';
 import { kiaraBayMapsUrl } from './lib/siteData';
 import { FacebookIcon, InstagramIcon } from './lib/SocialIcons';
 
@@ -182,6 +183,12 @@ export default function MaintenancePage() {
                       href={outlet.mapsLink}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={() =>
+                        trackConversion('get_directions_click', {
+                          link_url: outlet.mapsLink,
+                          link_text: 'Maintenance page address',
+                        })
+                      }
                       aria-label={`Open ${outlet.name} in Google Maps`}
                     >
                       <MapPin aria-hidden="true" />
@@ -203,6 +210,12 @@ export default function MaintenancePage() {
                       href={outlet.mapsLink}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={() =>
+                        trackConversion('get_directions_click', {
+                          link_url: outlet.mapsLink,
+                          link_text: 'Maintenance page directions',
+                        })
+                      }
                     >
                       <Navigation aria-hidden="true" size={18} />
                       Get directions
