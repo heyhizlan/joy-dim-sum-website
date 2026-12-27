@@ -53,6 +53,10 @@ export default function Hero() {
             ))}
           </ul>
 
+          <a className="joy-hero__menus-link" href={`${pageLinks.cnyFeast}#cny-menus`}>
+            See the full CNY menus
+          </a>
+
           <a className="joy-hero__price-anchor" href="#instagram-b4f1">
             Buy 4, Free 1 for Any Pau &amp; Selected Dim Sum
           </a>

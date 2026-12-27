@@ -478,9 +478,26 @@ button:focus-visible,
   white-space: nowrap;
 }
 
+.joy-hero__menus-link {
+  display: table;
+  margin-top: 6px;
+  padding: 8px 0;
+  color: #F1E8D7;
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: #FFCC29;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.joy-hero__menus-link:hover {
+  color: #FFCC29;
+}
+
 .joy-hero__price-anchor {
   display: table;
-  margin: 18px 0 0;
+  margin: 10px 0 0;
   padding: 8px 12px;
   border: 2px solid #2B1F17;
   border-radius: 10px;
@@ -1225,6 +1242,7 @@ button:focus-visible,
 }
 
 .joy-outlet-card__map-link:hover .joy-outlet-card__address {
+  text-decoration-line: underline;
   text-decoration-line: underline;
   text-decoration-color: #FFCC29;
 }
@@ -2011,6 +2029,7 @@ a.joy-footer__detail:hover {
 .joy-footer__location:hover span,
 .joy-footer__social:hover span {
   text-decoration-line: underline;
+  text-decoration-line: underline;
   text-decoration-color: #FFCC29;
   text-decoration-thickness: 1px;
 }
@@ -2046,6 +2065,7 @@ a.joy-footer__detail:hover {
 .joy-footer__bottom a:hover,
 .joy-footer__bottom a:focus-visible {
   color: #F1E8D7;
+  text-decoration-line: underline;
   text-decoration-color: #FFCC29;
 }
 
