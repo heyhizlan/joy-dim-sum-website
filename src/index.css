@@ -1243,7 +1243,6 @@ button:focus-visible,
 
 .joy-outlet-card__map-link:hover .joy-outlet-card__address {
   text-decoration-line: underline;
-  text-decoration-line: underline;
   text-decoration-color: #FFCC29;
 }
 
@@ -2029,7 +2028,6 @@ a.joy-footer__detail:hover {
 .joy-footer__location:hover span,
 .joy-footer__social:hover span {
   text-decoration-line: underline;
-  text-decoration-line: underline;
   text-decoration-color: #FFCC29;
   text-decoration-thickness: 1px;
 }
@@ -2065,7 +2063,6 @@ a.joy-footer__detail:hover {
 .joy-footer__bottom a:hover,
 .joy-footer__bottom a:focus-visible {
   color: #F1E8D7;
-  text-decoration-line: underline;
   text-decoration-color: #FFCC29;
 }
 
