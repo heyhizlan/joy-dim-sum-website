@@ -1,11 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, Heart, MapPin } from 'lucide-react';
-import scallopDumpling from '../assets/seo/joy-dim-sum-scallop-dumpling-top-view.webp';
+import HeroCarousel from '../components/HeroCarousel';
 import { trackConversion } from '../lib/analytics';
-import { responsivePhoto } from '../lib/responsivePhotos';
-import { kiaraBayMapsUrl } from '../lib/siteData';
+import { cnyFeast, cnySets, cnyWhatsAppUrl } from '../lib/cnyFeast';
+import { pageLinks } from '../lib/pageLinks';
+import { kiaraBayMapsUrl, outlets } from '../lib/siteData';
 
-const chickenGreenDumpling = responsivePhoto('joy-dim-sum-chicken-green-dumpling-top-view');
+const bookingUrl = cnyWhatsAppUrl();
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -31,25 +32,50 @@ export default function Hero() {
             </span>
 
             <span className="joy-hero__headline">
-              <span>FULL BITE</span>
-              <span><span className="joy-hero__of">OF</span> <span className="joy-hero__joy">JOY</span></span>
+              <span className="joy-hero__occasion">Chinese New Year</span>
+              <span>Reunion</span>
+              <span className="joy-hero__feast">Feast</span>
             </span>
           </h1>
 
           <p className="joy-hero__lede">
-            Dim sum favourites, steamed dumplings, fluffy pau and plenty more
-            to share at Kiara Bay, Kepong. Come hungry, bring your makan gang
-            and stay a bit longer, lah.
+            Gather your loved ones and leave the feast to us. Both sets start
+            with Tutti Frutti Yee Sang, so everyone can lo hei together.
+            Minimum {cnyFeast.minPax} pax per table.
           </p>
+
+          <ul className="joy-hero__sets">
+            {cnySets.map((set) => (
+              <li key={set.id}>
+                <strong>{set.name}</strong>
+                <span>{set.courses} courses from <b>RM{set.fromPrice}</b></span>
+              </li>
+            ))}
+          </ul>
 
           <a className="joy-hero__price-anchor" href="#instagram-b4f1">
             Buy 4, Free 1 for Any Pau &amp; Selected Dim Sum
           </a>
 
           <div className="joy-hero__actions">
-            <a className="joy-button joy-button--primary" href="/menu/">
-              View Our Menu
+            <a
+              className="joy-button joy-button--primary"
+              href={bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                // The message in the link stays out of Analytics.
+                trackConversion('whatsapp_click', {
+                  link_url: outlets.kiaraBay.whatsappUrl,
+                  link_text: 'Hero CNY booking',
+                })
+              }
+            >
+              Book Your CNY Table
               <ArrowDownRight aria-hidden="true" size={19} strokeWidth={2.4} />
+            </a>
+            <a className="joy-button joy-button--secondary" href={pageLinks.menu}>
+              View Our Menu
             </a>
             <a
               className="joy-button joy-button--secondary"
@@ -83,44 +109,7 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="joy-hero__comic">
-            <figure className="joy-comic-panel joy-comic-panel--photo joy-comic-panel--yellow">
-              <div className="joy-comic-panel__image-motion">
-                <img
-                  sizes="(max-width: 940px) min(40vw, 276px), min(28vw, 378px)"
-                  {...chickenGreenDumpling}
-                  alt="Top view of green chicken dumplings in a bamboo basket at JOY Dim Sum"
-                  width="1789"
-                  height="1800"
-                  fetchPriority="high"
-                  draggable="false"
-                />
-              </div>
-            </figure>
-
-            <article className="joy-comic-panel joy-comic-panel--copy joy-comic-panel--pink">
-              <p>ONE MORE BASKET?</p>
-            </article>
-
-            <article className="joy-comic-panel joy-comic-panel--copy joy-comic-panel--beige-copy">
-              <p>
-                Quickly pass this side<span className="joy-punctuation">!</span>
-              </p>
-            </article>
-
-            <figure className="joy-comic-panel joy-comic-panel--photo joy-comic-panel--beige">
-              <div className="joy-comic-panel__image-motion">
-                <img
-                  src={scallopDumpling}
-                  alt="Top view of colourful scallop dumplings in a bamboo basket at JOY Dim Sum"
-                  width="540"
-                  height="540"
-                  fetchPriority="high"
-                  draggable="false"
-                />
-              </div>
-            </figure>
-          </div>
+          <HeroCarousel />
         </motion.div>
       </div>
 

@@ -6,12 +6,21 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- An image carousel box on the right of the homepage hero, empty for now.
+  Pictures dropped into `src/assets/cny-hero/` become its slides.
+
 ### Changed
 
-- The hero basket photo and the four Kiara Bay photos load as copies sized to
-  the screen instead of one full-size file each, so phones download much less.
-  They look the same. The originals are untouched, and the README covers how
-  to replace one.
+- **The homepage hero now promotes the Chinese New Year Reunion Feast:** both
+  sets with their starting prices and a Book Your CNY Table button that opens
+  WhatsApp. View Our Menu, Get Directions, the Buy 4 Free 1 tag and the
+  features line stay. The hero green is now the campaign red, `#A71C20`, with
+  the same beige pattern.
+- The four Kiara Bay photos load as copies sized to the screen instead of one
+  full-size file each, so phones download much less. They look the same. The
+  originals are untouched, and the README covers how to replace one.
 - The Kiara Bay carousel on the homepage no longer loads its first photo up
   front. It waits until you scroll towards it, like the other three.
 - The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
