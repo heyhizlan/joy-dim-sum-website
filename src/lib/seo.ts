@@ -31,6 +31,8 @@ export type RouteMeta = {
   description: string;
   canonical: string;
   ogImage: string;
+  /** Only when the share image is not the usual 1200x630. */
+  ogImageHeight?: number;
   ogImageAlt: string;
 };
 
@@ -90,8 +92,10 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
     description:
       'Chinese New Year reunion feast at JOY Dim Sum, Kiara Bay, Kepong. 8 courses from RM238 or 9 from RM358, min. 4 pax, both with yee sang. Book on WhatsApp.',
     canonical: `${SITE_URL}/chinese-new-year-feast/`,
-    ogImage: `${SITE_URL}/og/joydimsum-cny-reunion-feast.jpg`,
-    ogImageAlt: 'Tutti Frutti Yee Sang on the JOY Dim Sum Chinese New Year table',
+    ogImage: `${SITE_URL}/og/joydimsum-cny-2027-reunion-feast-ad.jpg`,
+    ogImageHeight: 628,
+    ogImageAlt:
+      'JOY Dim Sum Reunion Feast, CNY 2027 special menu: yee sang, glutinous rice and golden fried prawns, starting from RM59.90 per pax',
   },
   '/faqs/': {
     path: '/faqs/',

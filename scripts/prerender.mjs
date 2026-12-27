@@ -93,6 +93,7 @@ function renderDocument(pathname) {
   html = replaceMeta(html, 'property', 'og:description', metadata.description);
   html = replaceMeta(html, 'property', 'og:image', metadata.ogImage);
   html = replaceMeta(html, 'property', 'og:image:secure_url', metadata.ogImage);
+  html = replaceMeta(html, 'property', 'og:image:height', metadata.ogImageHeight ?? 630);
   html = replaceMeta(html, 'property', 'og:image:alt', metadata.ogImageAlt);
   html = replaceMeta(html, 'name', 'twitter:title', metadata.title);
   html = replaceMeta(html, 'name', 'twitter:description', metadata.description);
