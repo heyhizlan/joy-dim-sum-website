@@ -39,11 +39,6 @@
   color: #F1E8D7;
 }
 
-.joy-cny-hero__photo {
-  position: relative;
-  margin: 0;
-}
-
 .joy-cny-hero__photo img {
   display: block;
   width: 100%;
@@ -71,15 +66,6 @@
   font-size: 1.05rem;
   font-weight: 800;
   line-height: 1.15;
-}
-
-.joy-cny-hero__photo .joy-cny-card {
-  position: absolute;
-  bottom: -34px;
-  left: clamp(18px, 3vw, 40px);
-  border: 3px solid #2B1F17;
-  border-radius: 12px;
-  transform: rotate(-2.5deg);
 }
 
 .joy-cny-heading {
