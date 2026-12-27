@@ -24,6 +24,11 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the same beige pattern.
 - The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
   daily. The website pages already had them.
+- "CNY Feast" takes the place of "Story" in the top nav, mobile menu and footer,
+  and goes to `/chinese-new-year-feast/`. The Story section stays on the
+  homepage.
+- The nav switches to the menu button at 920px instead of 820px, so the links
+  and Order Online no longer run past the bar on small tablets.
 
 ## [1.8.3] - 2026-12-13
 
