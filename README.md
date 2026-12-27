@@ -33,7 +33,7 @@ Square menu photos live in `src/assets/dishes/` as `joy-dim-sum-<item-slug>.webp
 
 ## Homepage hero carousel
 
-Pictures in `src/assets/cny-hero/` show as slides in the homepage hero, in file name order. Export them at 1800x1200 (3:2) in sRGB, as WebP or JPG under about 300 KB each. Name them `01-what-is-in-it.webp`, `02-...`: the words after the number become the alt text. With no pictures the box stays empty.
+Pictures in `src/assets/cny-hero/` show as slides in the homepage hero, in file name order. Export them at 1200x628 in sRGB, as WebP or JPG under about 300 KB each. Name them `01-what-is-in-it.webp`, `02-...`: the words after the number become the alt text. If a picture has text in it, add its full alt text to `altTexts` in `src/components/HeroCarousel.tsx`. With no pictures the box stays empty.
 
 ## Deployment
 

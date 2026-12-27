@@ -547,16 +547,21 @@ button:focus-visible,
 
 .joy-hero-carousel__frame {
   overflow: hidden;
-  aspect-ratio: 3 / 2;
   border: 3px solid #2B1F17;
   border-radius: 30px;
   background: #F1E8D7;
   box-shadow: 0 16px 0 #2B1F17;
 }
 
+/* On the picture area, not the bordered frame, so 1200x628 artwork is never
+   cropped. The second selector is the empty box. */
+.joy-hero-carousel__track,
+.joy-hero__visual > .joy-hero-carousel__frame {
+  aspect-ratio: 1200 / 628;
+}
+
 .joy-hero-carousel__track {
   display: flex;
-  height: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
