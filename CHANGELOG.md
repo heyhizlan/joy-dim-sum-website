@@ -6,6 +6,19 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- An image carousel box on the right of the homepage hero, empty for now.
+  Pictures dropped into `src/assets/cny-hero/` become its slides.
+
+### Changed
+
+- **The homepage hero now promotes the Chinese New Year Reunion Feast:** both
+  sets with their starting prices and a Book Your CNY Table button that opens
+  WhatsApp. View Our Menu, Get Directions, the Buy 4 Free 1 tag and the
+  features line stay. The hero green is now the campaign red, `#A71C20`, with
+  the same beige pattern.
+
 ## [1.8.4] - 2026-12-27
 
 ### Changed

@@ -31,6 +31,10 @@ Builds the menu and reservations pages (`/menu/`, `/reservations/`) into `dist-p
 
 Square menu photos live in `src/assets/dishes/` as `joy-dim-sum-<item-slug>.webp`, where the slug is the item's name in `src/lib/menuData.ts`, lowercased, `&` as `and`, everything else non-alphanumeric as `-` (e.g. "Nasi Kaw-Kaw with BBQ Chicken" → `joy-dim-sum-nasi-kaw-kaw-with-bbq-chicken.webp`). Drop a new 500x500 webp in with the right name and it shows up on the menu page automatically; items without one get a grey square (drinks have no picture slot).
 
+## Homepage hero carousel
+
+Pictures in `src/assets/cny-hero/` show as slides in the homepage hero, in file name order. Export them at 1800x1200 (3:2) in sRGB, as WebP or JPG under about 300 KB each. Name them `01-what-is-in-it.webp`, `02-...`: the words after the number become the alt text. With no pictures the box stays empty.
+
 ## Deployment
 
 Every push to `main` automatically builds and deploys the website to GitHub Pages through the workflow in `.github/workflows/deploy-pages.yml`.
