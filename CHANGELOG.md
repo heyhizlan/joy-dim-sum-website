@@ -6,10 +6,23 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.8.4] - 2026-12-27
+
 ### Changed
 
 - The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
   daily. The website pages already had them.
+
+### Fixed
+
+- **Order times follow the 10AM items.** With rice, bubur or ramen in the
+  order, the menu page no longer offers times before 10AM and says why. A time
+  picked earlier moves to the first one that works.
+- "As soon as it's ready" only shows when the kitchen can start on the order.
+  Outside opening hours, after the last pickup, or before 10AM with a 10AM
+  item, the first available time is selected instead.
+- Order and booking times use Malaysia time, not the clock on the visitor's
+  device. Order times also keep up while the page stays open.
 
 ## [1.8.3] - 2026-12-13
 

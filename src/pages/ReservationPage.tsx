@@ -24,6 +24,7 @@ import {
   formatLongDate,
   kiaraBayWhatsAppUrl,
   localDateKey,
+  malaysiaNow,
 } from '../lib/whatsapp';
 import { pageLinks } from '../lib/pageLinks';
 import '../order.css';
@@ -140,7 +141,7 @@ function Booking() {
   const occasionRef = useRef<HTMLSelectElement>(null);
   const timeStepRef = useRef<HTMLDivElement>(null);
 
-  // Dates and times come from the visitor's clock, so they are set after hydration.
+  // Dates and times depend on the clock at the outlet, so they are set after hydration.
   const [now, setNow] = useState<Date | null>(null);
   const [dateKey, setDateKey] = useState<string | null>(null);
   const [period, setPeriod] = useState<PeriodId>('lunch');
@@ -154,7 +155,7 @@ function Booking() {
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
-    setNow(new Date());
+    setNow(malaysiaNow());
   }, []);
 
   // The next seven days that still have a time to book.

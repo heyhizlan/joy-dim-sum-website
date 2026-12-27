@@ -21,6 +21,8 @@ export type OrderItem = {
   options: readonly OrderOption[];
   /** Square photo, if the item has one yet. */
   photo?: string;
+  /** Minutes after midnight, if it is served later than opening time. */
+  availableFrom?: number;
 };
 
 export type OrderCategory = {
@@ -71,6 +73,7 @@ export const orderCategories: readonly OrderCategory[] = menuCategories.map((cat
         portion,
         options,
         photo: dishPhoto(item.name),
+        availableFrom: category.availableFrom,
       };
     }),
 }));
