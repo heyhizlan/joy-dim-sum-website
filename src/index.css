@@ -58,6 +58,12 @@
   --font-body: 'Cal Sans Text UI', system-ui, sans-serif;
 }
 
+/* Campaign colours. `static` keeps the variable in the build even when only
+   another stylesheet uses it. */
+@theme static {
+  --color-joy-cny-red: #A71C20;
+}
+
 :root {
   --joy-page-max: 1440px;
   --joy-page-gutter: clamp(1.25rem, 4vw, 4.5rem);
