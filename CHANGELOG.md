@@ -8,6 +8,10 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A Chinese New Year Reunion Feast page at `/chinese-new-year-feast/`, with
+  both CNY 2027 set menus in English, Malay and Chinese, photos from the CNY
+  shoot, and WhatsApp booking. It has its own search title, description, share
+  image and structured data, and is in the sitemap.
 - An image carousel box on the right of the homepage hero, empty for now.
   Pictures dropped into `src/assets/cny-hero/` become its slides.
 

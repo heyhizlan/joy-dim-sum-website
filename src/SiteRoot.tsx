@@ -5,6 +5,7 @@ import { outlets } from './lib/siteData';
 import LandingPage from './pages/LandingPage';
 import FaqPage from './pages/FaqPage';
 import CareersPage from './pages/CareersPage';
+import CnyFeastPage from './pages/CnyFeastPage';
 import LocationsIndexPage from './pages/LocationsIndexPage';
 import MenuPage from './pages/MenuPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -58,6 +59,9 @@ export default function SiteRoot({
       break;
     case '/reservations/':
       page = <ReservationPage />;
+      break;
+    case '/chinese-new-year-feast/':
+      page = <CnyFeastPage />;
       break;
     case '/faqs/':
       page = <FaqPage />;
