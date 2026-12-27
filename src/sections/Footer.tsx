@@ -9,7 +9,7 @@ const footerNavigation = [
   { label: 'Menu', href: pageLinks.menu },
   { label: 'Reservations', href: pageLinks.reservations },
   { label: 'Location', href: pageLinks.location },
-  { label: 'Story', href: '/#about' },
+  { label: 'CNY Feast', href: pageLinks.cnyFeast },
   { label: 'News', href: '/#instagram' },
 ];
 

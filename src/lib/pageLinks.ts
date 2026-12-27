@@ -3,4 +3,5 @@ export const pageLinks = {
   menu: '/menu/',
   reservations: '/reservations/',
   location: '/locations/',
+  cnyFeast: '/chinese-new-year-feast/',
 } as const;

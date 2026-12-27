@@ -1214,3 +1214,17 @@
     font-size: 0;
   }
 }
+
+/* Below this the six links and the CTA run past the bar, so the menu button
+   takes over a little earlier than the 820px layout switch. */
+@media (min-width: 821px) and (max-width: 920px) {
+  .joy-nav__links,
+  .joy-nav__cta {
+    display: none;
+  }
+
+  .joy-nav__menu-button {
+    display: inline-flex;
+    margin-left: auto;
+  }
+}
