@@ -137,7 +137,7 @@ export default function CnyFeastPage() {
                 </div>
               </div>
 
-              <figure className="joy-cny-hero__photo">
+              <div className="joy-cny-hero__photo">
                 <img
                   src={heroPhoto.src}
                   srcSet={heroPhoto.srcSet}
@@ -147,12 +147,7 @@ export default function CnyFeastPage() {
                   alt="Tutti Frutti Yee Sang on a large round plate with mandarins, crackers, sesame and spice packets on a gold tablecloth"
                   fetchPriority="high"
                 />
-                <figcaption className="joy-cny-card">
-                  <strong>Tutti Frutti Yee Sang</strong>
-                  <span lang="zh-Hans">什锦水果捞生</span>
-                  <span>First dish in both sets</span>
-                </figcaption>
-              </figure>
+              </div>
             </div>
           </div>
         </section>
