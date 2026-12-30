@@ -1,6 +1,7 @@
 import { Clock, MapPin } from 'lucide-react';
+import { openPrivacyChoices } from '../lib/consent';
 import footerHeart from '../assets/seo/joy-dim-sum-yellow-half-heart-footer.svg';
-import logoYellow from '../../assets/Logo Masterfile/joydimsum-primary-yellow--rgb.svg';
+import logoYellow from '../../assets/Logo Masterfile/joydimsum-nt-primary-yellow--rgb.svg';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../lib/SocialIcons';
 import { pageLinks } from '../lib/pageLinks';
 import { outlets, socialLinks } from '../lib/siteData';
@@ -9,7 +10,7 @@ const footerNavigation = [
   { label: 'Menu', href: pageLinks.menu },
   { label: 'Reservations', href: pageLinks.reservations },
   { label: 'Location', href: pageLinks.location },
-  { label: 'Story', href: '/#about' },
+  { label: 'CNY Feast', href: pageLinks.cnyFeast },
   { label: 'News', href: '/#instagram' },
 ];
 
@@ -33,7 +34,7 @@ export default function Footer() {
                 src={logoYellow}
                 alt="JOY Dim Sum Kiara Bay, Kepong"
                 width="1080"
-                height="190"
+                height="148"
               />
             </a>
             <p>
@@ -54,6 +55,16 @@ export default function Footer() {
                 Careers
                 <span className="joy-hiring-badge">We're hiring</span>
               </a>
+              <a className="joy-footer__detail" href={pageLinks.privacy}>
+                Privacy
+              </a>
+              <button
+                type="button"
+                className="joy-footer__detail joy-footer__choices"
+                onClick={openPrivacyChoices}
+              >
+                Privacy choices
+              </button>
             </nav>
 
             <div className="joy-footer__outlets">

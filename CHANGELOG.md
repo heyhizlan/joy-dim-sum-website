@@ -8,23 +8,71 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- An image carousel box on the right of the homepage hero, empty for now.
+- A Chinese New Year Reunion Feast page at `/chinese-new-year-feast/`, with
+  both CNY 2027 set menus in English, Malay and Chinese, photos from the CNY
+  shoot, and WhatsApp booking. It has its own search title, description, share
+  image and structured data, and is in the sitemap.
+- An image carousel box on the right of the homepage hero, sized for
+  1200x628 artwork, with the two CNY feast ads.
   Pictures dropped into `src/assets/cny-hero/` become its slides.
 
 ### Changed
 
 - **The homepage hero now promotes the Chinese New Year Reunion Feast:** both
   sets with their starting prices and a Book Your CNY Table button that opens
-  WhatsApp. View Our Menu, Get Directions, the Buy 4 Free 1 tag and the
-  features line stay. The hero green is now the campaign red, `#A71C20`, with
+  WhatsApp, in the spot of the Buy 4 Free 1 tag. View Our Menu, Get Directions
+  and the features line stay. The hero green is now the campaign red, `#A71C20`, with
   the same beige pattern.
+- The JOY Dim Sum logo no longer carries the ® mark on the site: nav,
+  mobile menu, footer, maintenance page and the siew mai poster image.
+- "CNY Feast" takes the place of "Story" in the top nav, mobile menu and footer,
+  and goes to `/chinese-new-year-feast/`. The Story section stays on the
+  homepage.
+- The nav switches to the menu button at 920px instead of 820px, so the links
+  and Order Online no longer run past the bar on small tablets.
 - The four Kiara Bay photos load as copies sized to the screen instead of one
   full-size file each, so phones download much less. They look the same. The
   originals are untouched, and the README covers how to replace one.
 - The Kiara Bay carousel on the homepage no longer loads its first photo up
   front. It waits until you scroll towards it, like the other three.
-- The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
-  daily. The website pages already had them.
+
+## [1.9.0] - 2026-12-30
+
+### Added
+
+- **A "Can we count your visit?" prompt.** Google Analytics and the TikTok pixel
+  in Tag Manager now load only after someone says yes. The answer is remembered
+  for a year and can be changed with "Privacy choices" in the footer.
+- A privacy notice at `/privacy/`, in English and Malay, linked from the footer,
+  the prompt, and the booking, order and careers pages.
+
+### Changed
+
+- Booking and order messages open in WhatsApp without passing through a link that
+  Analytics can record. Careers clicks no longer send staff names, the email
+  address or the message.
+
+## [1.8.4] - 2026-12-30
+
+### Changed
+
+- **New opening hours: 8AM to 10PM daily,** on every page, in the search data
+  and on the menu back cover artwork. The last booking is now 9PM and the last
+  order pickup 9:30PM.
+- **Closed on 5 and 6 February 2027 for Chinese New Year.** Bookings and order
+  times skip both days. The closure shows on the booking, outlet, FAQ and CNY
+  feast pages, and in the search data.
+
+### Fixed
+
+- **Order times follow the 10AM items.** With rice, bubur or ramen in the
+  order, the menu page no longer offers times before 10AM and says why. A time
+  picked earlier moves to the first one that works.
+- "As soon as it's ready" only shows when the kitchen can start on the order.
+  Outside opening hours, after the last pickup, or before 10AM with a 10AM
+  item, the first available time is selected instead.
+- Order and booking times use Malaysia time, not the clock on the visitor's
+  device. Order times also keep up while the page stays open.
 
 ## [1.8.3] - 2026-12-13
 

@@ -15,7 +15,7 @@ export type OrderMode = 'takeaway' | 'dine-in';
 export type OrderDetails = {
   mode: OrderMode;
   name: string;
-  /** 'asap' or a slot label such as 'Today, 12:30 PM'. */
+  /** 'asap' or a slot value from pickupTimes.ts. */
   time: string;
   notes: string;
 };
@@ -162,9 +162,14 @@ export function useOrder() {
   return context;
 }
 
-export function buildOrderMessage(lines: OrderLine[], subtotal: number, details: OrderDetails) {
+/** `timeLabel` is the slot as people read it, e.g. 'Today, 12:30 PM'. */
+export function buildOrderMessage(
+  lines: OrderLine[],
+  subtotal: number,
+  details: OrderDetails,
+  timeLabel: string,
+) {
   const isTakeaway = details.mode === 'takeaway';
-  const when = details.time === 'asap' ? 'As soon as it is ready' : details.time;
 
   const rows = [
     'Hi JOY Dim Sum Kiara Bay! I would like to order:',
@@ -174,7 +179,7 @@ export function buildOrderMessage(lines: OrderLine[], subtotal: number, details:
     `*Estimated total: ${formatRinggit(subtotal)}*`,
     '',
     `Order type: ${isTakeaway ? 'Takeaway' : 'Dine-in'}`,
-    `${isTakeaway ? 'Pickup time' : 'Arriving'}: ${when}`,
+    `${isTakeaway ? 'Pickup time' : 'Arriving'}: ${timeLabel}`,
   ];
   if (details.name.trim()) rows.push(`Name: ${details.name.trim()}`);
   if (details.notes.trim()) rows.push(`Notes: ${details.notes.trim()}`);

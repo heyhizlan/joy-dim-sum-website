@@ -1,3 +1,4 @@
+import { cnyFaqs, cnyFeast, cnySets } from './cnyFeast';
 import { outlets, SITE_URL, socialLinks } from './siteData';
 
 export const prerenderRoutes = [
@@ -6,8 +7,10 @@ export const prerenderRoutes = [
   '/locations/kiara-bay-kepong/',
   '/menu/',
   '/reservations/',
+  '/chinese-new-year-feast/',
   '/faqs/',
   '/careers/',
+  '/privacy/',
 ] as const;
 
 /**
@@ -29,6 +32,8 @@ export type RouteMeta = {
   description: string;
   canonical: string;
   ogImage: string;
+  /** Only when the share image is not the usual 1200x630. */
+  ogImageHeight?: number;
   ogImageAlt: string;
 };
 
@@ -77,10 +82,21 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
     path: '/reservations/',
     title: 'Book a Table | JOY Dim Sum Kiara Bay, Kepong',
     description:
-      'Book a table at JOY Dim Sum Kiara Bay. Pick a day, time and party size and send your booking on WhatsApp. Open everyday, 8AM to 11PM.',
+      'Book a table at JOY Dim Sum Kiara Bay. Pick a day, time and party size and send your booking on WhatsApp. Open everyday, 8AM to 10PM.',
     canonical: `${SITE_URL}/reservations/`,
     ogImage: shareImage,
     ogImageAlt: shareImageAlt,
+  },
+  '/chinese-new-year-feast/': {
+    path: '/chinese-new-year-feast/',
+    title: 'CNY 2027 Reunion Dinner Set Menu in Kepong | JOY Dim Sum',
+    description:
+      'Chinese New Year reunion feast at JOY Dim Sum, Kiara Bay, Kepong. 8 courses from RM238 or 9 from RM358, min. 4 pax, both with yee sang. Book on WhatsApp.',
+    canonical: `${SITE_URL}/chinese-new-year-feast/`,
+    ogImage: `${SITE_URL}/og/joydimsum-cny-2027-reunion-feast-ad.jpg`,
+    ogImageHeight: 628,
+    ogImageAlt:
+      'JOY Dim Sum Reunion Feast, CNY 2027 special menu: yee sang, glutinous rice and golden fried prawns, starting from RM59.90 per pax',
   },
   '/faqs/': {
     path: '/faqs/',
@@ -97,6 +113,15 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
     description:
       'JOY Dim Sum Kiara Bay is hiring kitchen crew, service crew and baristas. Full-time from RM2,000 a month, part-time RM10 to RM12 an hour. Apply on WhatsApp.',
     canonical: `${SITE_URL}/careers/`,
+    ogImage: shareImage,
+    ogImageAlt: shareImageAlt,
+  },
+  '/privacy/': {
+    path: '/privacy/',
+    title: 'Privacy Notice | JOY Dim Sum',
+    description:
+      'What JOY Dim Sum collects when you book, order, apply for a job or visit this website, and your choices. In English and Bahasa Melayu.',
+    canonical: `${SITE_URL}/privacy/`,
     ogImage: shareImage,
     ogImageAlt: shareImageAlt,
   },
@@ -174,6 +199,14 @@ function restaurant() {
       opens: outlet.openingHours.opens,
       closes: outlet.openingHours.closes,
     },
+    // Opening and closing at 00:00 is how Google reads closed all day.
+    specialOpeningHoursSpecification: outlet.closure.dates.map((date) => ({
+      '@type': 'OpeningHoursSpecification',
+      validFrom: date,
+      validThrough: date,
+      opens: '00:00',
+      closes: '00:00',
+    })),
     hasMenu: `${SITE_URL}/menu/`,
     parentOrganization: { '@id': `${SITE_URL}/#organization` },
   };
@@ -232,7 +265,7 @@ export function getStructuredData(pathname: string) {
       ['What does JOY Dim Sum serve?', 'JOY serves dim sum favourites, steamed dumplings, fluffy pau, savoury dishes, mains and more.'],
       ['Does JOY Dim Sum serve dumplings?', 'Yes. Dumplings are part of the JOY Dim Sum menu, including steamed dim sum favourites with different fillings.'],
       ['Where can I find JOY Dim Sum?', 'Visit JOY Dim Sum at Kiara Bay in Kepong, Kuala Lumpur.'],
-      ['What are the Kiara Bay opening hours?', 'JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 11pm.'],
+      ['What are the Kiara Bay opening hours?', `JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 10pm. ${outlets.kiaraBay.closure.label}.`],
       ['Can I reserve a table?', 'Yes. Book on the reservations page: pick a day, time and party size, and the booking goes to the Kiara Bay team on WhatsApp.'],
       ['Can I get directions from this website?', 'Yes. Use a Get Directions button to open the Kiara Bay outlet in Google Maps.'],
       ['Does JOY Dim Sum offer takeaway?', 'Takeaway availability can vary by item. Please check with the team before ordering.'],
@@ -271,6 +304,77 @@ export function getStructuredData(pathname: string) {
           { name: 'Book a table', url: meta.canonical },
         ]),
         restaurant(),
+      ],
+    };
+  }
+
+  if (path === '/chinese-new-year-feast/') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          ...webPage(meta, `${cnyFeast.name} ${cnyFeast.year}`),
+          primaryImageOfPage: { '@type': 'ImageObject', url: meta.ogImage },
+          mainEntity: { '@id': `${meta.canonical}#menu` },
+        },
+        breadcrumbs([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'CNY Feast', url: meta.canonical },
+        ]),
+        {
+          '@type': 'Menu',
+          '@id': `${meta.canonical}#menu`,
+          name: `${cnyFeast.name} ${cnyFeast.year}`,
+          alternateName: cnyFeast.nameZh,
+          url: meta.canonical,
+          inLanguage: ['en-MY', 'ms', 'zh-Hans'],
+          provider: { '@id': `${SITE_URL}${outlets.kiaraBay.path}#restaurant` },
+          hasMenuItem: cnySets.map((set) => ({
+            '@type': 'MenuItem',
+            name: `${set.name} ${set.nameZh}`,
+            description: `${set.courses}-course ${set.tier}: ${set.dishes.map((dish) => dish.en).join(', ')}.`,
+            offers: [
+              {
+                '@type': 'Offer',
+                name: `Starting price per table, minimum ${cnyFeast.minPax} pax`,
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: set.fromPrice,
+                  priceCurrency: 'MYR',
+                },
+              },
+              {
+                '@type': 'Offer',
+                name: 'Table of 10 pax',
+                price: set.tableOfTenPrice,
+                priceCurrency: 'MYR',
+              },
+            ],
+          })),
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${meta.canonical}#faq`,
+          mainEntity: cnyFaqs.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+          })),
+        },
+        restaurant(),
+      ],
+    };
+  }
+
+  if (path === '/privacy/') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        webPage(meta, 'JOY Dim Sum Privacy Notice'),
+        breadcrumbs([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Privacy', url: meta.canonical },
+        ]),
       ],
     };
   }

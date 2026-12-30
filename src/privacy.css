@@ -1,0 +1,79 @@
+/* The privacy notice page. */
+
+.joy-privacy {
+  padding: clamp(7.5rem, 11vw, 10rem) 0 clamp(4rem, 8vw, 7rem);
+  color: #2B1F17;
+}
+
+.joy-privacy__notice {
+  max-width: 68ch;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  scroll-margin-top: 110px;
+}
+
+.joy-privacy__notice + .joy-privacy__notice {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 2px solid #2B1F17;
+}
+
+.joy-privacy__title,
+.joy-privacy__heading {
+  color: #1D552B;
+  font-family: 'SN Pro', sans-serif;
+  font-weight: 840;
+  letter-spacing: -0.03em;
+}
+
+.joy-privacy__title {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1;
+}
+
+.joy-privacy__heading {
+  margin: 2.4rem 0 0;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  scroll-margin-top: 110px;
+}
+
+.joy-privacy__notice p,
+.joy-privacy__notice ul {
+  margin: 0.8rem 0 0;
+}
+
+.joy-privacy__updated {
+  color: #5C5148;
+  font-size: 0.9rem;
+}
+
+.joy-privacy__notice .joy-privacy__intro {
+  margin-top: 1.4rem;
+  font-size: 1.15rem;
+}
+
+.joy-privacy__notice ul {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.joy-privacy__notice li + li {
+  margin-top: 0.45rem;
+}
+
+.joy-privacy__notice li::marker {
+  color: #1D552B;
+}
+
+.joy-privacy__notice a {
+  color: #1D552B;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.joy-privacy__notice .joy-button {
+  margin-top: 1.3rem;
+}

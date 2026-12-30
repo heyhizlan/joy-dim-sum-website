@@ -8,6 +8,8 @@ export type MenuCategory = {
   id: string;
   label: string;
   note?: string;
+  /** Minutes after midnight, for categories that start later than opening time. */
+  availableFrom?: number;
   items: readonly MenuItem[];
 };
 
@@ -279,6 +281,7 @@ export const menuCategories: readonly MenuCategory[] = [
     id: 'kenyang',
     label: 'Kenyang Selection',
     note: 'Served daily from 10am onwards.',
+    availableFrom: 10 * 60,
     items: [
       {
         name: 'Nasi Lemak with Ayam Goreng',
@@ -346,6 +349,7 @@ export const menuCategories: readonly MenuCategory[] = [
     id: 'bubur',
     label: 'Bubur',
     note: 'Slow-simmered daily with our signature chicken broth. Served daily from 10am onwards.',
+    availableFrom: 10 * 60,
     items: [
       {
         name: 'Bubur Chicken',
@@ -368,6 +372,7 @@ export const menuCategories: readonly MenuCategory[] = [
     id: 'ramen',
     label: 'Ramen',
     note: 'Served daily from 10am onwards.',
+    availableFrom: 10 * 60,
     items: [
       {
         name: 'Curry Ramen with Roasted Chicken',

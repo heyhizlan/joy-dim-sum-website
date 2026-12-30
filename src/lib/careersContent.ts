@@ -76,6 +76,7 @@ export type CareersCopy = {
     whatsappPrefix: string;
     emailLead: string;
     emailSubject: string;
+    privacy: string;
   };
   formatFrom: (amount: string) => string;
   whatsappMessage: (role?: string, shift?: string) => string;
@@ -179,6 +180,7 @@ export const careersCopy: Record<CareerLanguage, CareersCopy> = {
       whatsappPrefix: 'WhatsApp',
       emailLead: 'Prefer email? Send it to',
       emailSubject: 'Job application – JOY Dim Sum Kiara Bay',
+      privacy: 'How we handle your details',
     },
     formatFrom: (amount) => `From ${amount}`,
     whatsappMessage: (role, shift) =>
@@ -258,6 +260,7 @@ export const careersCopy: Record<CareerLanguage, CareersCopy> = {
       whatsappPrefix: 'WhatsApp',
       emailLead: '比较喜欢用 email？寄到',
       emailSubject: '应征工作 – JOY Dim Sum Kiara Bay',
+      privacy: '我们如何处理你的资料（英文/马来文）',
     },
     formatFrom: (amount) => `${amount} 起`,
     whatsappMessage: (role, shift) =>
@@ -363,6 +366,7 @@ export const careersCopy: Record<CareerLanguage, CareersCopy> = {
       whatsappPrefix: 'WhatsApp',
       emailLead: 'Lebih suka email? Hantar ke',
       emailSubject: 'Mohon kerja – JOY Dim Sum Kiara Bay',
+      privacy: 'Cara kami mengendalikan maklumat anda',
     },
     formatFrom: (amount) => `Dari ${amount}`,
     whatsappMessage: (role, shift) =>

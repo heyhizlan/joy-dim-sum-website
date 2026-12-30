@@ -9,7 +9,7 @@ import {
 import Breadcrumbs from '../components/Breadcrumbs';
 import { pageLinks } from '../lib/pageLinks';
 import { responsivePhoto } from '../lib/responsivePhotos';
-import { type Outlet } from '../lib/siteData';
+import { outlets, type Outlet } from '../lib/siteData';
 import FAQSection, { type FaqItem } from '../sections/FAQSection';
 import Footer from '../sections/Footer';
 import Navigation from '../sections/Navigation';
@@ -24,7 +24,7 @@ const kiaraBayFaqs: FaqItem[] = [
   },
   {
     question: 'What are the opening hours?',
-    answer: 'JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 11pm.',
+    answer: `JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 10pm. ${outlets.kiaraBay.closure.label}.`,
   },
   {
     question: 'Can I reserve a table?',
@@ -59,7 +59,11 @@ function VisitDetails({ outlet }: { outlet: Outlet }) {
           </a>
           <p>
             <Clock aria-hidden="true" />
-            <span>{outlet.hoursLabel}</span>
+            <span>
+              {outlet.hoursLabel}
+              <br />
+              {outlet.closure.label}
+            </span>
           </p>
           <a href={outlet.whatsappUrl} target="_blank" rel="noreferrer">
             <Phone aria-hidden="true" />

@@ -14,23 +14,28 @@ import {
 import Breadcrumbs from '../components/Breadcrumbs';
 import Footer from '../sections/Footer';
 import Navigation from '../sections/Navigation';
+import { openWhatsApp } from '../lib/openWhatsApp';
 import { WhatsAppIcon } from '../lib/SocialIcons';
 import { trackConversion } from '../lib/analytics';
 import { outlets } from '../lib/siteData';
 import {
+  CLOSES_AT,
   OPENS_AT,
   dateFromKey,
   formatClock,
+  formatDayMonth,
   formatLongDate,
+  isClosedDate,
   kiaraBayWhatsAppUrl,
   localDateKey,
+  malaysiaNow,
 } from '../lib/whatsapp';
 import { pageLinks } from '../lib/pageLinks';
 import '../order.css';
 import '../reserve.css';
 
 const outlet = outlets.kiaraBay;
-const LAST_SEATING = 22 * 60; // 10:00 PM, an hour before closing.
+const LAST_SEATING = CLOSES_AT - 60; // An hour before closing.
 const DAYS_SHOWN = 4;
 const MIN_GUESTS = 1;
 const MAX_GUESTS = 40;
@@ -53,18 +58,15 @@ function periodOf(minutes: number): PeriodId {
   return (periods.find((period) => minutes >= period.from && minutes < period.to) ?? periods[0]).id;
 }
 
-/** Earliest bookable minute for a day: 30 minutes from now if it is today. */
+/** Earliest bookable minute for a day: 30 minutes from now if it is today, never if closed. */
 function earliestFor(dateKey: string, now: Date) {
+  if (isClosedDate(dateKey)) return Infinity;
   if (dateKey !== localDateKey(now)) return OPENS_AT;
   return now.getHours() * 60 + now.getMinutes() + 30;
 }
 
 function hasSlots(dateKey: string, now: Date) {
   return allSlots.some((slot) => slot >= earliestFor(dateKey, now));
-}
-
-function shortDate(date: Date) {
-  return date.toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
 const occasions = [
@@ -138,9 +140,10 @@ function Booking() {
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const occasionRef = useRef<HTMLSelectElement>(null);
+  const dayStepRef = useRef<HTMLDivElement>(null);
   const timeStepRef = useRef<HTMLDivElement>(null);
 
-  // Dates and times come from the visitor's clock, so they are set after hydration.
+  // Dates and times depend on the clock at the outlet, so they are set after hydration.
   const [now, setNow] = useState<Date | null>(null);
   const [dateKey, setDateKey] = useState<string | null>(null);
   const [period, setPeriod] = useState<PeriodId>('lunch');
@@ -154,14 +157,14 @@ function Booking() {
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
-    setNow(new Date());
+    setNow(malaysiaNow());
   }, []);
 
   // The next seven days that still have a time to book.
   const days = useMemo(() => {
     if (!now) return [];
     const list: { key: string; date: Date; label: string }[] = [];
-    for (let offset = 0; list.length < DAYS_SHOWN && offset < DAYS_SHOWN + 2; offset += 1) {
+    for (let offset = 0; list.length < DAYS_SHOWN && offset < DAYS_SHOWN + 2 + outlet.closure.dates.length; offset += 1) {
       const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
       const key = localDateKey(date);
       if (!hasSlots(key, now)) continue;
@@ -209,6 +212,7 @@ function Booking() {
     (slot) => slot >= activePeriod.from && slot < activePeriod.to && slot >= earliest,
   );
   const isOtherDate = Boolean(dateKey && !days.some((day) => day.key === dateKey));
+  const isClosed = Boolean(dateKey && isClosedDate(dateKey));
   const minDate = days[0]?.key;
 
   const message =
@@ -235,8 +239,8 @@ function Booking() {
         onSubmit={(event) => event.preventDefault()}
         noValidate
       >
-        <Step number={1} title="Pick a day" titleId={`${fieldId}-day-title`} done={Boolean(dateKey)}>
-          <div className="joy-rsv-days" role="radiogroup" aria-labelledby={`${fieldId}-day-title`}>
+        <Step number={1} title="Pick a day" titleId={`${fieldId}-day-title`} done={Boolean(dateKey) && !isClosed}>
+          <div ref={dayStepRef} className="joy-rsv-days" role="radiogroup" aria-labelledby={`${fieldId}-day-title`}>
             {days.map(({ key, date, label }) => (
               <label key={key} className={`joy-rsv-tile joy-rsv-day${dateKey === key ? ' is-active' : ''}`}>
                 <input
@@ -256,7 +260,7 @@ function Booking() {
             <label className={`joy-rsv-tile joy-rsv-day joy-rsv-day--other${isOtherDate ? ' is-active' : ''}`}>
               <CalendarDays aria-hidden="true" />
               <span className="joy-rsv-day__name">
-                {isOtherDate && selectedDate ? shortDate(selectedDate) : 'Other date'}
+                {isOtherDate && selectedDate ? formatDayMonth(selectedDate) : 'Other date'}
               </span>
               <input
                 type="date"
@@ -276,6 +280,11 @@ function Booking() {
               />
             </label>
           </div>
+          {isClosed && (
+            <p className="joy-rsv-error" role="alert">
+              We're closed on {outlet.closure.days} for Chinese New Year. Pick another day.
+            </p>
+          )}
         </Step>
 
         <Step number={2} title="Pick a time" titleId={`${fieldId}-time-title`} done={time !== null}>
@@ -319,7 +328,7 @@ function Booking() {
                 </label>
               ))}
             </div>
-            <p className="joy-rsv-step__hint">Last seating is 10PM.</p>
+            <p className="joy-rsv-step__hint">Last seating is {formatClock(LAST_SEATING).replace(':00 ', '')}.</p>
             {error === 'time' && (
               <p id={`${fieldId}-time-error`} className="joy-rsv-error" role="alert">
                 Pick a time so the team knows when to expect you.
@@ -496,12 +505,17 @@ function Booking() {
           <div className="joy-tent__foot">
             <a
               className="joy-button joy-button--green joy-tent__send"
-              href={href}
+              href={outlet.whatsappUrl}
               target="_blank"
               rel="noreferrer"
               onClick={(event) => {
+                event.preventDefault();
+                if (isClosed) {
+                  dayStepRef.current?.scrollIntoView({ block: 'center' });
+                  dayStepRef.current?.querySelector('input')?.focus();
+                  return;
+                }
                 if (time === null) {
-                  event.preventDefault();
                   setError('time');
                   timeStepRef.current?.scrollIntoView({ block: 'center' });
                   timeStepRef.current
@@ -510,23 +524,21 @@ function Booking() {
                   return;
                 }
                 if (!name.trim()) {
-                  event.preventDefault();
                   setError('name');
                   nameRef.current?.focus();
                   return;
                 }
                 if (!emailOk) {
-                  event.preventDefault();
                   setError('email');
                   emailRef.current?.focus();
                   return;
                 }
                 if (!occasion) {
-                  event.preventDefault();
                   setError('occasion');
                   occasionRef.current?.focus();
                   return;
                 }
+                openWhatsApp(href);
                 setSent(true);
                 trackConversion('reservation_whatsapp_click', {
                   link_text: 'Send booking on WhatsApp',
@@ -548,7 +560,7 @@ function Booking() {
             ) : (
               <p className="joy-tent__fine">
                 Opens WhatsApp to {outlet.phone}. Nothing is booked until the team
-                replies.
+                replies. <a href={pageLinks.privacy}>Privacy</a>
               </p>
             )}
           </div>
@@ -557,7 +569,7 @@ function Booking() {
         <ul className="joy-rsv-facts">
           <li>
             <Clock aria-hidden="true" />
-            <p>Open everyday, 8AM to 11PM. Rice, bubur and ramen from 10AM.</p>
+            <p>Open everyday, 8AM to 10PM. Rice, bubur and ramen from 10AM. {outlet.closure.label}.</p>
           </li>
           <li>
             <MapPin aria-hidden="true" />

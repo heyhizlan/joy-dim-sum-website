@@ -417,6 +417,13 @@
   text-align: center;
 }
 
+.joy-tent__fine a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .joy-tent__sent {
   margin: 0.9rem 0 0;
   padding: 0.85rem 1rem;
