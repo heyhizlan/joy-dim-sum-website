@@ -1,7 +1,7 @@
 import { Clock, MapPin } from 'lucide-react';
 import { openPrivacyChoices } from '../lib/consent';
 import footerHeart from '../assets/seo/joy-dim-sum-yellow-half-heart-footer.svg';
-import logoYellow from '../../assets/Logo Masterfile/joydimsum-primary-yellow--rgb.svg';
+import logoYellow from '../../assets/Logo Masterfile/joydimsum-nt-primary-yellow--rgb.svg';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../lib/SocialIcons';
 import { pageLinks } from '../lib/pageLinks';
 import { outlets, socialLinks } from '../lib/siteData';
@@ -34,7 +34,7 @@ export default function Footer() {
                 src={logoYellow}
                 alt="JOY Dim Sum Kiara Bay, Kepong"
                 width="1080"
-                height="190"
+                height="148"
               />
             </a>
             <p>
