@@ -23,6 +23,8 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   WhatsApp, in the spot of the Buy 4 Free 1 tag. View Our Menu, Get Directions
   and the features line stay. The hero green is now the campaign red, `#A71C20`, with
   the same beige pattern.
+- The JOY Dim Sum logo no longer carries the ® mark on the site: nav,
+  mobile menu, footer, maintenance page and the siew mai poster image.
 - "CNY Feast" takes the place of "Story" in the top nav, mobile menu and footer,
   and goes to `/chinese-new-year-feast/`. The Story section stays on the
   homepage.

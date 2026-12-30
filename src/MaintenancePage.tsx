@@ -5,8 +5,8 @@ import {
   MapPin,
   Navigation,
 } from 'lucide-react';
-import logoYellow from '../assets/Logo Masterfile/joydimsum-primary-yellow--rgb.svg';
-import logoContainerOutlineAccent from '../assets/Logo Masterfile/joydimsum-container-outline-accent--rgb.svg';
+import logoYellow from '../assets/Logo Masterfile/joydimsum-nt-primary-yellow--rgb.svg';
+import logoContainerOutlineAccent from '../assets/Logo Masterfile/joydimsum-nt-container-outline-accent--rgb.svg';
 import { DISH_PHOTO_SIZE, dishPhoto } from './lib/dishPhotos';
 import { kiaraBayMapsUrl } from './lib/siteData';
 import { FacebookIcon, InstagramIcon } from './lib/SocialIcons';
@@ -77,7 +77,7 @@ export default function MaintenancePage() {
           src={logoYellow}
           alt="JOY Dim Sum"
           width="1080"
-          height="190"
+          height="148"
         />
       </header>
 
