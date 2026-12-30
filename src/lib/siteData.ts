@@ -29,6 +29,8 @@ export type Outlet = {
   whatsappUrl: string;
   hoursLabel: string;
   openingHours: { opens: string; closes: string };
+  /** Full days closed, as YYYY-MM-DD. Bookings and orders skip them. */
+  closure: { dates: readonly string[]; days: string; label: string };
 };
 
 export const outlets = {
@@ -59,8 +61,13 @@ export const outlets = {
     phone: '016-610 2688',
     phoneInternational: '+60166102688',
     whatsappUrl: 'https://wa.me/60166102688',
-    hoursLabel: 'Open Everyday, 8AM to 11PM',
-    openingHours: { opens: '08:00', closes: '23:00' },
+    hoursLabel: 'Open Everyday, 8AM to 10PM',
+    openingHours: { opens: '08:00', closes: '22:00' },
+    closure: {
+      dates: ['2027-02-05', '2027-02-06'],
+      days: '5 and 6 February',
+      label: 'Closed on 5 and 6 February 2027 for Chinese New Year',
+    },
   },
 } as const satisfies Record<string, Outlet>;
 

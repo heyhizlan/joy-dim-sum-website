@@ -20,7 +20,7 @@ const outlets = [
       '52100 Kuala Lumpur',
     ],
     description: 'Dim sum, pau and casual dining at Kiara Bay in Kepong, Kuala Lumpur.',
-    hours: 'Monday–Sunday, 8am to 11pm',
+    hours: 'Monday–Sunday, 8am to 10pm',
     mapsLink: kiaraBayMapsUrl,
   },
 ] as const;
@@ -98,7 +98,7 @@ export default function MaintenancePage() {
             </h1>
             <p className="joy-maintenance__support">
               We’re freshening up the JOY Dim Sum website. Kiara Bay is serving
-              every day from 8am to 11pm.
+              every day from 8am to 10pm.
             </p>
             <a className="joy-maintenance__outlet-cta" href="#maintenance-outlets">
               Find our outlets

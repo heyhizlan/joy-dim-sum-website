@@ -169,6 +169,17 @@
   border-color: var(--joy-price);
 }
 
+.joy-field__hint {
+  margin: 0;
+  color: #6F655C;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.joy-field__hint:not(:empty) {
+  margin-top: 0.45rem;
+}
+
 /* ---------- Menu hero ---------- */
 
 /* No carousel on the order page: one column, the route gets the width. */

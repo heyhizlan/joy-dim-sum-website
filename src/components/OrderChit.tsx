@@ -6,30 +6,8 @@ import { outlets } from '../lib/siteData';
 import { WhatsAppIcon } from '../lib/SocialIcons';
 import { trackConversion } from '../lib/analytics';
 import { buildOrderMessage, useOrder, type OrderMode } from '../lib/orderStore';
-import {
-  CLOSES_AT,
-  OPENS_AT,
-  formatClock,
-  formatRinggit,
-  kiaraBayWhatsAppUrl,
-} from '../lib/whatsapp';
-
-const LAST_PICKUP = CLOSES_AT - 30;
-
-/** The next pickup slots, every 30 minutes, at least 30 minutes from now. */
-function upcomingSlots(now: Date, count = 16) {
-  const slots: string[] = [];
-  const earliest = now.getHours() * 60 + now.getMinutes() + 30;
-  let minutes = Math.max(OPENS_AT, Math.ceil(earliest / 30) * 30);
-
-  for (let day = 0; slots.length < count && day < 2; day += 1) {
-    for (; minutes <= LAST_PICKUP && slots.length < count; minutes += 30) {
-      slots.push(`${day === 0 ? 'Today' : 'Tomorrow'}, ${formatClock(minutes)}`);
-    }
-    minutes = OPENS_AT;
-  }
-  return slots;
-}
+import { pickupTimes } from '../lib/pickupTimes';
+import { formatRinggit, kiaraBayWhatsAppUrl, malaysiaNow } from '../lib/whatsapp';
 
 const modes: { id: OrderMode; label: string }[] = [
   { id: 'takeaway', label: 'Takeaway' },
@@ -38,13 +16,21 @@ const modes: { id: OrderMode; label: string }[] = [
 
 export default function OrderChit({ headingId }: { headingId: string }) {
   const { lines, itemCount, subtotal, details, setQuantity, clear, updateDetails } = useOrder();
-  const [slots, setSlots] = useState<string[]>([]);
+  const [now, setNow] = useState<Date | null>(null);
   const [sent, setSent] = useState(false);
   const fieldId = useId();
 
-  // Slots depend on the visitor's clock, so build them after hydration.
+  // Times depend on the clock, so they are set after hydration. They keep up
+  // while the page stays open, and catch up when someone returns to the tab.
   useEffect(() => {
-    setSlots(upcomingSlots(new Date()));
+    const update = () => setNow(malaysiaNow());
+    update();
+    const timer = window.setInterval(update, 30_000);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', update);
+    };
   }, []);
 
   // A changed order means the WhatsApp message they sent is out of date.
@@ -53,7 +39,12 @@ export default function OrderChit({ headingId }: { headingId: string }) {
   }, [lines.length, subtotal]);
 
   const isTakeaway = details.mode === 'takeaway';
-  const message = buildOrderMessage(lines, subtotal, details);
+  const time = pickupTimes(
+    now,
+    lines.map((line) => line.item),
+    details.time,
+  );
+  const message = buildOrderMessage(lines, subtotal, details, time.selected.label);
   const href = kiaraBayWhatsAppUrl(message);
   const isEmpty = lines.length === 0;
 
@@ -127,16 +118,19 @@ export default function OrderChit({ headingId }: { headingId: string }) {
           <label htmlFor={`${fieldId}-time`}>{isTakeaway ? 'Pickup time' : 'Arriving at'}</label>
           <select
             id={`${fieldId}-time`}
-            value={details.time}
+            value={time.selected.value}
+            aria-describedby={`${fieldId}-time-hint`}
             onChange={(event) => updateDetails({ time: event.target.value })}
           >
-            <option value="asap">As soon as it's ready</option>
-            {slots.map((slot) => (
-              <option key={slot} value={slot}>
-                {slot}
+            {time.options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
               </option>
             ))}
           </select>
+          <p id={`${fieldId}-time-hint`} className="joy-field__hint" aria-live="polite">
+            {time.hint}
+          </p>
         </div>
 
         <div className="joy-field">
