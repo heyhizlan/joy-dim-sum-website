@@ -115,6 +115,11 @@ export const cnyFaqs = [
       'WhatsApp us at 016-610 2688 with your date, time, number of pax and the set you want, or DM @joydimsum.my on Instagram or Facebook. Book ahead if you can. Your table is confirmed once the team replies.',
   },
   {
+    question: 'Are you open on CNY Eve and the first day?',
+    answer:
+      'We are closed on 5 and 6 February 2027, so book your feast for another day.',
+  },
+  {
     question: 'Where is the reunion feast served?',
     answer:
       'At JOY Dim Sum, G-27, The Beat @ Kiara Bay, Kepong, Kuala Lumpur.',
