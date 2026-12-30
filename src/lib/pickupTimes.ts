@@ -1,6 +1,14 @@
 // Which times an order can be ready for. All times are Malaysia time.
 import type { OrderItem } from './orderMenu';
-import { CLOSES_AT, OPENS_AT, formatClock, localDateKey } from './whatsapp';
+import { outlets } from './siteData';
+import {
+  CLOSES_AT,
+  OPENS_AT,
+  formatClock,
+  formatDayMonth,
+  isClosedDate,
+  localDateKey,
+} from './whatsapp';
 
 const LAST_PICKUP = CLOSES_AT - 30;
 const SLOT_MINUTES = 30;
@@ -18,18 +26,28 @@ const asap: TimeOption = { value: 'asap', label: "As soon as it's ready" };
 
 const minutesOf = (date: Date) => date.getHours() * 60 + date.getMinutes();
 
-/** Every slot left today and tomorrow, at least 30 minutes from now and not before `from`. */
+/** The next days the outlet is open, starting with today unless it is closed. */
+function openDays(now: Date, count: number) {
+  const days: { dateKey: string; name: string; isToday: boolean }[] = [];
+  for (let offset = 0; days.length < count; offset += 1) {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+    const dateKey = localDateKey(date);
+    if (isClosedDate(dateKey)) continue;
+    const name = ['Today', 'Tomorrow'][offset] ?? formatDayMonth(date);
+    days.push({ dateKey, name, isToday: offset === 0 });
+  }
+  return days;
+}
+
+/** Every slot left on the next two open days, at least 30 minutes from now and not before `from`. */
 function slotsFrom(now: Date, from: number) {
   const slots: TimeOption[] = [];
   const earliestToday = Math.ceil((minutesOf(now) + LEAD_MINUTES) / SLOT_MINUTES) * SLOT_MINUTES;
 
-  for (const [offset, day] of ['Today', 'Tomorrow'].entries()) {
-    const dateKey = localDateKey(
-      new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset),
-    );
-    const start = offset === 0 ? Math.max(from, earliestToday) : from;
+  for (const { dateKey, name, isToday } of openDays(now, 2)) {
+    const start = isToday ? Math.max(from, earliestToday) : from;
     for (let minutes = start; minutes <= LAST_PICKUP; minutes += SLOT_MINUTES) {
-      slots.push({ value: `${dateKey} ${minutes}`, label: `${day}, ${formatClock(minutes)}` });
+      slots.push({ value: `${dateKey} ${minutes}`, label: `${name}, ${formatClock(minutes)}` });
     }
   }
   return slots;
@@ -52,7 +70,10 @@ export function pickupTimes(now: Date | null, items: readonly OrderItem[], chose
   const slots = slotsFrom(now, from);
   // A picked time stays listed even when it falls outside the usual window.
   const shown = slots.filter((slot, index) => index < SLOTS_SHOWN || slot.value === chosen);
-  const asapWorks = minutes >= from && minutes <= LAST_PICKUP;
+  const closedToday = isClosedDate(localDateKey(now));
+  const nextDay = openDays(now, 2).find((day) => !day.isToday)?.name ?? '';
+  const doneToday = minutes > LAST_PICKUP;
+  const asapWorks = !closedToday && minutes >= from && minutes <= LAST_PICKUP;
   const options = asapWorks ? [asap, ...shown] : shown;
 
   const match = options.find((option) => option.value === chosen);
@@ -61,20 +82,24 @@ export function pickupTimes(now: Date | null, items: readonly OrderItem[], chose
 
   const usualSlots = lateItems.length ? slotsFrom(now, OPENS_AT) : slots;
   const lateItemsMatter =
-    (minutes >= OPENS_AT && minutes < from) ||
+    (!closedToday && minutes >= OPENS_AT && minutes < from) ||
     usualSlots.slice(0, SLOTS_SHOWN).some((slot, index) => slot.value !== slots[index].value);
   const movedByLateItems = slotMoved && usualSlots.some((slot) => slot.value === chosen);
 
   let hint = '';
   if (slotMoved && !movedByLateItems) {
     hint = "The time you picked is too close now, so we've put in the earliest one we can do.";
+  } else if (!movedByLateItems && (closedToday || (doneToday && nextDay !== 'Tomorrow'))) {
+    hint = `We're closed on ${outlets.kiaraBay.closure.days} for Chinese New Year, so times start ${
+      nextDay === 'Tomorrow' ? 'tomorrow' : `on ${nextDay}`
+    }.`;
   } else if (lateItemsMatter || movedByLateItems) {
     const names = new Set(lateItems.map((item) => item.name));
     const who = names.size === 1 ? `${lateItems[0].name} is` : 'Some of your picks are';
     const clock = formatClock(from).replace(':00 ', '');
     let effect = 'earlier times are off the list';
     if (movedByLateItems) effect = "we've moved your time";
-    else if (asapWorks) effect = "tomorrow's times start there";
+    else if (asapWorks) effect = nextDay === 'Tomorrow' ? "tomorrow's times start there" : `times on ${nextDay} start there`;
     hint = `${who} only served from ${clock}, so ${effect}.`;
   } else if (minutes < OPENS_AT || minutes >= CLOSES_AT) {
     hint = "We're closed right now. Pick a time and we'll get it ready once we're open.";

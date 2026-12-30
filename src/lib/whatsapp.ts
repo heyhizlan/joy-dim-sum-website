@@ -57,6 +57,16 @@ export function formatLongDate(date: Date) {
   });
 }
 
-/** Opening hours as minutes after midnight. Open everyday, 8AM to 11PM. */
+/** "Sun, 7 Feb" */
+export function formatDayMonth(date: Date) {
+  return date.toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+/** Opening hours as minutes after midnight. Open everyday, 8AM to 10PM. */
 export const OPENS_AT = 8 * 60;
-export const CLOSES_AT = 23 * 60;
+export const CLOSES_AT = 22 * 60;
+
+/** True on the full days the outlet is closed, for a YYYY-MM-DD key. */
+export function isClosedDate(dateKey: string) {
+  return (outlets.kiaraBay.closure.dates as readonly string[]).includes(dateKey);
+}

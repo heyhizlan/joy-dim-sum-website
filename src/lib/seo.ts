@@ -81,7 +81,7 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
     path: '/reservations/',
     title: 'Book a Table | JOY Dim Sum Kiara Bay, Kepong',
     description:
-      'Book a table at JOY Dim Sum Kiara Bay. Pick a day, time and party size and send your booking on WhatsApp. Open everyday, 8AM to 11PM.',
+      'Book a table at JOY Dim Sum Kiara Bay. Pick a day, time and party size and send your booking on WhatsApp. Open everyday, 8AM to 10PM.',
     canonical: `${SITE_URL}/reservations/`,
     ogImage: shareImage,
     ogImageAlt: shareImageAlt,
@@ -189,6 +189,14 @@ function restaurant() {
       opens: outlet.openingHours.opens,
       closes: outlet.openingHours.closes,
     },
+    // Opening and closing at 00:00 is how Google reads closed all day.
+    specialOpeningHoursSpecification: outlet.closure.dates.map((date) => ({
+      '@type': 'OpeningHoursSpecification',
+      validFrom: date,
+      validThrough: date,
+      opens: '00:00',
+      closes: '00:00',
+    })),
     hasMenu: `${SITE_URL}/menu/`,
     parentOrganization: { '@id': `${SITE_URL}/#organization` },
   };
@@ -247,7 +255,7 @@ export function getStructuredData(pathname: string) {
       ['What does JOY Dim Sum serve?', 'JOY serves dim sum favourites, steamed dumplings, fluffy pau, savoury dishes, mains and more.'],
       ['Does JOY Dim Sum serve dumplings?', 'Yes. Dumplings are part of the JOY Dim Sum menu, including steamed dim sum favourites with different fillings.'],
       ['Where can I find JOY Dim Sum?', 'Visit JOY Dim Sum at Kiara Bay in Kepong, Kuala Lumpur.'],
-      ['What are the Kiara Bay opening hours?', 'JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 11pm.'],
+      ['What are the Kiara Bay opening hours?', `JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 10pm. ${outlets.kiaraBay.closure.label}.`],
       ['Can I reserve a table?', 'Yes. Book on the reservations page: pick a day, time and party size, and the booking goes to the Kiara Bay team on WhatsApp.'],
       ['Can I get directions from this website?', 'Yes. Use a Get Directions button to open the Kiara Bay outlet in Google Maps.'],
       ['Does JOY Dim Sum offer takeaway?', 'Takeaway availability can vary by item. Please check with the team before ordering.'],

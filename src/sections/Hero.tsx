@@ -101,7 +101,7 @@ export default function Hero() {
             <span aria-hidden="true">|</span>
             <span>Cozy Kopitiam</span>
             <span aria-hidden="true">|</span>
-            <span>Daily, 8AM-11PM</span>
+            <span>Daily, 8AM-10PM</span>
           </p>
         </motion.div>
 

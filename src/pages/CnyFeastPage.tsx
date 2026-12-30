@@ -219,7 +219,7 @@ export default function CnyFeastPage() {
               <h2 id="cny-book-title">Book your reunion feast now!</h2>
               <p>
                 Tell us your date, time, how many pax and which set. We'll check the table
-                and reply to confirm.
+                and reply to confirm. We're closed on {outlet.closure.days}, so pick another day.
               </p>
             </div>
             <div className="joy-cny-book__contact">

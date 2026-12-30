@@ -23,18 +23,22 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   WhatsApp, in the spot of the Buy 4 Free 1 tag. View Our Menu, Get Directions
   and the features line stay. The hero green is now the campaign red, `#A71C20`, with
   the same beige pattern.
-
-## [1.8.4] - 2026-12-27
-
-### Changed
-
-- The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
-  daily. The website pages already had them.
 - "CNY Feast" takes the place of "Story" in the top nav, mobile menu and footer,
   and goes to `/chinese-new-year-feast/`. The Story section stays on the
   homepage.
 - The nav switches to the menu button at 920px instead of 820px, so the links
   and Order Online no longer run past the bar on small tablets.
+
+## [1.8.4] - 2026-12-30
+
+### Changed
+
+- **New opening hours: 8AM to 10PM daily,** on every page, in the search data
+  and on the menu back cover artwork. The last booking is now 9PM and the last
+  order pickup 9:30PM.
+- **Closed on 5 and 6 February 2027 for Chinese New Year.** Bookings and order
+  times skip both days. The closure shows on the booking, outlet, FAQ and CNY
+  feast pages, and in the search data.
 
 ### Fixed
 
