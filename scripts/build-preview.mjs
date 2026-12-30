@@ -40,9 +40,6 @@ function previewHtml(page) {
       order: 'pre',
       handler: (html) =>
         html
-          .replace(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/, '')
-          .replace(/<!-- Google tag \(gtag\.js\)[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/, '')
-          .replace(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/, '')
           .replace(/<script id="structured-data"[\s\S]*?<\/script>/, '')
           .replace(/<link rel="(?:manifest|icon|apple-touch-icon|canonical)"[^>]*>\s*/g, '')
           // A preview is not the live page: no share cards, verification or geo tags.

@@ -35,6 +35,10 @@ Square menu photos live in `src/assets/dishes/` as `joy-dim-sum-<item-slug>.webp
 
 Pictures in `src/assets/cny-hero/` show as slides in the homepage hero, in file name order. Export them at 1200x628 in sRGB, as WebP or JPG under about 300 KB each. Name them `01-what-is-in-it.webp`, `02-...`: the words after the number become the alt text. If a picture has text in it, add its full alt text to `altTexts` in `src/components/HeroCarousel.tsx`. With no pictures the box stays empty.
 
+## Visit counting and privacy
+
+Google Analytics and Tag Manager (which holds the TikTok pixel) load from `src/lib/consent.ts`, and only after a visitor says yes. Do not add tracking tags to `index.html`. When a new tool is added, or something new is collected, update the privacy notice in `src/lib/privacyContent.ts` in both languages, and the prompt in `src/components/ConsentPrompt.tsx`.
+
 ## Deployment
 
 Every push to `main` automatically builds and deploys the website to GitHub Pages through the workflow in `.github/workflows/deploy-pages.yml`.

@@ -10,6 +10,7 @@ export const prerenderRoutes = [
   '/chinese-new-year-feast/',
   '/faqs/',
   '/careers/',
+  '/privacy/',
 ] as const;
 
 /**
@@ -112,6 +113,15 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
     description:
       'JOY Dim Sum Kiara Bay is hiring kitchen crew, service crew and baristas. Full-time from RM2,000 a month, part-time RM10 to RM12 an hour. Apply on WhatsApp.',
     canonical: `${SITE_URL}/careers/`,
+    ogImage: shareImage,
+    ogImageAlt: shareImageAlt,
+  },
+  '/privacy/': {
+    path: '/privacy/',
+    title: 'Privacy Notice | JOY Dim Sum',
+    description:
+      'What JOY Dim Sum collects when you book, order, apply for a job or visit this website, and your choices. In English and Bahasa Melayu.',
+    canonical: `${SITE_URL}/privacy/`,
     ogImage: shareImage,
     ogImageAlt: shareImageAlt,
   },
@@ -344,6 +354,19 @@ export function getStructuredData(pathname: string) {
           })),
         },
         restaurant(),
+      ],
+    };
+  }
+
+  if (path === '/privacy/') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        webPage(meta, 'JOY Dim Sum Privacy Notice'),
+        breadcrumbs([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Privacy', url: meta.canonical },
+        ]),
       ],
     };
   }

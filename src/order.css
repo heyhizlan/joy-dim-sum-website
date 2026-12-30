@@ -823,6 +823,13 @@
   text-align: center;
 }
 
+.joy-chit__fine a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .joy-chit__sent {
   margin-top: 0.9rem;
   padding: 0.85rem 1rem;
@@ -956,6 +963,11 @@
 
   .joy-order-bar {
     display: flex;
+  }
+
+  /* The visit-counting prompt sits above the order bar while both are up. */
+  .joy-consent:has(~ * .joy-order-bar) {
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 74px);
   }
 
   /* Room for the order bar above the footer's last line. */

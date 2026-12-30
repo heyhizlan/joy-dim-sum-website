@@ -16,6 +16,7 @@ import Footer from '../sections/Footer';
 import Navigation from '../sections/Navigation';
 import { WhatsAppIcon } from '../lib/SocialIcons';
 import { trackConversion } from '../lib/analytics';
+import { pageLinks } from '../lib/pageLinks';
 import {
   careerContacts,
   careerEmail,
@@ -67,8 +68,9 @@ function payFor(role: RoleId, shift: Shift, copy: CareersCopy) {
   };
 }
 
-function trackApply(label: string, url: string) {
-  trackConversion('careers_apply_click', { link_url: url, link_text: label });
+// The button only: no staff names, email address or message text.
+function trackApply(label: string) {
+  trackConversion('careers_apply_click', { link_text: label });
 }
 
 function useCareerLanguage() {
@@ -269,7 +271,7 @@ function RoleCard({
           href={href}
           target="_blank"
           rel="noreferrer"
-          onClick={() => trackApply(`Careers role: ${role} (${applyShift})`, href)}
+          onClick={() => trackApply(`Careers role: ${role} (${applyShift})`)}
         >
           <WhatsAppIcon />
           {copy.roles.apply}
@@ -321,7 +323,7 @@ export default function CareersPage() {
                     href={generalHref}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackApply('Careers hero WhatsApp', generalHref)}
+                    onClick={() => trackApply('Careers hero WhatsApp')}
                   >
                     <WhatsAppIcon />
                     {copy.hero.applyCta}
@@ -420,7 +422,7 @@ export default function CareersPage() {
             </div>
 
             <div className="joy-careers-apply__contacts">
-              {careerContacts.map((contact) => {
+              {careerContacts.map((contact, index) => {
                 const href = whatsappHref(contact.wa, copy.whatsappMessage());
                 return (
                   <a
@@ -429,7 +431,7 @@ export default function CareersPage() {
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackApply(`Careers contact: ${contact.name}`, href)}
+                    onClick={() => trackApply(`Careers contact ${index + 1}`)}
                   >
                     <WhatsAppIcon />
                     <span>
@@ -445,10 +447,13 @@ export default function CareersPage() {
                 <Mail aria-hidden="true" />
                 <span>
                   {copy.apply.emailLead}{' '}
-                  <a href={mailHref} onClick={() => trackApply('Careers email', mailHref)}>
+                  <a href={mailHref} onClick={() => trackApply('Careers email')}>
                     {careerEmail}
                   </a>
                 </span>
+              </p>
+              <p className="joy-careers-apply__privacy">
+                <a href={pageLinks.privacy}>{copy.apply.privacy}</a>
               </p>
             </div>
           </div>

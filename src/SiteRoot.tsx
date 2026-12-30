@@ -10,9 +10,11 @@ import LocationsIndexPage from './pages/LocationsIndexPage';
 import MenuPage from './pages/MenuPage';
 import NotFoundPage from './pages/NotFoundPage';
 import OutletPage from './pages/OutletPage';
+import PrivacyPage from './pages/PrivacyPage';
 import ReservationPage from './pages/ReservationPage';
 import MaintenancePage from './MaintenancePage';
 import { MAINTENANCE_MODE } from './siteMode';
+import ConsentPrompt from './components/ConsentPrompt';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 // ?preview=landing and ?preview=maintenance force either page regardless of the
@@ -69,12 +71,16 @@ export default function SiteRoot({
     case '/careers/':
       page = <CareersPage />;
       break;
+    case '/privacy/':
+      page = <PrivacyPage />;
+      break;
     default:
       page = <NotFoundPage />;
   }
 
   return (
     <>
+      <ConsentPrompt />
       {page}
       <FloatingWhatsApp />
     </>

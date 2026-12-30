@@ -8,6 +8,11 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **A "Can we count your visit?" prompt.** Google Analytics and the TikTok pixel
+  in Tag Manager now load only after someone says yes. The answer is remembered
+  for a year and can be changed with "Privacy choices" in the footer.
+- A privacy notice at `/privacy/`, in English and Malay, linked from the footer,
+  the prompt, and the booking, order and careers pages.
 - A Chinese New Year Reunion Feast page at `/chinese-new-year-feast/`, with
   both CNY 2027 set menus in English, Malay and Chinese, photos from the CNY
   shoot, and WhatsApp booking. It has its own search title, description, share
@@ -18,6 +23,9 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Booking and order messages open in WhatsApp without passing through a link that
+  Analytics can record. Careers clicks no longer send staff names, the email
+  address or the message.
 - **The homepage hero now promotes the Chinese New Year Reunion Feast:** both
   sets with their starting prices and a Book Your CNY Table button that opens
   WhatsApp, in the spot of the Buy 4 Free 1 tag. View Our Menu, Get Directions

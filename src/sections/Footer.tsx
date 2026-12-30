@@ -1,4 +1,5 @@
 import { Clock, MapPin } from 'lucide-react';
+import { openPrivacyChoices } from '../lib/consent';
 import footerHeart from '../assets/seo/joy-dim-sum-yellow-half-heart-footer.svg';
 import logoYellow from '../../assets/Logo Masterfile/joydimsum-primary-yellow--rgb.svg';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../lib/SocialIcons';
@@ -54,6 +55,16 @@ export default function Footer() {
                 Careers
                 <span className="joy-hiring-badge">We're hiring</span>
               </a>
+              <a className="joy-footer__detail" href={pageLinks.privacy}>
+                Privacy
+              </a>
+              <button
+                type="button"
+                className="joy-footer__detail joy-footer__choices"
+                onClick={openPrivacyChoices}
+              >
+                Privacy choices
+              </button>
             </nav>
 
             <div className="joy-footer__outlets">

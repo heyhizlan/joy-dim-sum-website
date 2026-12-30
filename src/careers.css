@@ -656,6 +656,17 @@
   text-underline-offset: 3px;
 }
 
+.joy-careers-apply__privacy {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.joy-careers-apply__privacy a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
