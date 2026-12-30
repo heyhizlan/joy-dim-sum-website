@@ -31,6 +31,16 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The nav switches to the menu button at 920px instead of 820px, so the links
   and Order Online no longer run past the bar on small tablets.
 
+### Fixed
+
+- **WhatsApp and directions links that were not counted.** The footer, the
+  Kiara Bay outlet page, the outlet card (homepage and Location page) and the
+  maintenance page now send `whatsapp_click` or `get_directions_click` to GA4.
+  `link_text` says which link it was, e.g. "Footer WhatsApp" or "Outlet page
+  hero directions". The Google review links are left out on purpose, since
+  reading reviews is not asking for directions. Like every other event, these
+  only go out after a visitor says yes to being counted.
+
 ## [1.9.0] - 2026-12-30
 
 ### Added

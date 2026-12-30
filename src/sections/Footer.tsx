@@ -3,6 +3,7 @@ import { openPrivacyChoices } from '../lib/consent';
 import footerHeart from '../assets/seo/joy-dim-sum-yellow-half-heart-footer.svg';
 import logoYellow from '../../assets/Logo Masterfile/joydimsum-nt-primary-yellow--rgb.svg';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../lib/SocialIcons';
+import { trackConversion } from '../lib/analytics';
 import { pageLinks } from '../lib/pageLinks';
 import { outlets, socialLinks } from '../lib/siteData';
 
@@ -76,6 +77,12 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Open ${outlets.kiaraBay.schemaName} in Google Maps`}
+                  onClick={() =>
+                    trackConversion('get_directions_click', {
+                      link_url: outlets.kiaraBay.mapsUrl,
+                      link_text: 'Footer address',
+                    })
+                  }
                 >
                   <MapPin aria-hidden="true" />
                   <span>The Beats @ Kiara Bay, Kepong</span>
@@ -90,6 +97,12 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`WhatsApp JOY Dim Sum at ${outlets.kiaraBay.phone}`}
+                  onClick={() =>
+                    trackConversion('whatsapp_click', {
+                      link_url: outlets.kiaraBay.whatsappUrl,
+                      link_text: 'Footer WhatsApp',
+                    })
+                  }
                 >
                   <WhatsAppIcon />
                   <span>{outlets.kiaraBay.phone}</span>
