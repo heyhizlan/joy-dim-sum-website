@@ -86,3 +86,37 @@ export function cnyWhatsAppUrl(set?: CnySet) {
     ].join('\n'),
   );
 }
+
+/** Questions on the feast page. Plain text, because the page's structured data reuses it. */
+export const cnyFaqs = [
+  {
+    question: "How much is JOY Dim Sum's CNY 2027 set menu?",
+    answer:
+      'HUAT AH! has 8 courses and starts from RM238 per table. HENG ONG HUAT has 9 courses and starts from RM358 per table. Both starting prices are for a minimum of 4 pax. For a table of 10, it is RM588 for HUAT AH! or RM888 for HENG ONG HUAT.',
+  },
+  {
+    question: "What's the difference between the two sets?",
+    answer:
+      'HUAT AH! has herbal chicken soup, chicken roulade, Kung Pao prawns in a pumpkin basket and smoked duck rolls. HENG ONG HUAT has dried scallop seafood soup, lotus leaf chicken, butter milk prawns, Kung Pao fish in a golden yam basket and baby abalone.',
+  },
+  {
+    question: 'Is yee sang included?',
+    answer:
+      'Yes. Both sets start with Tutti Frutti Yee Sang, so everyone can lo hei together, and both end with a chilled dessert and Coconut Gold Cake.',
+  },
+  {
+    question: 'We are more than 4 but fewer than 10. Can we still book?',
+    answer:
+      'WhatsApp us your headcount and the set you like. We will check the price and the table for you.',
+  },
+  {
+    question: 'How do I book a table for the CNY feast?',
+    answer:
+      'WhatsApp us at 016-610 2688 with your date, time, number of pax and the set you want, or DM @joydimsum.my on Instagram or Facebook. Book ahead if you can. Your table is confirmed once the team replies.',
+  },
+  {
+    question: 'Where is the reunion feast served?',
+    answer:
+      'At JOY Dim Sum, G-27, The Beat @ Kiara Bay, Kepong, Kuala Lumpur.',
+  },
+] as const;

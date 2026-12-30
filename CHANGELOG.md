@@ -8,15 +8,20 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- An image carousel box on the right of the homepage hero, empty for now.
+- A Chinese New Year Reunion Feast page at `/chinese-new-year-feast/`, with
+  both CNY 2027 set menus in English, Malay and Chinese, photos from the CNY
+  shoot, and WhatsApp booking. It has its own search title, description, share
+  image and structured data, and is in the sitemap.
+- An image carousel box on the right of the homepage hero, sized for
+  1200x628 artwork, with the two CNY feast ads.
   Pictures dropped into `src/assets/cny-hero/` become its slides.
 
 ### Changed
 
 - **The homepage hero now promotes the Chinese New Year Reunion Feast:** both
   sets with their starting prices and a Book Your CNY Table button that opens
-  WhatsApp. View Our Menu, Get Directions, the Buy 4 Free 1 tag and the
-  features line stay. The hero green is now the campaign red, `#A71C20`, with
+  WhatsApp, in the spot of the Buy 4 Free 1 tag. View Our Menu, Get Directions
+  and the features line stay. The hero green is now the campaign red, `#A71C20`, with
   the same beige pattern.
 
 ## [1.8.4] - 2026-12-27
@@ -25,6 +30,11 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The menu back cover artwork now shows the current hours, 8.00 AM - 11.00 PM
   daily. The website pages already had them.
+- "CNY Feast" takes the place of "Story" in the top nav, mobile menu and footer,
+  and goes to `/chinese-new-year-feast/`. The Story section stays on the
+  homepage.
+- The nav switches to the menu button at 920px instead of 820px, so the links
+  and Order Online no longer run past the bar on small tablets.
 
 ### Fixed
 

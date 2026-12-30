@@ -1,3 +1,4 @@
+import { cnyFaqs, cnyFeast, cnySets } from './cnyFeast';
 import { outlets, SITE_URL, socialLinks } from './siteData';
 
 export const prerenderRoutes = [
@@ -6,6 +7,7 @@ export const prerenderRoutes = [
   '/locations/kiara-bay-kepong/',
   '/menu/',
   '/reservations/',
+  '/chinese-new-year-feast/',
   '/faqs/',
   '/careers/',
 ] as const;
@@ -29,6 +31,8 @@ export type RouteMeta = {
   description: string;
   canonical: string;
   ogImage: string;
+  /** Only when the share image is not the usual 1200x630. */
+  ogImageHeight?: number;
   ogImageAlt: string;
 };
 
@@ -81,6 +85,17 @@ const routeMeta: Record<SiteRoute, RouteMeta> = {
     canonical: `${SITE_URL}/reservations/`,
     ogImage: shareImage,
     ogImageAlt: shareImageAlt,
+  },
+  '/chinese-new-year-feast/': {
+    path: '/chinese-new-year-feast/',
+    title: 'CNY 2027 Reunion Dinner Set Menu in Kepong | JOY Dim Sum',
+    description:
+      'Chinese New Year reunion feast at JOY Dim Sum, Kiara Bay, Kepong. 8 courses from RM238 or 9 from RM358, min. 4 pax, both with yee sang. Book on WhatsApp.',
+    canonical: `${SITE_URL}/chinese-new-year-feast/`,
+    ogImage: `${SITE_URL}/og/joydimsum-cny-2027-reunion-feast-ad.jpg`,
+    ogImageHeight: 628,
+    ogImageAlt:
+      'JOY Dim Sum Reunion Feast, CNY 2027 special menu: yee sang, glutinous rice and golden fried prawns, starting from RM59.90 per pax',
   },
   '/faqs/': {
     path: '/faqs/',
@@ -270,6 +285,64 @@ export function getStructuredData(pathname: string) {
           { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Book a table', url: meta.canonical },
         ]),
+        restaurant(),
+      ],
+    };
+  }
+
+  if (path === '/chinese-new-year-feast/') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          ...webPage(meta, `${cnyFeast.name} ${cnyFeast.year}`),
+          primaryImageOfPage: { '@type': 'ImageObject', url: meta.ogImage },
+          mainEntity: { '@id': `${meta.canonical}#menu` },
+        },
+        breadcrumbs([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'CNY Feast', url: meta.canonical },
+        ]),
+        {
+          '@type': 'Menu',
+          '@id': `${meta.canonical}#menu`,
+          name: `${cnyFeast.name} ${cnyFeast.year}`,
+          alternateName: cnyFeast.nameZh,
+          url: meta.canonical,
+          inLanguage: ['en-MY', 'ms', 'zh-Hans'],
+          provider: { '@id': `${SITE_URL}${outlets.kiaraBay.path}#restaurant` },
+          hasMenuItem: cnySets.map((set) => ({
+            '@type': 'MenuItem',
+            name: `${set.name} ${set.nameZh}`,
+            description: `${set.courses}-course ${set.tier}: ${set.dishes.map((dish) => dish.en).join(', ')}.`,
+            offers: [
+              {
+                '@type': 'Offer',
+                name: `Starting price per table, minimum ${cnyFeast.minPax} pax`,
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: set.fromPrice,
+                  priceCurrency: 'MYR',
+                },
+              },
+              {
+                '@type': 'Offer',
+                name: 'Table of 10 pax',
+                price: set.tableOfTenPrice,
+                priceCurrency: 'MYR',
+              },
+            ],
+          })),
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${meta.canonical}#faq`,
+          mainEntity: cnyFaqs.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+          })),
+        },
         restaurant(),
       ],
     };

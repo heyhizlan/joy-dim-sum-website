@@ -455,7 +455,7 @@ button:focus-visible,
 }
 
 .joy-hero__sets strong,
-.joy-hero__sets span {
+.joy-hero__sets li > span {
   display: block;
 }
 
@@ -466,49 +466,30 @@ button:focus-visible,
   line-height: 1.15;
 }
 
-.joy-hero__sets span {
+.joy-hero__sets li > span {
   margin-top: 4px;
   font-size: clamp(0.92rem, 1.1vw, 1.02rem);
   line-height: 1.35;
 }
 
-.joy-hero__sets b {
-  color: #FFCC29;
-  font-weight: 700;
+.joy-hero__set-price {
   white-space: nowrap;
 }
 
-.joy-hero__price-anchor {
-  display: table;
-  margin: 18px 0 0;
-  padding: 8px 12px;
-  border: 2px solid #2B1F17;
-  border-radius: 10px;
-  background: #ED7E8B;
-  box-shadow: 0 4px 0 #2B1F17;
-  color: #2B1F17;
-  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
-  font-weight: 800;
-  line-height: 1.25;
-  text-decoration: none;
-  transition: box-shadow 180ms ease, transform 180ms ease;
+.joy-hero__sets b {
+  color: #FFCC29;
+  font-weight: 700;
 }
 
-.joy-hero__price-anchor:hover {
-  box-shadow: 0 1px 0 #2B1F17;
-  transform: translateY(3px);
-}
-
-.joy-hero__price-anchor:active {
-  box-shadow: none;
-  transform: translateY(5px);
+.joy-hero__book {
+  margin-top: 24px;
 }
 
 .joy-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .joy-hero__advantages {
@@ -566,16 +547,21 @@ button:focus-visible,
 
 .joy-hero-carousel__frame {
   overflow: hidden;
-  aspect-ratio: 3 / 2;
   border: 3px solid #2B1F17;
   border-radius: 30px;
   background: #F1E8D7;
   box-shadow: 0 16px 0 #2B1F17;
 }
 
+/* On the picture area, not the bordered frame, so 1200x628 artwork is never
+   cropped. The second selector is the empty box. */
+.joy-hero-carousel__track,
+.joy-hero__visual > .joy-hero-carousel__frame {
+  aspect-ratio: 1200 / 628;
+}
+
 .joy-hero-carousel__track {
   display: flex;
-  height: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -2583,6 +2569,13 @@ a.joy-footer__detail:hover {
   }
 }
 
+/* The hero's left column is too narrow here for a set's price on one line. */
+@media (min-width: 941px) and (max-width: 1240px) {
+  .joy-hero__set-price {
+    display: block;
+  }
+}
+
 /* The hero headline lines never wrap, so stack the hero before the left column
    gets narrower than "REUNION". */
 @media (max-width: 940px) {
@@ -2719,28 +2712,19 @@ a.joy-footer__detail:hover {
     font-size: 1rem;
   }
 
-  .joy-hero__sets {
-    grid-template-columns: auto 1fr;
-    column-gap: 14px;
+  .joy-hero__set-price {
+    display: block;
   }
 
-  .joy-hero__sets li + li {
-    padding-left: 14px;
-  }
-
-  .joy-hero__sets span {
-    font-size: 0.86rem;
+  .joy-hero__book {
+    width: 100%;
   }
 
   .joy-hero__actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-top: 24px;
-  }
-
-  .joy-hero__actions .joy-button--primary {
-    grid-column: 1 / -1;
+    margin-top: 16px;
   }
 
   .joy-hero__advantages {
