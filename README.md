@@ -39,6 +39,10 @@ Pictures in `src/assets/cny-hero/` show as slides in the homepage hero, in file 
 
 Google Analytics and Tag Manager (which holds the TikTok pixel) load from `src/lib/consent.ts`, and only after a visitor says yes. Do not add tracking tags to `index.html`. When a new tool is added, or something new is collected, update the privacy notice in `src/lib/privacyContent.ts` in both languages, and the prompt in `src/components/ConsentPrompt.tsx`.
 
+## Large photos
+
+The Kiara Bay gallery photos are served as resized copies in `src/assets/responsive/`, named `<original-name>-<width>w.webp`, and picked per screen through `src/lib/responsivePhotos.ts`. The originals in `assets/kiarabay-gallery/` are masters and are not shipped. When an original changes, export its copies again at the same widths: 480, 720, 1120 and 1440 (WebP quality 85, sharp YUV, keep the sRGB profile).
+
 ## Deployment
 
 Every push to `main` automatically builds and deploys the website to GitHub Pages through the workflow in `.github/workflows/deploy-pages.yml`.

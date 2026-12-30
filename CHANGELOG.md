@@ -30,6 +30,11 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   homepage.
 - The nav switches to the menu button at 920px instead of 820px, so the links
   and Order Online no longer run past the bar on small tablets.
+- The four Kiara Bay photos load as copies sized to the screen instead of one
+  full-size file each, so phones download much less. They look the same. The
+  originals are untouched, and the README covers how to replace one.
+- The Kiara Bay carousel on the homepage no longer loads its first photo up
+  front. It waits until you scroll towards it, like the other three.
 
 ### Fixed
 
