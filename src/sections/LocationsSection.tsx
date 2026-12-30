@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Clock, MapPin, Navigation as NavigationIcon } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { trackConversion } from '../lib/analytics';
 import { responsivePhoto } from '../lib/responsivePhotos';
 import { outlets } from '../lib/siteData';
 
@@ -152,6 +153,12 @@ export default function LocationsSection({ page = false }: { page?: boolean }) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Open ${outlet.schemaName} in Google Maps`}
+                  onClick={() =>
+                    trackConversion('get_directions_click', {
+                      link_url: outlet.mapsUrl,
+                      link_text: 'Outlet card address',
+                    })
+                  }
                 >
                   <MapPin aria-hidden="true" />
                   <span className="joy-outlet-card__address">
@@ -172,6 +179,15 @@ export default function LocationsSection({ page = false }: { page?: boolean }) {
                   href={page ? outlet.path : outlet.mapsUrl}
                   target={page ? undefined : '_blank'}
                   rel={page ? undefined : 'noreferrer'}
+                  onClick={
+                    page
+                      ? undefined
+                      : () =>
+                          trackConversion('get_directions_click', {
+                            link_url: outlet.mapsUrl,
+                            link_text: 'Outlet card directions',
+                          })
+                  }
                 >
                   {page ? (
                     <MapPin aria-hidden="true" size={17} />
