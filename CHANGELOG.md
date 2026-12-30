@@ -29,6 +29,22 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The nav switches to the menu button at 920px instead of 820px, so the links
   and Order Online no longer run past the bar on small tablets.
 
+## [1.9.0] - 2026-12-30
+
+### Added
+
+- **A "Can we count your visit?" prompt.** Google Analytics and the TikTok pixel
+  in Tag Manager now load only after someone says yes. The answer is remembered
+  for a year and can be changed with "Privacy choices" in the footer.
+- A privacy notice at `/privacy/`, in English and Malay, linked from the footer,
+  the prompt, and the booking, order and careers pages.
+
+### Changed
+
+- Booking and order messages open in WhatsApp without passing through a link that
+  Analytics can record. Careers clicks no longer send staff names, the email
+  address or the message.
+
 ## [1.8.4] - 2026-12-30
 
 ### Changed

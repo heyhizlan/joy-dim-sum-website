@@ -1,5 +1,8 @@
 import { useEffect, useId, useState } from 'react';
 import { Minus, Plus, Trash2 } from 'lucide-react';
+import { openWhatsApp } from '../lib/openWhatsApp';
+import { pageLinks } from '../lib/pageLinks';
+import { outlets } from '../lib/siteData';
 import { WhatsAppIcon } from '../lib/SocialIcons';
 import { trackConversion } from '../lib/analytics';
 import { buildOrderMessage, useOrder, type OrderMode } from '../lib/orderStore';
@@ -168,10 +171,12 @@ export default function OrderChit({ headingId }: { headingId: string }) {
         ) : (
           <a
             className="joy-button joy-button--green joy-chit__send"
-            href={href}
+            href={outlets.kiaraBay.whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            onClick={() => {
+            onClick={(event) => {
+              event.preventDefault();
+              openWhatsApp(href);
               setSent(true);
               trackConversion('order_whatsapp_click', {
                 link_text: 'Send order on WhatsApp',
@@ -199,7 +204,7 @@ export default function OrderChit({ headingId }: { headingId: string }) {
         ) : (
           <p className="joy-chit__fine">
             Prices are from the menu. The team confirms availability and your final
-            total on WhatsApp.
+            total on WhatsApp. <a href={pageLinks.privacy}>Privacy</a>
           </p>
         )}
       </footer>

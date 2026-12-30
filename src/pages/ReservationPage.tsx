@@ -14,6 +14,7 @@ import {
 import Breadcrumbs from '../components/Breadcrumbs';
 import Footer from '../sections/Footer';
 import Navigation from '../sections/Navigation';
+import { openWhatsApp } from '../lib/openWhatsApp';
 import { WhatsAppIcon } from '../lib/SocialIcons';
 import { trackConversion } from '../lib/analytics';
 import { outlets } from '../lib/siteData';
@@ -504,18 +505,17 @@ function Booking() {
           <div className="joy-tent__foot">
             <a
               className="joy-button joy-button--green joy-tent__send"
-              href={href}
+              href={outlet.whatsappUrl}
               target="_blank"
               rel="noreferrer"
               onClick={(event) => {
+                event.preventDefault();
                 if (isClosed) {
-                  event.preventDefault();
                   dayStepRef.current?.scrollIntoView({ block: 'center' });
                   dayStepRef.current?.querySelector('input')?.focus();
                   return;
                 }
                 if (time === null) {
-                  event.preventDefault();
                   setError('time');
                   timeStepRef.current?.scrollIntoView({ block: 'center' });
                   timeStepRef.current
@@ -524,23 +524,21 @@ function Booking() {
                   return;
                 }
                 if (!name.trim()) {
-                  event.preventDefault();
                   setError('name');
                   nameRef.current?.focus();
                   return;
                 }
                 if (!emailOk) {
-                  event.preventDefault();
                   setError('email');
                   emailRef.current?.focus();
                   return;
                 }
                 if (!occasion) {
-                  event.preventDefault();
                   setError('occasion');
                   occasionRef.current?.focus();
                   return;
                 }
+                openWhatsApp(href);
                 setSent(true);
                 trackConversion('reservation_whatsapp_click', {
                   link_text: 'Send booking on WhatsApp',
@@ -562,7 +560,7 @@ function Booking() {
             ) : (
               <p className="joy-tent__fine">
                 Opens WhatsApp to {outlet.phone}. Nothing is booked until the team
-                replies.
+                replies. <a href={pageLinks.privacy}>Privacy</a>
               </p>
             )}
           </div>

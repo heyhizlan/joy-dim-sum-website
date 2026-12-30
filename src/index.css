@@ -982,6 +982,71 @@ button:focus-visible,
   transform: translateY(5px);
 }
 
+/* "Can we count your visit?" Under the mobile menu (40) and the order sheet (90). */
+.joy-consent {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: max(18px, env(safe-area-inset-left));
+  z-index: 39;
+  width: min(400px, calc(100% - 36px));
+  padding: 18px 20px 22px;
+  border: 2px solid #2B1F17;
+  border-radius: 20px;
+  background: #F1E8D7;
+  box-shadow: 0 5px 0 #2B1F17;
+  color: #2B1F17;
+}
+
+.joy-consent p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.joy-consent a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.joy-consent .joy-consent__current {
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
+.joy-consent__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Both answers look the same on purpose. */
+.joy-consent__actions button {
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 2px solid #2B1F17;
+  border-radius: 14px;
+  background: #FFF8EE;
+  color: #2B1F17;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.joy-consent__actions button:hover {
+  background: #FFCC29;
+}
+
+@media (max-width: 700px) {
+  /* No room for both: the round buttons come back once the question is answered. */
+  .joy-consent ~ .joy-floating-actions {
+    display: none;
+  }
+}
+
 @keyframes joy-whatsapp-wiggle {
   0%, 100% { transform: rotate(0deg); }
   20% { transform: rotate(-5deg); }
@@ -2018,6 +2083,15 @@ a.joy-footer__detail:hover {
   color: rgb(241 232 215 / 55%);
   font-size: 0.75rem;
   text-align: right;
+}
+
+.joy-footer__choices {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .joy-footer__bottom a {
