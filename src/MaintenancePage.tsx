@@ -5,8 +5,8 @@ import {
   MapPin,
   Navigation,
 } from 'lucide-react';
-import logoYellow from '../assets/Logo Masterfile/joydimsum-primary-yellow--rgb.svg';
-import logoContainerOutlineAccent from '../assets/Logo Masterfile/joydimsum-container-outline-accent--rgb.svg';
+import logoYellow from '../assets/Logo Masterfile/joydimsum-nt-primary-yellow--rgb.svg';
+import logoContainerOutlineAccent from '../assets/Logo Masterfile/joydimsum-nt-container-outline-accent--rgb.svg';
 import { DISH_PHOTO_SIZE, dishPhoto } from './lib/dishPhotos';
 import { trackConversion } from './lib/analytics';
 import { kiaraBayMapsUrl } from './lib/siteData';
@@ -21,7 +21,7 @@ const outlets = [
       '52100 Kuala Lumpur',
     ],
     description: 'Dim sum, pau and casual dining at Kiara Bay in Kepong, Kuala Lumpur.',
-    hours: 'Monday–Sunday, 8am to 11pm',
+    hours: 'Monday–Sunday, 8am to 10pm',
     mapsLink: kiaraBayMapsUrl,
   },
 ] as const;
@@ -78,7 +78,7 @@ export default function MaintenancePage() {
           src={logoYellow}
           alt="JOY Dim Sum"
           width="1080"
-          height="190"
+          height="148"
         />
       </header>
 
@@ -99,7 +99,7 @@ export default function MaintenancePage() {
             </h1>
             <p className="joy-maintenance__support">
               We’re freshening up the JOY Dim Sum website. Kiara Bay is serving
-              every day from 8am to 11pm.
+              every day from 8am to 10pm.
             </p>
             <a className="joy-maintenance__outlet-cta" href="#maintenance-outlets">
               Find our outlets

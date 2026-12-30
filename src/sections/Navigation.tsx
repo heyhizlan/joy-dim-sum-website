@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import logoYellowBeige from '../../assets/Logo Masterfile/joydimsum-duotone-yellow--rgb.svg';
-import logoGreen from '../../assets/Logo Masterfile/joydimsum-primary-green--rgb.svg';
+import logoYellowBeige from '../../assets/Logo Masterfile/joydimsum-nt-duotone-yellow--rgb.svg';
+import logoGreen from '../../assets/Logo Masterfile/joydimsum-nt-primary-green--rgb.svg';
 import { pageLinks } from '../lib/pageLinks';
 
 const navLinks = [
   { label: 'Menu', href: pageLinks.menu },
   { label: 'Reservations', href: pageLinks.reservations },
   { label: 'Location', href: pageLinks.location },
-  { label: 'Story', href: '/#about' },
+  { label: 'CNY Feast', href: pageLinks.cnyFeast },
   { label: 'News', href: '/#instagram' },
   { label: 'Careers', href: '/careers/', hiring: true },
 ];
@@ -79,7 +79,7 @@ export default function Navigation({
                 src={onLightSurface ? logoGreen : logoYellowBeige}
                 alt="JOY Dim Sum Kiara Bay, Kepong"
                 width="1080"
-                height="190"
+                height="148"
               />
             </a>
 

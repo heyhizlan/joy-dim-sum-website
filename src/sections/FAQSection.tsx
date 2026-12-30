@@ -1,6 +1,7 @@
 import { type ReactNode, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+import { outlets } from '../lib/siteData';
 import { pageLinks } from '../lib/pageLinks';
 
 export type FaqItem = {
@@ -59,7 +60,7 @@ export const allFaqs: FaqItem[] = [
   {
     question: 'What are the Kiara Bay opening hours?',
     answer:
-      'JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 11pm.',
+      `JOY Dim Sum Kiara Bay is open Monday to Sunday, from 8am to 10pm. ${outlets.kiaraBay.closure.label}.`,
   },
   {
     question: 'Can I reserve a table at Kiara Bay?',
@@ -99,7 +100,7 @@ export const allFaqs: FaqItem[] = [
   {
     question: 'Can I visit JOY Dim Sum for lunch or dinner?',
     answer:
-      'Yes. Kiara Bay serves daily from 8am to 11pm, so you can visit for breakfast, lunch or dinner.',
+      'Yes. Kiara Bay serves daily from 8am to 10pm, so you can visit for breakfast, lunch or dinner.',
   },
   {
     question: 'Can I see the full menu online?',

@@ -169,6 +169,17 @@
   border-color: var(--joy-price);
 }
 
+.joy-field__hint {
+  margin: 0;
+  color: #6F655C;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.joy-field__hint:not(:empty) {
+  margin-top: 0.45rem;
+}
+
 /* ---------- Menu hero ---------- */
 
 /* No carousel on the order page: one column, the route gets the width. */
@@ -823,6 +834,13 @@
   text-align: center;
 }
 
+.joy-chit__fine a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .joy-chit__sent {
   margin-top: 0.9rem;
   padding: 0.85rem 1rem;
@@ -956,6 +974,11 @@
 
   .joy-order-bar {
     display: flex;
+  }
+
+  /* The visit-counting prompt sits above the order bar while both are up. */
+  .joy-consent:has(~ * .joy-order-bar) {
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 74px);
   }
 
   /* Room for the order bar above the footer's last line. */

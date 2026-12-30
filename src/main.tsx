@@ -2,6 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import SiteRoot from './SiteRoot.tsx'
+import { startTrackingIfAllowed } from './lib/consent'
+
+// Before the first render, so events sent as a page mounts are not missed.
+startTrackingIfAllowed()
 
 const rootElement = document.getElementById('root')!
 const app = (

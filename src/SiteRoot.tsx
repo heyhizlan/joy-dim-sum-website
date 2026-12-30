@@ -5,13 +5,16 @@ import { outlets } from './lib/siteData';
 import LandingPage from './pages/LandingPage';
 import FaqPage from './pages/FaqPage';
 import CareersPage from './pages/CareersPage';
+import CnyFeastPage from './pages/CnyFeastPage';
 import LocationsIndexPage from './pages/LocationsIndexPage';
 import MenuPage from './pages/MenuPage';
 import NotFoundPage from './pages/NotFoundPage';
 import OutletPage from './pages/OutletPage';
+import PrivacyPage from './pages/PrivacyPage';
 import ReservationPage from './pages/ReservationPage';
 import MaintenancePage from './MaintenancePage';
 import { MAINTENANCE_MODE } from './siteMode';
+import ConsentPrompt from './components/ConsentPrompt';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 // ?preview=landing and ?preview=maintenance force either page regardless of the
@@ -59,11 +62,17 @@ export default function SiteRoot({
     case '/reservations/':
       page = <ReservationPage />;
       break;
+    case '/chinese-new-year-feast/':
+      page = <CnyFeastPage />;
+      break;
     case '/faqs/':
       page = <FaqPage />;
       break;
     case '/careers/':
       page = <CareersPage />;
+      break;
+    case '/privacy/':
+      page = <PrivacyPage />;
       break;
     default:
       page = <NotFoundPage />;
@@ -71,6 +80,7 @@ export default function SiteRoot({
 
   return (
     <>
+      <ConsentPrompt />
       {page}
       <FloatingWhatsApp />
     </>
