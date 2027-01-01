@@ -78,11 +78,11 @@ export function cnyWhatsAppUrl(set?: CnySet) {
     [
       `Hi JOY Dim Sum! I would like to book the ${cnyFeast.name}.`,
       '',
-      `*Set:* ${set ? `${set.name} (${set.courses} courses)` : ''}`,
+      `*Set:* ${set ? `${set.name} (${set.courses} courses)` : '_(Huat Ah! or Heng Ong Huat)_'}`,
+      '*Name:* ',
+      '*No of Pax.:* ',
       '*Date:* ',
       '*Time:* ',
-      '*Pax:* ',
-      '*Name:* ',
     ].join('\n'),
   );
 }
