@@ -46,7 +46,7 @@ type OrderState = {
 const STORAGE_KEY = 'joy-order-v1';
 const MAX_QUANTITY = 99;
 
-const defaultDetails: OrderDetails = { mode: 'takeaway', name: '', time: 'asap', notes: '' };
+const defaultDetails: OrderDetails = { mode: 'takeaway', name: '', time: '', notes: '' };
 
 const OrderContext = createContext<OrderState | null>(null);
 
@@ -118,7 +118,10 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     setAddedTick((tick) => tick + 1);
   }, []);
 
-  const clear = useCallback(() => setQuantities({}), []);
+  const clear = useCallback(() => {
+    setQuantities({});
+    setDetails(defaultDetails);
+  }, []);
 
   const updateDetails = useCallback(
     (patch: Partial<OrderDetails>) => setDetails((current) => ({ ...current, ...patch })),

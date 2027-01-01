@@ -51,13 +51,14 @@
 }
 
 .joy-stepper {
+  min-height: 48px;
   overflow: hidden;
   background: #FFCC29;
 }
 
 .joy-stepper button {
   display: inline-flex;
-  width: 40px;
+  width: 44px;
   height: 100%;
   align-items: center;
   justify-content: center;
@@ -94,13 +95,8 @@
 }
 
 .joy-stepper--small {
-  height: 38px;
   border-radius: 12px;
   box-shadow: 0 3px 0 var(--joy-ink);
-}
-
-.joy-stepper--small button {
-  width: 34px;
 }
 
 .joy-stepper--small svg {
@@ -370,6 +366,9 @@
 
 /* Every dish gets the same square picture slot, photo or not. */
 .joy-dish-card__image {
+  position: relative;
+  width: 100%;
+  padding: 0;
   aspect-ratio: 1 / 1;
   flex: none;
   overflow: hidden;
@@ -385,8 +384,80 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
+
+button.joy-dish-card__image { cursor: zoom-in; }
+button.joy-dish-card__image:focus-visible { outline-offset: -5px; }
+
+.joy-dish-card__image svg {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  background: var(--joy-field);
+  color: var(--joy-ink);
+  border: 2px solid;
+  border-radius: 50%;
+}
+
+body:has(.joy-photo[open]) { overflow: hidden; }
+
+.joy-photo {
+  width: min(500px, 94vw);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--joy-ink);
+  border-radius: 22px;
+  box-shadow: 0 6px var(--joy-ink);
+  background: var(--joy-field);
+  color: var(--joy-ink);
+  overscroll-behavior: contain;
+}
+
+.joy-photo::backdrop { background: rgb(43 31 23 / 65%); }
+
+.joy-photo header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.8rem 0.6rem 1rem;
+  border-bottom: 2px solid var(--joy-ink);
+  background: #FFCC29;
+}
+
+.joy-photo h2 {
+  font: 820 1.3rem/1.1 'SN Pro', sans-serif;
+  margin: 0;
+}
+
+.joy-photo button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 2px solid;
+  border-radius: 12px;
+  background: var(--joy-field);
+  cursor: pointer;
+}
+
+.joy-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62dvh;
+  object-fit: contain;
+  background: #E9E9EA;
+}
+
+.joy-photo p { margin: 1rem; }
 
 .joy-dish-card__copy {
   display: flex;
@@ -457,6 +528,7 @@
 /* Sizes (Small, Regular, Cold): one pill each, label over price. */
 .joy-dish-card__variants {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
   margin: auto 0 4px;
   padding: 1rem 0 0;
@@ -553,8 +625,16 @@
   border-radius: 13px;
 }
 
+/* Wrap size choices before a quantity control can squeeze another price. */
+.joy-dish-card__variants:has(.joy-variant-stepper) li {
+  flex-basis: 4.75rem;
+}
+
+.joy-dish-card__variants li:has(.joy-variant-stepper) {
+  flex-basis: 9rem;
+}
+
 .joy-variant-stepper button {
-  width: 26px;
   flex: none;
 }
 
@@ -590,30 +670,22 @@
   flex-direction: column;
 }
 
-.joy-order-board__chit .joy-chit,
-.joy-order-sheet .joy-chit {
+.joy-chit__body {
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
 
-.joy-order-board__chit .joy-chit__head,
-.joy-order-board__chit .joy-chit__foot,
-.joy-order-sheet .joy-chit__head,
-.joy-order-sheet .joy-chit__foot {
-  position: sticky;
-  z-index: 1;
+.joy-chit__error {
+  color: #a7291b;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
-.joy-order-board__chit .joy-chit__head,
-.joy-order-sheet .joy-chit__head {
-  top: 0;
-}
-
-.joy-order-board__chit .joy-chit__foot,
-.joy-order-sheet .joy-chit__foot {
-  bottom: 0;
-}
+.joy-chit__error:empty { display: none; }
+.joy-chit [aria-invalid="true"] { border-color: #a7291b; }
 
 .joy-chit {
   display: flex;
@@ -783,7 +855,7 @@
 
 .joy-chit__foot {
   flex: none;
-  padding: 1rem 1.25rem 1.2rem;
+  padding: 0.5rem 1rem 0.9rem;
   border-top: 2px solid var(--joy-ink);
   background: #E5DAC6;
 }
@@ -793,14 +865,14 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.4rem;
   font-weight: 700;
 }
 
 .joy-chit__total strong {
   color: #1D552B;
   font-family: 'SN Pro', sans-serif;
-  font-size: 1.9rem;
+  font-size: 1.5rem;
   font-weight: 860;
   letter-spacing: -0.03em;
 }
@@ -827,7 +899,7 @@
 }
 
 .joy-chit__fine {
-  margin: 0.85rem 0 0;
+  margin: 0 1rem 1rem;
   color: #6F655C;
   font-size: 0.82rem;
   line-height: 1.45;
@@ -842,7 +914,7 @@
 }
 
 .joy-chit__sent {
-  margin-top: 0.9rem;
+  margin: 0 1rem 1rem;
   padding: 0.85rem 1rem;
   border: 2px solid var(--joy-ink);
   border-radius: 14px;
@@ -877,7 +949,7 @@
   left: var(--joy-page-gutter);
   z-index: 55;
   display: none;
-  width: min(440px, calc(100% - var(--joy-page-gutter) - 260px));
+  width: min(440px, calc(100% - 2 * var(--joy-page-gutter)));
   height: 58px;
   align-items: center;
   gap: 0.75rem;
@@ -963,7 +1035,11 @@
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 1080px) {
+@media (max-width: 1080px), (max-height: 540px), (pointer: coarse) {
+  .joy-order-page ~ .joy-floating-actions {
+    display: none;
+  }
+
   .joy-order-board__grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -998,135 +1074,41 @@
 }
 
 @media (max-width: 640px) {
-  /* Compact rows: square picture left, words right, "+" only. */
   .joy-order-category__dishes {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+    gap: 1rem;
   }
 
-  .joy-dish-card {
-    display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
-    align-items: start;
-    gap: 0.8rem;
-    padding: 0.6rem;
-    border-radius: 18px;
-    box-shadow: 0 4px 0 var(--joy-ink);
+  .joy-dish-card__copy { padding: 0.9rem 1rem 1rem; }
+  .joy-dish-card .joy-dish__description { display: block; }
+  .joy-dish-card__buy { padding-top: 0.75rem; }
+
+  .joy-chit__head {
+    min-height: 64px;
+    gap: 0.4rem;
+    padding: 0.65rem 1rem;
   }
 
-  /* Drinks: no picture, so the words take the full row. */
-  .joy-dish-card.joy-dish-card--text {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .joy-dish-card--text .joy-dish-card__copy {
-    padding: 0.35rem 0.5rem 0.3rem;
-  }
-
-  .joy-dish-card__image {
-    width: 92px;
-    border: 2px solid var(--joy-ink);
-    border-radius: 13px;
-  }
-
-  .joy-dish-card__copy {
-    align-self: stretch;
-    padding: 0.15rem 0.1rem 0.1rem 0;
-  }
-
-  .joy-dish-card h4 {
-    font-size: 1.02rem;
-  }
-
-  .joy-dish-card .joy-dish__description {
-    margin-top: 0.25rem;
-    font-size: 0.76rem;
-    line-height: 1.35;
-    -webkit-line-clamp: 2;
-  }
-
-  .joy-dish-card__buy {
+  .joy-chit__head h2 { font-size: 1.3rem; }
+  .joy-chit__head p { padding: 0.25rem 0.45rem; }
+  .joy-chit__lines { padding: 0 1rem; }
+  .joy-chit__line {
+    grid-template-columns: 1fr auto;
     gap: 0.5rem;
-    padding-top: 0.5rem;
   }
 
-  .joy-dish__price {
-    font-size: 0.98rem;
-  }
-
-  .joy-dish__portion {
-    font-size: 0.74rem;
-  }
-
-  .joy-add {
-    width: 40px;
-    height: 40px;
-    justify-content: center;
-    padding: 0;
-    border-radius: 12px;
-    box-shadow: 0 3px 0 var(--joy-ink);
-  }
-
-  .joy-add svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .joy-add__label {
-    display: none;
-  }
-
-  .joy-dish-card__buy .joy-stepper {
-    height: 40px;
-    border-radius: 12px;
-    box-shadow: 0 3px 0 var(--joy-ink);
-  }
-
-  .joy-dish-card__buy .joy-stepper button {
-    width: 32px;
-  }
-
-  .joy-dish-card__variants {
-    gap: 0.35rem;
-    padding-top: 0.5rem;
-  }
-
-  .joy-variant,
-  .joy-variant-stepper {
-    height: 44px;
-    box-shadow: 0 3px 0 var(--joy-ink);
-  }
-
-  .joy-variant span {
-    font-size: 0.7rem;
-  }
-
-  .joy-variant strong {
-    font-size: 0.8rem;
-  }
-
-  .joy-order-bar {
-    right: calc(max(18px, env(safe-area-inset-right)) + 56px);
-    width: auto;
-  }
+  .joy-chit__line-copy { grid-column: 1 / -1; grid-row: 1; }
+  .joy-chit__line .joy-stepper { justify-self: start; }
+  .joy-chit__details { padding: 1rem; }
+  .joy-order-bar { gap: 0.5rem; padding-right: 0.7rem; }
+  .joy-chit__send { padding-inline: 0.35rem; font-size: 0.9rem; }
+  .joy-chit__total { font-size: 0.9rem; gap: 0.35rem; }
+  .joy-chit__total strong { font-size: 1.35rem; }
 }
 
-@media (max-width: 560px) {
-  .joy-order-bar {
-    left: 16px;
-  }
-}
-
-/* Smallest phones: a slightly smaller photo leaves room for three size pills. */
-@media (max-width: 360px) {
-  .joy-dish-card:not(.joy-dish-card--text) {
-    grid-template-columns: 80px minmax(0, 1fr);
-    gap: 0.65rem;
-  }
-
-  .joy-dish-card__image {
-    width: 80px;
-  }
+@media (max-height: 460px) {
+  .joy-chit__foot { padding-block: 0.3rem 0.6rem; }
+  .joy-chit__total { margin-bottom: 0.2rem; }
+  .joy-chit__total strong { font-size: 1.15rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

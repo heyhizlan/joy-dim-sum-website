@@ -57,11 +57,10 @@ function slotsFrom(now: Date, from: number) {
  * The times to offer for an order, the one that applies, and a line to explain
  * it when the usual choices are missing.
  *
- * `chosen` is what the visitor picked. When it no longer works, the first time
- * that does is selected instead. `now` is null until the page has hydrated.
+ * `chosen` is what the visitor picked. Never substitute a time without consent. `now` is null until the page has hydrated.
  */
 export function pickupTimes(now: Date | null, items: readonly OrderItem[], chosen: string) {
-  if (!now) return { options: [asap], selected: asap, hint: '' };
+  if (!now) return { options: [], selected: undefined, hint: '' };
 
   const lateItems = items.filter((item) => (item.availableFrom ?? OPENS_AT) > OPENS_AT);
   const from = Math.max(OPENS_AT, ...lateItems.map((item) => item.availableFrom ?? OPENS_AT));
@@ -76,9 +75,8 @@ export function pickupTimes(now: Date | null, items: readonly OrderItem[], chose
   const asapWorks = !closedToday && minutes >= from && minutes <= LAST_PICKUP;
   const options = asapWorks ? [asap, ...shown] : shown;
 
-  const match = options.find((option) => option.value === chosen);
-  const selected = match ?? options[0];
-  const slotMoved = !match && chosen !== asap.value;
+  const selected = options.find((option) => option.value === chosen);
+  const slotMoved = !selected && chosen !== '';
 
   const usualSlots = lateItems.length ? slotsFrom(now, OPENS_AT) : slots;
   const lateItemsMatter =
@@ -88,7 +86,7 @@ export function pickupTimes(now: Date | null, items: readonly OrderItem[], chose
 
   let hint = '';
   if (slotMoved && !movedByLateItems) {
-    hint = "The time you picked is too close now, so we've put in the earliest one we can do.";
+    hint = "That time is no longer available. Please choose another time.";
   } else if (!movedByLateItems && (closedToday || (doneToday && nextDay !== 'Tomorrow'))) {
     hint = `We're closed on ${outlets.kiaraBay.closure.days} for Chinese New Year, so times start ${
       nextDay === 'Tomorrow' ? 'tomorrow' : `on ${nextDay}`
@@ -98,7 +96,7 @@ export function pickupTimes(now: Date | null, items: readonly OrderItem[], chose
     const who = names.size === 1 ? `${lateItems[0].name} is` : 'Some of your picks are';
     const clock = formatClock(from).replace(':00 ', '');
     let effect = 'earlier times are off the list';
-    if (movedByLateItems) effect = "we've moved your time";
+    if (movedByLateItems) effect = "please choose another time";
     else if (asapWorks) effect = nextDay === 'Tomorrow' ? "tomorrow's times start there" : `times on ${nextDay} start there`;
     hint = `${who} only served from ${clock}, so ${effect}.`;
   } else if (minutes < OPENS_AT || minutes >= CLOSES_AT) {

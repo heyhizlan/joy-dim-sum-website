@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CalendarCheck, Minus, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarCheck, Minus, Plus, X, ZoomIn } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import OrderChit from '../components/OrderChit';
 import Footer from '../sections/Footer';
@@ -111,8 +111,40 @@ function Price({ item }: { item: OrderItem }) {
   );
 }
 
-/** One dish: a square picture slot (grey until there is a photo), words, then Add. */
-function DishCard({ item }: { item: OrderItem }) {
+function DishPhoto({ item, onClose }: { item: OrderItem; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="joy-photo"
+      aria-labelledby="dish-photo-title"
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div>
+        <header>
+          <h2 id="dish-photo-title">{item.name}</h2>
+          <button type="button" onClick={onClose} aria-label="Close photo">
+            <X aria-hidden="true" />
+          </button>
+        </header>
+        <img src={item.photo} alt={item.name} width={DISH_PHOTO_SIZE} height={DISH_PHOTO_SIZE} />
+        {item.description && <p>{item.description}</p>}
+      </div>
+    </dialog>
+  );
+}
+
+function DishCard({ item, onPreview }: { item: OrderItem; onPreview: (item: OrderItem) => void }) {
   const hasVariants = item.options.length > 1;
   const [option] = item.options;
 
@@ -122,19 +154,23 @@ function DishCard({ item }: { item: OrderItem }) {
 
   return (
     <li className={`joy-dish-card${modifier}`}>
-      {showImage && (
-        <div className="joy-dish-card__image">
-          {item.photo && (
-            <img
-              src={item.photo}
-              alt={`${item.name} at JOY Dim Sum`}
-              width={DISH_PHOTO_SIZE}
-              height={DISH_PHOTO_SIZE}
-              loading="lazy"
-            />
-          )}
-        </div>
-      )}
+      {showImage && (item.photo ? (
+        <button
+          type="button"
+          className="joy-dish-card__image"
+          aria-label={`View full photo of ${item.name}`}
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            onPreview(item);
+          }}
+        >
+          <img src={item.photo} alt="" width={DISH_PHOTO_SIZE} height={DISH_PHOTO_SIZE} loading="lazy" />
+          <ZoomIn aria-hidden="true" />
+        </button>
+      ) : (
+        <div className="joy-dish-card__image" />
+      ))}
       <div className="joy-dish-card__copy">
         <h4>{item.name}</h4>
         {item.description && <p className="joy-dish__description">{item.description}</p>}
@@ -363,7 +399,7 @@ function OrderSheet() {
           <span className="joy-order-bar__count" aria-hidden="true">
             {itemCount}
           </span>
-          <span className="joy-order-bar__label">View your order</span>
+          <span className="joy-order-bar__label">View order</span>
           <strong>{formatRinggit(subtotal)}</strong>
           <span className="sr-only">
             , {itemCount} {itemCount === 1 ? 'item' : 'items'}
@@ -413,6 +449,7 @@ function OrderSheet() {
 
 function OrderBoard() {
   const activeId = useActiveCategory();
+  const [preview, setPreview] = useState<OrderItem | null>(null);
 
   return (
     <section id="order-menu" className="joy-order-board" aria-label="Menu and your order">
@@ -435,7 +472,7 @@ function OrderBoard() {
 
                 <ul className="joy-order-category__dishes">
                   {category.items.map((item) => (
-                    <DishCard key={item.id} item={item} />
+                    <DishCard key={item.id} item={item} onPreview={setPreview} />
                   ))}
                 </ul>
               </section>
@@ -448,6 +485,7 @@ function OrderBoard() {
         </aside>
       </div>
       <OrderSheet />
+      {preview && <DishPhoto item={preview} onClose={() => setPreview(null)} />}
     </section>
   );
 }
